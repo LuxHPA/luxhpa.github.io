@@ -21,30 +21,35 @@ LuxDroid then appears among the apps of Android Auto.
 
 ## In the car
 
-The car shows the sections of the Home of the app in four tabs:
+The car shows the Home of the app in four tabs:
 
 | Tab | Content |
 |---|---|
-| Library | Artists, albums, tracks, genres and playlists, browsed as in the app: an artist opens its albums, an album its tracks |
-| Favorites | The favorites of the music server |
-| Recently added and Recently played | The two lists, in two groups |
-| Services and Radio | The services and the radios of the music server |
+| **Library** | **Artists**, **Albums** and **Genres**; with the control of the music server set in LuxDSP, also **Tracks** and **Playlists**. An artist and a genre open their albums, an album and a playlist their tracks. |
+| **Favorites** | The favorites of the music server |
+| **Recents** | The albums of **Recently added** and of **Recently played**, in two groups |
+| **Services and Radio** | The services of the music server, then **Radio** |
 
-- Albums and playlists open as a grid, tracks as a list. An album or a playlist plays whole, a track plays from there.
-- A long alphabetical list opens first on its letters, and each letter on its items. The bar A–Z of Android Auto moves through a list.
-- Search takes an artist, an album or a track, by text or by voice. A voice request with nothing to search resumes the queue.
-- The playback controls are those of the music server: play, pause, next, previous, seek, and the queue. Shuffle, repeat and favorite appear when the music server offers them.
+- Albums and playlists show as a grid. An album or a playlist plays whole, or from the track chosen in it; a track of **Tracks** plays alone.
+- **Artists**, **Albums** and **Genres** go whole up to the number of items the car shows in a list, with the A–Z bar of Android Auto. A longer list opens first on its initial letters, and each letter on its items. This needs a music server that tells LuxDSP where each letter starts; without that, the list goes whole.
+- **Favorites**, **Services and Radio** and the search stay empty until the music server lists the player of the phone.
+- The search of the car looks in the library and in the services, and shows the matches in the groups **Artists**, **Albums**, **Tracks** and **Playlists**, as the search of the app.
+- A voice request plays the first match of what the car understood, a track, an album or an artist; failing that, the first match of the search. A request with nothing to search, such as "play music", goes on with the queue.
+- The playback controls are play, pause, next, previous, seek within the track and the queue, as the music server offers them, plus **Shuffle**, **Repeat** and, for a track that can be one, **Favorite**. Stop pauses.
 
-The car alone starts nothing. A command from the car, as play, a choice in the lists or a voice request, turns on the player of the phone, also when it was turned off in [Settings → Phone player](settings.md#phone-player).
+Connecting the phone to the car starts nothing. A command from the car, as play, an item of the lists or a search, turns on the player of the phone, also when it was turned off in [Settings → Phone player](settings.md#phone-player), and plays once the music server lists it.
 
 ## Messages
 
-When LuxDSP is not reachable, or the player of the phone does not play, the car shows the message of the [Home](home.md#messages) of the app.
+| The car shows | What to do |
+|---|---|
+| **Sign in to LuxDSP**, with **Open LuxDroid** | The sign-in through the proxy has expired or was revoked. With the car parked, open LuxDroid on the phone and sign in; see [Sign-in](settings.md#sign-in). |
+| **LuxDSP not reachable**, or another message of the [Home](home.md#messages) of the app | The same cause as in the app, with the same remedy. |
 
-When the sign-in has expired, the car asks to open LuxDroid on the phone: sign in there, with the car parked.
+With the player of the phone off and nothing else wrong, the car shows it stopped, with no message: play starts it.
 
-## Output and volume
+## Output
 
-While the phone is connected to the car, the player plays on an output of Android that reaches the car. When the phone disconnects, the player goes back to the output of [Settings → Output](settings.md#output); that setting does not change.
+While the phone is connected to the car, the player plays on the output of Android with the **AudioTrack** driver, through the mixer of Android, which sends it to the car. When the phone disconnects, the player goes back to the output and driver of [Settings → Output](settings.md#output); that setting does not change. A player that is off stays off in both cases.
 
-The volume starts from the minimum, as on every start of the player, and the volume controls of the car act on the output in use.
+The level is the media volume of Android, as on [the output of Android](settings.md#on-the-output-of-android).

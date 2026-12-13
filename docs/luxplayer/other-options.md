@@ -42,15 +42,16 @@ Every option has a long form, listed by `-h`: `--output`, `--name`, `--middlewar
 
 The player opens two WebSockets to the `-w` port, `/player/control` for the control and `/player/audio` for the audio. When a session ends, because LuxDSP restarts or the network drops, the player reconnects after a pause that starts at 250 ms and doubles at each failed attempt, up to 10 seconds; a session that reaches the ready state resets the pause to 250 ms.
 
-LuxDSP can refuse the player. A refusal ends the player with the message `luxplayer: middleware rejected player (<code>): <message>` and exit status 1:
+LuxDSP can refuse the player. A refusal ends the player with the message `luxplayer: middleware rejected player (<code>): <message>` and exit status 1, except `DuplicatePlayerId`:
 
 | Code | Cause | What to do |
 |---|---|---|
 | `ProtocolVersionMismatch` | LuxPlayer and LuxDSP speak different protocol versions | Update the older of the two; the admin shows the player in [Recently rejected players](../luxdsp/players.md#recently-rejected-players) |
-| `DuplicatePlayerId` | A player with the same `-I` is connected | Give each player its own ID |
 | `IdentityCollision` | Another player ID maps to the same player identity (MAC address) on the music server | Change the ID of one of the two players |
 | `InvalidPlayerId` | The ID breaks the rules of `-I` | Fix the ID |
 | `ServerBusy` | LuxDSP cannot register the player at that moment, for example with the player registry full | Read the server log in [Diagnostics](../luxdsp/diagnostics.md) |
+
+`DuplicatePlayerId` means that LuxDSP still holds a session with the same `-I`, often the one of a connection that broke, which ends at its timeout. The player does not stop: it tries again with the pause of the reconnection. When another player with the same ID is really connected, the refusal repeats and the log shows it at each attempt: give each player its own ID.
 
 An address of `-w` that goes through the reverse proxy of LuxDSP ends the player with `luxplayer: server requires a session`: through the proxy LuxDSP takes only signed-in players, and LuxPlayer does not sign in. Give `-w` the address of LuxDSP on the home network; see [Access from outside](../install/luxdsp/remote-access.md).
 
