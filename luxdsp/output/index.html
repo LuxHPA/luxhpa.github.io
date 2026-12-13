@@ -1,0 +1,2571 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="LuxHPA: LuxDSP server, LuxPlayer and LuxDroid. Download, installation and user guide.">
+      
+      
+      
+        <link rel="canonical" href="https://luxhpa.github.io/luxdsp/output/">
+      
+      
+      
+      
+        <link rel="prev" href="../players/">
+      
+      
+        <link rel="next" href="../signal-path/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Output - LuxHPA</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lux.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="LuxHPA" class="md-header__button md-logo" aria-label="LuxHPA" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="LuxHPA">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LuxHPA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Output
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/LuxHPA" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LuxHPA
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../install/" class="md-tabs__link">
+          
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../players/" class="md-tabs__link">
+          
+  
+  LuxDSP
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../luxdroid/home/" class="md-tabs__link">
+          
+  
+  LuxDroid
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../luxplayer/devices-and-outputs/" class="md-tabs__link">
+          
+  
+  LuxPlayer
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../developers/" class="md-tabs__link">
+        
+  
+  For developers
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LuxHPA" class="md-nav__button md-logo" aria-label="LuxHPA" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="LuxHPA">
+
+    </a>
+    LuxHPA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LuxHPA" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LuxHPA
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Installation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDSP
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDSP
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/lms-plugin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LMS plugin
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Windows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/macos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  macOS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux (deb, rpm)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/freebsd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FreeBSD
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/vulkan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vulkan dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/first-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  First start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxPlayer
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxPlayer
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxplayer/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install and first run
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxplayer/start-at-boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start at boot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdroid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDroid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDSP
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDSP
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../players/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Players
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-dialog-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How the dialog works
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bit-perfect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bit-perfect
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conversion
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#by-source-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        By source type
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pcm-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PCM output
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PCM output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#highest-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Highest rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Depth
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dither" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dither
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dither-only-where-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dither only where needed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dsd-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DSD output
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DSD output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dsd-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DSD rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modulator
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modulator-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modulator filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced options
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-rate-conversion-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sample rate conversion quality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filter-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filter phase
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trellis-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trellis search
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../signal-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Signal path
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../response-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Response graph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fir-impulses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FIR impulses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Diagnostics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tray-icon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tray icon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDroid
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDroid
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/dsp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DSP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/output-drivers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output drivers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/notification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification and remote controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxPlayer
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxPlayer
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/devices-and-outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Devices and outputs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/sample-rates-and-dsd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sample rates and DSD
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/volume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/other-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Other options and behavior
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  For developers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-dialog-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How the dialog works
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bit-perfect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bit-perfect
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conversion
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#by-source-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        By source type
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pcm-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PCM output
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PCM output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#highest-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Highest rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Depth
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dither" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dither
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dither-only-where-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dither only where needed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dsd-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DSD output
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DSD output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dsd-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DSD rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modulator
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modulator-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modulator filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced options
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-rate-conversion-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sample rate conversion quality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#filter-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filter phase
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trellis-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trellis search
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../players/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    LuxDSP
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h1>
+<p>The <strong>Output</strong> dialog decides what LuxDSP sends to one player: the source as it is, or a conversion to a PCM or DSD format the player accepts. Open it with <strong>Output</strong> on the card of the player in <a href="../players/">Players</a>.</p>
+<p><img alt="The Output dialog in By source type mode, with the advanced options open" src="../../assets/screenshots/luxdsp-output.png" /></p>
+<h2 id="how-the-dialog-works">How the dialog works<a class="headerlink" href="#how-the-dialog-works" title="Permanent link">&para;</a></h2>
+<p>The choices come from the formats the player declares when it connects: its rates, depths and DSD rates, after its start options apply (see <a href="../players/#player-information">Player information</a>). Every change goes to the server, which checks it against those formats for every source rate it plays (PCM from 44.1 to 768 kHz, DSD from DSD64 to DSD1024) and answers with the choices that remain valid. A list holds only the entries the player can take for every source of that kind.</p>
+<p>What blocks the saving appears under "To fix before saving:", with one line per problem and the field it concerns. <strong>Save</strong> stays off until the list is empty.</p>
+<p>When the player restarts with other options, a saved value can fall outside what it now accepts. The dialog then opens with "The saved configuration no longer fits the formats the player declares: the player does not play until you change it." and the value shows as "… (unavailable)" with "The player no longer accepts this value: choose another." Choose another value and save.</p>
+<p>The dialog edits a connected player. While the player is offline, it reads "The player is not connected: the choices depend on the formats it declares when it connects." and the fields are read-only.</p>
+<p>A saved change applies at once: while the player plays, LuxDSP replaces the chain of the track in progress.</p>
+<p>Whether a DSD output reaches the device as native DSD or as DoP is decided when LuxPlayer starts, by its <code>-D</code> option. See <a href="../../luxplayer/sample-rates-and-dsd/">Sample rates and DSD</a>.</p>
+<h2 id="bit-perfect">Bit-perfect<a class="headerlink" href="#bit-perfect" title="Permanent link">&para;</a></h2>
+<p><strong>Bit-perfect</strong> sends the source unchanged: PCM samples at their rate, in the widest depth the player declares at that rate, and DSD at its own rate. Nothing runs on the samples, so a bit-perfect player takes no DSP profile.</p>
+<p>Bit-perfect is checked track by track. A source the player cannot take as it is stops with "Bit-perfect: the player does not accept the source (…)" on the card of the player.</p>
+<h2 id="conversion">Conversion<a class="headerlink" href="#conversion" title="Permanent link">&para;</a></h2>
+<p>With bit-perfect off, <strong>Conversion</strong> has two entries.</p>
+<h3 id="automatic">Automatic<a class="headerlink" href="#automatic" title="Permanent link">&para;</a></h3>
+<p>The server picks the output for each source:</p>
+<ul>
+<li>A PCM source plays at its own rate when the player takes it; otherwise at the highest rate the player declares in the family of the source (see <a href="#rate">Rate</a>), and failing that at its highest rate. The depth is the highest the player declares at that rate, with TPDF dither below 24 bits.</li>
+<li>A DSD source plays as it is when the player takes its rate and the profile of the player changes nothing. Otherwise the modulator produces DSD at the rate of the source, or at the highest DSD rate of the player when it lacks that one. A player without DSD gets PCM at its highest rate of the 44.1 kHz family.</li>
+<li>A player that takes DSD and no PCM gets PCM sources modulated to its highest DSD rate.</li>
+</ul>
+<p>The rate conversion uses <strong>Very high (175 dB)</strong> with linear phase, or <strong>Extreme (150 dB)</strong> where the engine in use computes in single precision.</p>
+<h3 id="by-source-type">By source type<a class="headerlink" href="#by-source-type" title="Permanent link">&para;</a></h3>
+<p><strong>By source type</strong> gives one section to <strong>PCM sources</strong> and one to <strong>DSD sources</strong>, each with its own output. <strong>Output format</strong> chooses <strong>PCM</strong> or <strong>DSD</strong> for that kind of source; the fields below follow the format chosen.</p>
+<h2 id="pcm-output">PCM output<a class="headerlink" href="#pcm-output" title="Permanent link">&para;</a></h2>
+<h3 id="rate">Rate<a class="headerlink" href="#rate" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Same as the source</strong>: the rate of the track. With <strong>Highest rate</strong>, a source above the limit plays at the highest rate the player declares in the family of the source, up to the limit. Offered in <strong>PCM sources</strong> only.</li>
+<li><strong>Highest of the source family</strong>: the highest rate the player declares in the family of the source, up to the limit. The family of 44.1 kHz is 11.025 kHz times a power of two (22.05, 44.1, 88.2, 176.4 kHz and up); the family of 48 kHz is 8 or 12 kHz times a power of two (16, 32, 48, 96, 192 kHz and up). In <strong>DSD sources</strong> the entry reads <strong>Highest of the 44.1 kHz family</strong>, the family of the DSD rates.</li>
+<li><strong>Player maximum</strong>: the highest rate the player declares, up to the limit, whatever the family of the source.</li>
+<li>A fixed rate, such as 96 kHz: every source plays at that rate.</li>
+</ul>
+<h3 id="highest-rate">Highest rate<a class="headerlink" href="#highest-rate" title="Permanent link">&para;</a></h3>
+<p><strong>Highest rate</strong> caps the first three entries of <strong>Rate</strong>: <strong>No limit</strong>, or "Up to" one of the rates of the player. A fixed rate takes no limit, so the field disappears with it.</p>
+<h3 id="depth">Depth<a class="headerlink" href="#depth" title="Permanent link">&para;</a></h3>
+<p><strong>Depth</strong> is <strong>Player maximum</strong>, the highest depth the player declares at the output rate, or a fixed depth among those it declares, such as 24 bit.</p>
+<h3 id="dither">Dither<a class="headerlink" href="#dither" title="Permanent link">&para;</a></h3>
+<p>Dither adds a small amount of noise before the samples are cut to the output depth, so the rounding error becomes noise unrelated to the music. It applies to outputs below 24 bits. When every output of the section has 24 bits or more, the field is absent and the samples are rounded.</p>
+<ul>
+<li><strong>None</strong>: the samples are rounded.</li>
+<li><strong>TPDF</strong>: triangular dither with a flat spectrum.</li>
+<li><strong>Sloped TPDF</strong>: triangular dither tilted towards the high frequencies.</li>
+<li><strong>Noise shaping …</strong>: dither whose noise a filter shapes across the spectrum. The filters differ in how audible their noise is, in how much shaped noise they push to the high frequencies and in processing speed. Each filter exists for its design rates and applies at an output rate within 5% of one of them:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Design rates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lipshitz</td>
+<td>44.1 kHz</td>
+</tr>
+<tr>
+<td>F-weighted, Modified E-weighted, Improved E-weighted</td>
+<td>46 kHz, which covers 44.1 and 48 kHz</td>
+</tr>
+<tr>
+<td>Gesemann</td>
+<td>44.1 and 48 kHz</td>
+</tr>
+<tr>
+<td>Shibata</td>
+<td>8, 11.025, 16, 22.05, 32, 37.8, 44.1 and 48 kHz</td>
+</tr>
+<tr>
+<td>Low Shibata</td>
+<td>44.1 and 48 kHz</td>
+</tr>
+<tr>
+<td>High Shibata</td>
+<td>44.1 kHz</td>
+</tr>
+<tr>
+<td>Shibata A0, Shibata A2</td>
+<td>44.1, 48, 88.2, 96 and 192 kHz</td>
+</tr>
+<tr>
+<td>Shibata A1</td>
+<td>22.05, 44.1, 48, 88.2, 96 and 192 kHz</td>
+</tr>
+<tr>
+<td>Shibata A3 to A6, Shibata B0 to B6</td>
+<td>44.1 and 48 kHz</td>
+</tr>
+</tbody>
+</table>
+<p>The Shibata A and B filters use the shaper coefficients of the SSRC package by Naoki Shibata. The list offers a filter only when every source of the section reaches an output rate the filter covers.</p>
+<h3 id="dither-only-where-needed">Dither only where needed<a class="headerlink" href="#dither-only-where-needed" title="Permanent link">&para;</a></h3>
+<p><strong>Dither only where needed</strong> turns the chosen dither, and its noise shaping, on only where the signal needs it, such as the fades of a source dithered already. The detection can miss: a faded passage can come out with noise that rises and falls with the signal. It works with a dither other than <strong>None</strong>.</p>
+<h2 id="dsd-output">DSD output<a class="headerlink" href="#dsd-output" title="Permanent link">&para;</a></h2>
+<h3 id="dsd-rate">DSD rate<a class="headerlink" href="#dsd-rate" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Same as the source</strong>: the rate of the DSD track; when the player lacks it, the highest lower DSD rate it takes. Offered in <strong>DSD sources</strong> only.</li>
+<li><strong>Player maximum</strong>: the highest DSD rate the player declares.</li>
+<li>A fixed DSD rate: every source plays at that rate.</li>
+</ul>
+<p>A DSD source at the output rate passes unchanged when the profile of the player changes nothing. Otherwise the source is converted to PCM at 352.8 kHz, the profile runs there and the modulator produces the DSD output. A PCM source goes through 352.8 kHz the same way when the player has a profile, and straight to the DSD rate in one conversion when it has none.</p>
+<h3 id="modulator">Modulator<a class="headerlink" href="#modulator" title="Permanent link">&para;</a></h3>
+<p>The modulator turns the PCM signal into the 1-bit DSD stream.</p>
+<ul>
+<li><strong>SDM (CPU)</strong>: the <code>sdm</code> modulator of sox_ng2. It runs on the CPU under every <strong>Processing on</strong> entry and takes a filter and the trellis search.</li>
+<li><strong>SDM Vulkan, MASH-2 (GPU)</strong>: the <code>sdm-vulkan</code> modulator, on the Vulkan device: a second-order MASH with a one-bit reducer, which gives the same bits from the same audio under every Vulkan profile. It takes no options. It scales its input by −3 dB and limits it to full scale, so a loud input keeps it stable; the samples beyond full scale are counted as clipped. Its noise shaping is of lower order than that of <strong>SDM (CPU)</strong>: a sine at −6 dBFS comes back about 30 dB noisier in the audio band at DSD64 and about 40 dB at DSD128. It runs only when <strong>Processing on</strong> in <a href="../settings/#processing-on">Settings</a> is a Vulkan entry and the engine has this modulator.</li>
+</ul>
+<h3 id="modulator-filter">Modulator filter<a class="headerlink" href="#modulator-filter" title="Permanent link">&para;</a></h3>
+<p>With <strong>SDM (CPU)</strong>, <strong>Modulator filter</strong> chooses the noise-shaping filter of the modulator:</p>
+<ul>
+<li><strong>Default for the rate</strong>: the default filter of sox_ng2, <strong>CLANS order 4</strong>.</li>
+<li><strong>SDM order 4</strong> to <strong>SDM order 8</strong>: the SDM filters of order 4 to 8.</li>
+<li><strong>CLANS order 4</strong> to <strong>CLANS order 8</strong>: the CLANS filters of order 4 to 8.</li>
+</ul>
+<p>Each filter has a design for DSD64, DSD128, DSD256, DSD512 and DSD1024; the modulator uses the design for the highest of these rates up to the output rate.</p>
+<h2 id="advanced-options">Advanced options<a class="headerlink" href="#advanced-options" title="Permanent link">&para;</a></h2>
+<p><strong>Advanced options</strong> holds the rate conversion and, for <strong>SDM (CPU)</strong>, the trellis search.</p>
+<h3 id="sample-rate-conversion-quality">Sample rate conversion quality<a class="headerlink" href="#sample-rate-conversion-quality" title="Permanent link">&para;</a></h3>
+<p><strong>Sample rate conversion quality</strong> sets the filter of the rate conversion, the <code>rate</code> effect of sox_ng2. The number in brackets is the rejection: how far below the signal the images and aliases of the conversion lie. The bandwidth is the share of the audio band the filter keeps; the precision is the sample width the filter is designed for. Each step up costs more processing time.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Bandwidth</th>
+<th>Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quick (~30 dB @ Fs/4)</strong></td>
+<td>— (cubic interpolation)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Low (100 dB)</strong></td>
+<td>80%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Medium (100 dB)</strong></td>
+<td>95%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Generic (100 dB)</strong></td>
+<td>95%</td>
+<td>16 bits</td>
+</tr>
+<tr>
+<td><strong>High (125 dB)</strong></td>
+<td>95%</td>
+<td>20 bits</td>
+</tr>
+<tr>
+<td><strong>Extreme (150 dB)</strong></td>
+<td>95%</td>
+<td>24 bits</td>
+</tr>
+<tr>
+<td><strong>Very high (175 dB)</strong></td>
+<td>95%</td>
+<td>28 bits</td>
+</tr>
+<tr>
+<td><strong>Ultra (200 dB)</strong></td>
+<td>95%</td>
+<td>32 bits</td>
+</tr>
+<tr>
+<td><strong>Float (275 dB)</strong></td>
+<td>95%</td>
+<td>46 bits</td>
+</tr>
+<tr>
+<td><strong>Double-double (578 dB)</strong></td>
+<td>95%</td>
+<td>96 bits, in double-double arithmetic</td>
+</tr>
+</tbody>
+</table>
+<p>The list depends on <strong>Processing on</strong>: <strong>Vulkan · fast</strong> offers up to <strong>Extreme (150 dB)</strong>; <strong>CPU</strong> and <strong>Vulkan · precise</strong> up to <strong>Float (275 dB)</strong>; <strong>CPU reference (double-double)</strong> and <strong>Vulkan · reference</strong> up to <strong>Double-double (578 dB)</strong>. For DSD sources the list starts at <strong>Low (100 dB)</strong>.</p>
+<h3 id="filter-phase">Filter phase<a class="headerlink" href="#filter-phase" title="Permanent link">&para;</a></h3>
+<p><strong>Filter phase</strong> sets the phase response of the rate conversion filter, which decides where its ringing falls around a transient such as a percussive attack:</p>
+<ul>
+<li><strong>Linear</strong>: ringing in equal amounts before the transient (pre-echo) and after it (post-echo).</li>
+<li><strong>Intermediate</strong>: a short, low pre-echo and a post-echo of medium length.</li>
+<li><strong>Minimum</strong>: no pre-echo and the longest post-echo.</li>
+</ul>
+<p>The frequency of the ringing is related to the lower of the two rates. <strong>Quick (~30 dB @ Fs/4)</strong> and <strong>Low (100 dB)</strong> take <strong>Linear</strong> only.</p>
+<h3 id="trellis-search">Trellis search<a class="headerlink" href="#trellis-search" title="Permanent link">&para;</a></h3>
+<p><strong>Trellis search</strong> combines the noise filter of <strong>SDM (CPU)</strong> with a partial trellis (Viterbi) search over several candidate paths. Three numbers set it:</p>
+<ul>
+<li><strong>Trellis order (3–32)</strong>, default 13: the order of the search filter.</li>
+<li><strong>Paths (4–32)</strong>, default 8: the paths kept at each step.</li>
+<li><strong>Latency in samples (100–2048)</strong>, default 1024: how many samples the modulator waits before deciding a bit.</li>
+</ul>
+<p>A value out of range shows "the trellis parameters are out of range." and blocks the saving. The outcome of a search is hard to predict: it can raise the noise or make the modulator unstable. A modulator driven past its stable range stops the processing with an error, and the card of the player reports that the audio chain stopped.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../players/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Players">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Players
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../signal-path/" class="md-footer__link md-footer__link--next" aria-label="Next: Signal path">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Signal path
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      LuxHPA is free software, released under the GNU General Public License v3.0 or later.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../javascripts/downloads.js"></script>
+      
+    
+  </body>
+</html>

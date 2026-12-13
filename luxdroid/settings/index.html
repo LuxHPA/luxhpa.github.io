@@ -1,0 +1,2614 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="LuxHPA: LuxDSP server, LuxPlayer and LuxDroid. Download, installation and user guide.">
+      
+      
+      
+        <link rel="canonical" href="https://luxhpa.github.io/luxdroid/settings/">
+      
+      
+      
+      
+        <link rel="prev" href="../dsp/">
+      
+      
+        <link rel="next" href="../output-drivers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Settings - LuxHPA</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lux.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="LuxHPA" class="md-header__button md-logo" aria-label="LuxHPA" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="LuxHPA">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LuxHPA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Settings
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/LuxHPA" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LuxHPA
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../install/" class="md-tabs__link">
+          
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../luxdsp/players/" class="md-tabs__link">
+          
+  
+  LuxDSP
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../home/" class="md-tabs__link">
+          
+  
+  LuxDroid
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../luxplayer/devices-and-outputs/" class="md-tabs__link">
+          
+  
+  LuxPlayer
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../developers/" class="md-tabs__link">
+        
+  
+  For developers
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LuxHPA" class="md-nav__button md-logo" aria-label="LuxHPA" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="LuxHPA">
+
+    </a>
+    LuxHPA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LuxHPA" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LuxHPA
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Installation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDSP
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDSP
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/lms-plugin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LMS plugin
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Windows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/macos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  macOS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux (deb, rpm)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/freebsd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FreeBSD
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/vulkan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vulkan dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/first-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  First start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxPlayer
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxPlayer
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxplayer/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install and first run
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxplayer/start-at-boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start at boot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdroid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDroid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDSP
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDSP
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/players/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Players
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/signal-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Signal path
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/response-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Response graph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/fir-impulses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FIR impulses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Diagnostics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/tray-icon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tray icon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxDroid
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDroid
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dsp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DSP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Settings
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phone-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phone player
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Source
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Driver
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DSD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delays" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Delays
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#max-sample-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Max sample rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dac-warm-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DAC warm-up
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Volume
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Volume">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-the-output-of-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        On the output of Android
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-a-usb-dac" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        On a USB DAC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        USB
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-dac" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Built-in DAC
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Behavior
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnostics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagnostics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnostic-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnostic log
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Play test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Specifications
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output-drivers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output drivers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification and remote controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LuxPlayer
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxPlayer
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/devices-and-outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Devices and outputs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/sample-rates-and-dsd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sample rates and DSD
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/volume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxplayer/other-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Other options and behavior
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  For developers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phone-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phone player
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Source
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Driver
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dsd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DSD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delays" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Delays
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#max-sample-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Max sample rate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dac-warm-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DAC warm-up
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Volume
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Volume">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-the-output-of-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        On the output of Android
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-a-usb-dac" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        On a USB DAC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        USB
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-dac" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Built-in DAC
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Behavior
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnostics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagnostics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnostic-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnostic log
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Play test
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Specifications
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../home/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    LuxDroid
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h1>
+<p>The <strong>Settings</strong> tab holds the settings of the phone. A page applies its fields with <strong>Save</strong>. When the saved values change what the player runs with (the source, the output, the volume, the buffers, the name, the log level, the USB or built-in DAC options), the player stops and starts again with them; a player you turned off with <strong>Phone player</strong> stays off.</p>
+<p>The pages <strong>LuxDSP</strong> and <strong>Output</strong> are also the two pages of the first start; see <a href="../../install/luxdroid/">Installing LuxDroid</a>.</p>
+<p><img alt="The Settings tab with the rows of This phone" src="../../assets/screenshots/luxdroid-settings.webp" /></p>
+<h2 id="phone-player">Phone player<a class="headerlink" href="#phone-player" title="Permanent link">&para;</a></h2>
+<p>The switch turns the player of the phone on and off; turned off, it stays off until you turn it on or the app starts again. While the player waits for the access to a USB DAC, <strong>Request access</strong> takes the place of the switch: tap it and accept the request of Android.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>No source</em></td>
+<td>No LuxDSP is set: fill in <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td><em>Waiting for the output</em></td>
+<td>The output chosen in <strong>Output</strong> is not connected, or the phone has no output that plays.</td>
+</tr>
+<tr>
+<td><em>Waiting for the access to the DAC</em></td>
+<td>The driver needs the USB access to the DAC: tap <strong>Request access</strong>.</td>
+</tr>
+<tr>
+<td><em>Starting</em></td>
+<td>The player is starting.</td>
+</tr>
+<tr>
+<td><em>Stopped</em></td>
+<td>The player is off.</td>
+</tr>
+<tr>
+<td><em>LuxDSP not reachable</em></td>
+<td>The player runs and does not reach LuxDSP at the address and player port of <strong>Source</strong>.</td>
+</tr>
+<tr>
+<td><em>Playing</em>, <em>Paused</em>, <em>Idle</em></td>
+<td>The player is connected; the music server plays, is paused, or is stopped.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
+<p>The LuxDSP the phone plays from.</p>
+<ul>
+<li><strong>Address</strong>: the host name or IP address of LuxDSP. Required.</li>
+<li><strong>Web UI port</strong>: the port of the web interface, the API and the live updates of LuxDSP, from 1 to 65535. Default 8790.</li>
+<li><strong>Player port</strong>: the port where LuxDSP waits for its players, from 1 to 65535. Default 8791.</li>
+<li><strong>LuxDSP password</strong>: the administrator password of LuxDSP. The field shows when LuxDSP, asked at the address and web port typed, says it has a password, or when one is already saved. The app signs in with it to browse the music, to follow the player and to show the <a href="../dsp/">DSP tab</a>.</li>
+</ul>
+<p>Change the ports only when LuxDSP runs with other ports; they must match the ones of LuxDSP.</p>
+<h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
+<p>Where the player plays and with which driver. The drivers, where each appears and how close to the DAC it gets are in <a href="../output-drivers/">Output drivers</a>.</p>
+<p><img alt="The Output page with the USB driver chosen" src="../../assets/screenshots/luxdroid-settings-output.webp" /></p>
+<h3 id="output_1">Output<a class="headerlink" href="#output_1" title="Permanent link">&para;</a></h3>
+<p>Default <strong>Automatic</strong>. You change it while the player is stopped: turn off <strong>Phone player</strong> first.</p>
+<ul>
+<li><strong>Automatic</strong> takes a connected USB DAC that LuxDroid has access to, on the LuxDroid USB driver; without one, the output of Android on its first driver. It follows the devices as they come and go, and pauses the music server before it moves away from an output that plays, so that the music never jumps to the speaker by itself.</li>
+<li><strong>Android · device</strong> plays wherever Android plays media, and follows it when that changes, as when you plug in headphones or connect a Bluetooth device.</li>
+<li>A USB DAC by its name plays on the LuxDroid USB driver, and on that DAC only. Unplugged, it stays chosen and shows <strong>Not available</strong>; the player waits for it.</li>
+</ul>
+<p>Choose a DAC by name to keep the player on it whatever else is connected; choose <strong>Android · device</strong> to play where Android plays, including Bluetooth.</p>
+<h3 id="driver">Driver<a class="headerlink" href="#driver" title="Permanent link">&para;</a></h3>
+<p>The drivers of the output chosen, the most direct first; see <a href="../output-drivers/">Output drivers</a> for what each costs. A driver that needs the USB access reads <strong>(access needed)</strong>, and <strong>Request access</strong> appears. On the output of Android, when the device that plays media now lacks the driver chosen, the player plays with the first driver of that device, and your choice comes back with a device that has it.</p>
+<h3 id="dsd">DSD<a class="headerlink" href="#dsd" title="Permanent link">&para;</a></h3>
+<p><strong>DSD (LuxDroid USB driver only)</strong>: how DSD reaches a DAC that takes it both ways; shown only for such a DAC. Default <strong>DoP</strong>.</p>
+<ul>
+<li><strong>DoP</strong> carries DSD inside PCM samples.</li>
+<li><strong>Native</strong> sends DSD as it is.</li>
+</ul>
+<p>The two ways can reach different DSD rates on the same DAC: the <a href="../../luxdsp/output/#dsd-output">Output</a> dialog of LuxDSP offers the rates of the way chosen. Choose the way that reaches the DSD rates you want.</p>
+<h3 id="delays">Delays<a class="headerlink" href="#delays" title="Permanent link">&para;</a></h3>
+<p><strong>Delay on sample-rate change</strong> and <strong>Delay on PCM/DSD switch</strong>: a pause before the audio starts again after a change of sample rate, or after a switch between PCM and DSD: <strong>None</strong>, 50, 100, 200, 300, 500, 1000 or 2000 ms. Default <strong>None</strong> for both. The PCM/DSD delay shows for a driver that plays DSD.</p>
+<p>Half the pause goes before the output opens in the new format, half after. Raise it when a DAC loses the first moment of a track, or clicks, after a change of format, which happens while it locks on the new format. Each change of format then costs that much silence; the first track after the player starts has none.</p>
+<h3 id="max-sample-rate">Max sample rate<a class="headerlink" href="#max-sample-rate" title="Permanent link">&para;</a></h3>
+<p>The highest PCM rate the player declares to LuxDSP: <strong>No limit</strong>, 44.1, 48, 88.2, 96, 176.4, 192 or 384 kHz. Default <strong>No limit</strong>.</p>
+<p>LuxDSP converts every PCM source above the limit down to a rate the player declares, so such a source no longer plays bit-perfect; DSD is not limited.</p>
+<h3 id="dac-warm-up">DAC warm-up<a class="headerlink" href="#dac-warm-up" title="Permanent link">&para;</a></h3>
+<p>Silence a stream on the LuxDroid USB driver plays before the audio, while the DAC locks on it: <strong>None</strong>, 100, 200, 300, 400, 500, 1000, 1500 or 2500 ms. Default <strong>None</strong>.</p>
+<p>Raise it when a DAC cuts the beginning of the music each time a stream starts. Each start of a stream then costs that much silence.</p>
+<h2 id="volume">Volume<a class="headerlink" href="#volume" title="Permanent link">&para;</a></h2>
+<p>The phone owns the volume: whatever the music server asks, the player keeps the volume of the phone, unless you align the two. What the page offers depends on the output.</p>
+<h3 id="on-the-output-of-android">On the output of Android<a class="headerlink" href="#on-the-output-of-android" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Align the volume with the music server</strong>: on, a volume change on the music server moves the media volume of Android, and the media volume of Android moves the volume on the music server. Default off.</li>
+</ul>
+<p>The player plays at full scale, DSD included where the driver carries it, and the media volume of Android sets the level, as in any app. When the player starts on this output, LuxDroid lowers the media volume of Android to its minimum, so that it never starts loud; the player does not start when Android refuses to lower it. The volume bar of the player and the music server stop the media volume one position below its maximum, and the music server never sets it above the level it asks for; only the volume keys reach the top.</p>
+<h3 id="on-a-usb-dac">On a USB DAC<a class="headerlink" href="#on-a-usb-dac" title="Permanent link">&para;</a></h3>
+<p>The volume keys of the phone and the buttons of the DAC move the player through a fixed number of steps. The player starts at the lowest step.</p>
+<ul>
+<li><strong>Align the volume with the music server</strong>: on, the player also takes the volume the music server asks for, at the nearest step, and reports the volume of the keys and of the DAC to the music server. The music server then moves the volume only between <strong>Minimum volume</strong> and <strong>Maximum volume</strong>; a music server that holds its output level fixed plays at full scale. Default off.</li>
+<li><strong>Volume key steps</strong>: the steps above the minimum: 15, 30, 60 or 100. Default 15. More steps give finer changes and need more presses to cross the range.</li>
+<li><strong>Minimum volume</strong>, <strong>Maximum volume</strong>: the volume of the lowest and of the top step, from 0 to 100, the minimum below the maximum. Defaults 0 and 100. Narrow them to spread the steps over the part of the range you use: with an amplifier that is loud already at half the range, a lower maximum gives every step to that half and keeps the keys from the loud end.</li>
+<li><strong>Control (DACs with hardware volume)</strong>: <strong>Hardware</strong> sets the volume with the volume control of the DAC, and the samples reach the DAC unchanged; <strong>Software</strong> scales the samples in the player, and declares no DSD to LuxDSP, which converts DSD sources to PCM. Default <strong>Hardware</strong>, which keeps the path bit-perfect.</li>
+<li><strong>Play silence on Android audio</strong>: while a USB DAC plays, a silent track plays on the speaker of the phone, below any level a speaker renders. Android gives the volume keys to an app only while it plays audio, so this keeps the keys on the player with the screen off. Default on. On Xiaomi phones it plays only with <strong>Android 12+ volume fix</strong> on.</li>
+<li><strong>Android 12+ volume fix</strong>: for the phones that keep the volume keys from the player with the screen off. While the player is on the USB driver, each change of the media volume of Android moves the player one step up, or as many steps down as the media volume went down, and LuxDroid moves the media volume back to the middle of its range when it reaches either end. It works from Android 11; when it stops, the media volume goes back to where it was, if that is lower. Default on for Xiaomi and Poco phones with Android 12 or later, off on the others. Turn it on when the volume keys do nothing with the screen off.</li>
+</ul>
+<p>Each volume from 0 to 100 stands for a level in dB, evenly spread between the bottom and the top of the scale of the output. With <strong>Hardware</strong> the scale is the range of the volume control of the DAC, from no lower than −96 dB up to no higher than 0 dB; with <strong>Software</strong> it runs from −60 dB to 0 dB.</p>
+<p>A DAC without a volume control has a fixed volume: it plays at full scale, the keys and the music server leave it as it is, and the level is set after the DAC, by its own knob or by the amplifier.</p>
+<h2 id="usb">USB<a class="headerlink" href="#usb" title="Permanent link">&para;</a></h2>
+<p>These settings shape how the LuxDroid USB driver streams to the DAC; the row shows while the output plays on that driver.</p>
+<ul>
+<li><strong>Buffer</strong>: the audio queued for the DAC ahead of playback: 100, 200, 400 or 600 ms, or 1024, 2048, 4096, 8192, 16384 or 32768 frames. Default 200 ms. A larger buffer rides over longer stalls of the phone; raise it when the signal path counts underruns. A size in frames lasts less as the rate rises: 32768 frames are 743 ms at 44.1 kHz and 85 ms at 384 kHz.</li>
+<li><strong>Bus speed</strong>: the USB speed of a DAC whose speed Android does not report: <strong>Automatic</strong> follows the descriptors of the DAC; <strong>Full speed (USB 1.1)</strong> and <strong>High speed (USB 2.0)</strong> set it. Default <strong>Automatic</strong>. The <a href="#diagnostic-log">diagnostic log</a> then reads <em>link speed not reported, taken as high speed</em> (or <em>full speed</em>).</li>
+<li><strong>Packets per transfer</strong>: how the queued audio is cut into USB transfers. Default <strong>Default</strong>.<ul>
+<li><strong>Default</strong>: transfers of up to 32 KiB, 4 to 16 ms long.</li>
+<li><strong>Fewer, larger transfers</strong>: up to 115 packets and 32 KiB in each, so fewer transfers for the phone to handle.</li>
+<li><strong>1 packet per transfer</strong>, <strong>2 packets per transfer</strong>: one or two packets in each, the finest cut, with many more transfers.</li>
+</ul>
+</li>
+<li><strong>Release bandwidth when stopped</strong>: on, the DAC frees the USB bandwidth it holds when a stream ends. Default on. Some DACs need it and others fail with it; LuxDroid sets it by itself for the DACs known either way.</li>
+</ul>
+<h2 id="built-in-dac">Built-in DAC<a class="headerlink" href="#built-in-dac" title="Permanent link">&para;</a></h2>
+<p>These settings shape the track LuxDroid opens on the built-in DAC of the phone, <strong>Phone, built-in Hi-Fi DAC</strong>, which plays on the wired headphone and line outputs; the row shows while the output is that DAC.</p>
+<ul>
+<li><strong>Driver flags</strong>: the output flags the track asks Android for: <strong>Direct</strong>, <strong>Direct PCM</strong>, <strong>MQA (only on selected LG models)</strong>. The flags on combine. All off, the default, takes the flags LuxDroid knows for the model, else those of the direct output the audio policy of the phone declares, else <strong>Direct</strong>. MQA is ignored off the LG models that have it. Set them when the <a href="#play-test">play test</a> shows the track going through the mixer of Android on your model.</li>
+<li><strong>Audio format</strong>: the sample format of the track: <strong>Auto</strong>, <strong>24-bit packed</strong>, <strong>8.24</strong>, <strong>16-bit</strong>, <strong>32-bit</strong>, <strong>32-bit float</strong>. <strong>Auto</strong>, the default, takes the format LuxDroid knows for the model, else the one of the audio policy, else 24-bit packed. It is the only PCM format the driver declares, so LuxDSP converts every source to it: <strong>16-bit</strong> reduces the depth of hi-res sources. On the phones that take DoP, only <strong>24-bit packed</strong> and <strong>32-bit</strong> carry it. Choose another when the track does not open with <strong>Auto</strong>.</li>
+<li><strong>Buffer</strong>: the buffer of the track: 200, 400 or 600 milliseconds, or 32768, 65536 or 131072 frames. Default <strong>400 milliseconds</strong>. A larger buffer rides over longer stalls of the phone.</li>
+<li><strong>Native DSD (HiBy, Cayin)</strong>: on, the HiBy, Cayin and EvoAria players that take native DSD on their built-in DAC receive it as it is; off, LuxDSP converts DSD sources to PCM for them. Default on.</li>
+</ul>
+<h2 id="behavior">Behavior<a class="headerlink" href="#behavior" title="Permanent link">&para;</a></h2>
+<p>What calls and other apps do, and when the USB DAC goes back to Android.</p>
+<ul>
+<li><strong>Start when the DAC is plugged in</strong>: on, Android can open LuxDroid when you plug in a USB DAC; off, the app closes at once when Android opens it for a DAC. Default on. With it on, the app asks for the permission to record audio: LuxDroid records nothing, and with that permission Android offers to always open LuxDroid also for a DAC that has an input.</li>
+<li><strong>Stop when removed from recents</strong>: on, removing LuxDroid from the recent apps stops the player. Default on. Turn it off to keep the music playing after you swipe the app away.</li>
+<li><strong>Phone calls</strong>: what a call, or an app that takes the audio for a moment, as a voice assistant, does to the music server: <strong>Pause, resume after the call</strong>, <strong>Pause</strong>, or <strong>Keep playing</strong>. The player pauses the music server as the pause button of its remote does. Default <strong>Pause, resume after the call</strong>.</li>
+<li><strong>Other apps playing</strong>: what another app that starts playing does to the music server: <strong>Pause</strong> or <strong>Keep playing</strong>. Default <strong>Pause</strong>.</li>
+</ul>
+<p>The three release settings act only on the LuxDroid USB driver. A released DAC goes back to Android, for the call or the other app to use; the player stays connected, and opens the DAC again when the music server plays.</p>
+<ul>
+<li><strong>Release the DAC during calls</strong>: on, a call also gives the DAC back to Android until the call ends. Available unless <strong>Phone calls</strong> is <strong>Keep playing</strong>. Default off.</li>
+<li><strong>Release the DAC when another app plays</strong>: on, another app that starts playing also gives the DAC back to Android, until LuxDroid is on the screen again or you press play. Available unless <strong>Other apps playing</strong> is <strong>Keep playing</strong>. Default off.</li>
+<li><strong>Release the DAC on Home</strong>: on, leaving LuxDroid with Home pauses the music server and gives the DAC to Android until LuxDroid is on the screen again or you press play. Default off.</li>
+</ul>
+<h2 id="advanced">Advanced<a class="headerlink" href="#advanced" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Name</strong>: the name of the player of the phone in LuxDSP and on the music server. Required, at most 64 bytes, without control characters. Default the model of the phone.</li>
+<li><strong>Audio buffer</strong>: the decoded audio the player holds ahead of the output: 1, 2, 4, 8, 16, 32 or 64 MB. Default 4 MB. A larger buffer rides over longer gaps of the network; the time it holds shrinks as the rate and the sample size grow.</li>
+<li><strong>Log level</strong>: how much the player writes to its log: <strong>Warning</strong>, <strong>Info</strong> or <strong>Debug</strong>. Default <strong>Info</strong>. <strong>Debug</strong> is for a <a href="#diagnostic-log">diagnostic log</a> of a problem.</li>
+<li><strong>Theme</strong>: <strong>System default</strong>, <strong>Light</strong> or <strong>Dark</strong>. Default <strong>System default</strong>.</li>
+</ul>
+<h2 id="diagnostics">Diagnostics<a class="headerlink" href="#diagnostics" title="Permanent link">&para;</a></h2>
+<p>The diagnostic log, the play test and the specifications of the output.</p>
+<p><img alt="Diagnostics with the result of a verification" src="../../assets/screenshots/luxdroid-diagnostics.webp" /></p>
+<h3 id="diagnostic-log">Diagnostic log<a class="headerlink" href="#diagnostic-log" title="Permanent link">&para;</a></h3>
+<p>Turn on <strong>Record the diagnostic log</strong>, reproduce the problem, then <strong>Export diagnostic log</strong> and choose where to save the file. Recording starts a new log, replacing the previous one, with the whole state of the outputs of the phone: the device, each output with its specifications and the drivers that reach it, with the reason a driver is unavailable, and the audio policy. Every line of the app, the player and the output library follows. The file keeps the latest 10 MB at most.</p>
+<h3 id="play-test">Play test<a class="headerlink" href="#play-test" title="Permanent link">&para;</a></h3>
+<p>The play test plays a test file bundled with the app, PCM or DSD, on the output and driver of <strong>Output</strong>, and checks what reaches the DAC. It runs with <strong>Phone player</strong> off; <strong>Repeat until stopped</strong> plays it in a loop.</p>
+<p>The status line shows the position, the underruns as <strong>xruns</strong> (or <strong>xruns not reported</strong>) and any error. On a driver of Android the test, as the player, starts from the minimum media volume. On a USB DAC with a hardware volume, <strong>Hardware volume</strong> sets its level in the steps of the DAC, with <strong>Mute</strong> where the DAC has one.</p>
+<h3 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h3>
+<p><strong>Verification</strong> tells how far the test proves that the samples reach the DAC unchanged, followed by the facts it read and the reasons for the verdict.</p>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>bit-perfect guaranteed</em></td>
+<td>The LuxDroid USB driver drives the DAC itself: no Android mixer, resampler or effect is in the path; the DAC read back the rate it was set to, the samples go out unchanged, the volume is the hardware volume of the DAC and its other controls are neutral.</td>
+</tr>
+<tr>
+<td><em>bit-perfect by Android</em></td>
+<td><strong>AudioTrack bit-perfect (Android)</strong>: Android accepted its bit-perfect mixer settings for the device, and the track matches the mixer rate, format and channels.</td>
+</tr>
+<tr>
+<td><em>bit-exact path</em>, with the gaps</td>
+<td>A bit-perfect path whose stream had gaps: the label goes on with the counts of packets lost on the bus, underruns, or frames of silence.</td>
+</tr>
+<tr>
+<td><em>direct to HAL</em></td>
+<td>The stream reaches the audio hardware layer of the phone without the Android mixer, at the rate of the file; the hardware layer or a DSP behind it may still change it. A stream with gaps adds their counts to the label.</td>
+</tr>
+<tr>
+<td><em>mixed/resampled possible</em></td>
+<td>Nothing proves the samples are left as they are: the stream goes through the mixer of Android, or the evidence is missing. The reasons tell which.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="specifications">Specifications<a class="headerlink" href="#specifications" title="Permanent link">&para;</a></h3>
+<p>What the output library reads of the output chosen: the Android device or the USB DAC with its formats and controls, and the system output of Android, followed by the version of the output library.</p>
+<h2 id="exit">Exit<a class="headerlink" href="#exit" title="Permanent link">&para;</a></h2>
+<p><strong>Exit</strong> stops a test file and the player, ends the playback in the background and closes the app.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../dsp/" class="md-footer__link md-footer__link--prev" aria-label="Previous: DSP">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                DSP
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../output-drivers/" class="md-footer__link md-footer__link--next" aria-label="Next: Output drivers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Output drivers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      LuxHPA is free software, released under the GNU General Public License v3.0 or later.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../javascripts/downloads.js"></script>
+      
+    
+  </body>
+</html>
