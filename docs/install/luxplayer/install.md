@@ -84,7 +84,7 @@ From the archives, the command is the path of the player, such as `/opt/luxplaye
 luxplayer -w <host> -I <id> -o <device>
 ```
 
-- **`-w <host>`** is the address of LuxDSP, its name or IP address. The player connects to port 8791, the player control port; `-w <host>:<port>` gives another one.
+- **`-w <host>`** is the address of LuxDSP, its name or IP address. The player connects to port 8790; `-w <host>:<port>` gives another one.
 - **`-I <id>`** is the ID of the player: 1 to 128 characters among letters, digits, `.`, `_` and `-`. LuxDSP keeps the output and the DSP profile of each player under its ID, so the same ID finds the same settings at every start.
 - **`-o <device>`** is the output device, from `-l`. Without it the player plays on the default device of the system.
 

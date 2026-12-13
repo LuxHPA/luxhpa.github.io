@@ -24,7 +24,7 @@ From then on LuxDSP opens like any other app. When it first connects to the musi
 
 ## Start and quit
 
-Opening LuxDSP starts the server on all the interfaces of the Mac, on ports 8790, 8791 and 8792, without an admin password, and puts the LuxDSP icon in the menu bar. A click on the icon opens its menu, with the state of the server, **Open LuxDSP**, which opens the admin in the browser, the version and **Quit**. The menu is described in [Tray icon](../../luxdsp/tray-icon.md).
+Opening LuxDSP starts the server on all the interfaces of the Mac, on port 8790, and puts the LuxDSP icon in the menu bar. A click on the icon opens its menu, with the state of the server, **Open LuxDSP**, which opens the admin in the browser, the version and **Quit**. The menu is described in [Tray icon](../../luxdsp/tray-icon.md).
 
 **Quit** stops the server and closes the app. Opening LuxDSP while it already runs opens the admin.
 
@@ -38,7 +38,7 @@ To start LuxDSP at every login, open **System Settings → General → Login Ite
 
 LuxDSP keeps its data in `~/Library/Application Support/LuxDSP`: the database `luxdsp.sqlite3`, the other files of the server, and the log `luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. The log is also in [Diagnostics](../../luxdsp/diagnostics.md).
 
-The settings LuxDSP reads at startup, such as the admin password, come from `LUXDSP_*` environment variables: see [Configuration](configuration.md#windows-and-macos).
+The settings LuxDSP reads at startup, such as the reverse proxy and its password, come from `LUXDSP_*` environment variables: see [Configuration](configuration.md#windows-and-macos).
 
 ## Update and remove
 

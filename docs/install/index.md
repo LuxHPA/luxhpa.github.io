@@ -5,13 +5,7 @@ A LuxHPA setup has three parts: the music server you already use, Lyrion Music S
 - **LuxDSP** runs on a computer of your home network that stays on while you listen. It can share the computer of the music server, or run on another one that reaches it.
 - **A player** runs where the DAC is connected: LuxPlayer on a computer or a streamer, LuxDroid on an Android phone. One LuxDSP serves all the players of the network.
 
-LuxDSP is made for the home network: the players and the browsers of the same network reach it on its three ports.
-
-| Port | Use |
-|---|---|
-| 8790 | The web interface, its API and the live updates, which LuxDroid also uses |
-| 8791 | The control connection of the players |
-| 8792 | The audio connection of the players |
+LuxDSP is made for the home network: the players and the browsers of the same network reach it on one port, 8790, which carries the web interface, its API, the live updates and the connections of the players. From outside the home LuxDSP is reached through a reverse proxy: see [Access from outside](luxdsp/remote-access.md).
 
 ## Install LuxDSP
 

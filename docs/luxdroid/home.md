@@ -15,8 +15,8 @@ Browsing and playing need LuxDSP, its connection to the music server, and the pl
 
 | Message | What to do |
 |---|---|
-| **LuxDSP not reachable** | LuxDSP does not answer at the address and web port of [Settings → Source](settings.md#source); LuxDroid keeps trying. Check that LuxDSP runs, that the address and the ports match it, and that the phone is on the same network. From Android 17, LuxDroid also needs the permission for the local network; see [Installing LuxDroid](../install/luxdroid.md). |
-| **LuxDSP refused the password** | Type the administrator password of LuxDSP in **LuxDSP password** of [Settings → Source](settings.md#source). |
+| **LuxDSP not reachable** | LuxDSP does not answer at the address of [Settings → Source](settings.md#source); LuxDroid keeps trying. Check that LuxDSP runs, that the address matches it, and, with the address of the home network, that the phone is on that network. From Android 17, LuxDroid also needs the permission for the local network; see [Installing LuxDroid](../install/luxdroid.md). |
+| **Sign in to LuxDSP** | The address goes through the reverse proxy and LuxDSP asks for the sign-in. Tap the message and sign in; see [Sign-in](settings.md#sign-in). |
 | **LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)** | LuxDSP speaks a newer version of the protocol of the players. Install the latest LuxDroid. N is the protocol version of the phone, M the one of LuxDSP. |
 | **LuxDSP refused this phone: update LuxDSP (protocol N, LuxDSP M)** | LuxDroid speaks a newer version of the protocol of the players. Update LuxDSP to the latest version. |
 | **No music server connected** | LuxDSP has no connection to control the music server. Set **Control** in the source settings of LuxDSP; see [Settings](../luxdsp/settings.md) in the LuxDSP guide. |

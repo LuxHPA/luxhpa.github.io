@@ -36,7 +36,7 @@ The package installs:
 | The man page, `man luxdsp` | `/usr/share/man/man8` |
 | The manual and the licenses | `/usr/share/doc/luxdsp` |
 
-It creates the system user `luxdsp`, which runs the service, then enables and starts the service. LuxDSP listens on all the interfaces of the computer, on ports 8790, 8791 and 8792, without an admin password: open `http://<computer>:8790` in a browser and continue with [First start](../first-start.md).
+It creates the system user `luxdsp`, which runs the service, then enables and starts the service. LuxDSP listens on all the interfaces of the computer, on port 8790: open `http://<computer>:8790` in a browser and continue with [First start](../first-start.md).
 
 The configuration lives in `/etc/luxdsp/luxdsp.env`, one `NAME=value` per line, as described in [Configuration](configuration.md). After a change, restart the service:
 
@@ -57,19 +57,19 @@ The log also goes to `/var/lib/luxdsp/luxdsp.log`, which moves to `luxdsp.log.1`
 
 ## Firewall
 
-With a firewall active on the computer, open the three ports to the network:
+With a firewall active on the computer, open port 8790 to the network:
 
 === "firewalld (Fedora)"
 
     ```sh
-    sudo firewall-cmd --permanent --add-port=8790-8792/tcp
+    sudo firewall-cmd --permanent --add-port=8790/tcp
     sudo firewall-cmd --reload
     ```
 
 === "ufw (Ubuntu)"
 
     ```sh
-    sudo ufw allow 8790:8792/tcp
+    sudo ufw allow 8790/tcp
     ```
 
 ## GPU

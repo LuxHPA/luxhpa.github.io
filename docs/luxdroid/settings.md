@@ -17,19 +17,30 @@ The switch turns the player of the phone on and off; turned off, it stays off un
 | *Waiting for the access to the DAC* | The driver needs the USB access to the DAC: tap **Request access**. |
 | *Starting* | The player is starting. |
 | *Stopped* | The player is off. |
-| *LuxDSP not reachable* | The player runs and does not reach LuxDSP at the address and player port of **Source**. |
+| *LuxDSP not reachable* | The player runs and does not reach LuxDSP at the address of **Source**. |
 | *Playing*, *Paused*, *Idle* | The player is connected; the music server plays, is paused, or is stopped. |
 
 ## Source
 
 The LuxDSP the phone plays from.
 
-- **Address**: the host name or IP address of LuxDSP. Required.
-- **Web UI port**: the port of the web interface, the API and the live updates of LuxDSP, from 1 to 65535. Default 8790.
-- **Player port**: the port where LuxDSP waits for its players, from 1 to 65535. Default 8791.
-- **LuxDSP password**: the administrator password of LuxDSP. The field shows when LuxDSP, asked at the address and web port typed, says it has a password, or when one is already saved. The app signs in with it to browse the music, to follow the player and to show the [DSP tab](dsp.md).
+- **Address**: the address of LuxDSP, `http://` or `https://` followed by the host and the port, without a path. Required.
 
-Change the ports only when LuxDSP runs with other ports; they must match the ones of LuxDSP.
+The app uses the address as it is, for the music, the player and the [DSP tab](dsp.md):
+
+- The address of LuxDSP on the home network, such as `http://192.168.1.10:8790`, connects directly, without a sign-in. It works only on the home network.
+- The address of the reverse proxy of LuxDSP, such as `https://luxdsp.example.org`, goes through the proxy everywhere, at home too, and needs the sign-in. See [Access from outside](../install/luxdsp/remote-access.md).
+
+### Sign-in
+
+Through the proxy, LuxDroid opens **Sign in to LuxDSP** and asks for **Password**, the password of LuxDSP, and **Authenticator code**, the code of the two-step verification. The device takes the name of the model of the phone in the signed-in devices of LuxDSP. The app then stays signed in as long as it reaches LuxDSP at least once every 30 days; past that, or after a revocation in LuxDSP, it asks again.
+
+| Message | What to do |
+|---|---|
+| **Wrong password** | Type the password of LuxDSP again. |
+| **Wrong or already used code** | Wait for the next code of the authenticator and type it. |
+| **Too many attempts: try again in a few minutes** | Wait a few minutes. |
+| **Signing in from outside is closed: set the password and the two-step verification of LuxDSP from home** | Set both on LuxDSP from the home network; see [Access from outside](../install/luxdsp/remote-access.md). |
 
 ## Output
 

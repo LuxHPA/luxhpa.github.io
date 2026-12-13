@@ -1,6 +1,6 @@
 # Output
 
-The **Output** dialog decides what LuxDSP sends to one player: the source as it is, or a conversion to a PCM or DSD format the player accepts. Open it with **Output** on the card of the player in [Players](players.md).
+The **Output** dialog decides what LuxDSP sends to one player: the source as it is, or a conversion to a PCM, DSD or Opus format the player accepts. Open it with **Output** on the card of the player in [Players](players.md).
 
 ![The Output dialog in By source type mode, with the advanced options open](../assets/screenshots/luxdsp-output.png)
 
@@ -26,7 +26,7 @@ Bit-perfect is checked track by track. A source the player cannot take as it is 
 
 ## Conversion
 
-With bit-perfect off, **Conversion** has two entries.
+With bit-perfect off, **Conversion** has three entries: **Automatic**, **By source type** and **Opus**. **Opus** appears only for a player that decodes Opus.
 
 ### Automatic
 
@@ -41,6 +41,16 @@ The rate conversion uses **Very high (175 dB)** with linear phase, or **Extreme 
 ### By source type
 
 **By source type** gives one section to **PCM sources** and one to **DSD sources**, each with its own output. **Output format** chooses **PCM** or **DSD** for that kind of source; the fields below follow the format chosen.
+
+### Opus
+
+**Opus** compresses every source for a player on a slow network, such as a phone on the mobile network. The audio goes out as Opus at 48 kHz, stereo: a PCM source goes to 48 kHz with the rate conversion of **Automatic**, a DSD source goes to PCM and then to 48 kHz, and the encoder adds no dither. The DSP profile of the player runs before the encoder. Opus is lossy, so a player on Opus is never bit-perfect.
+
+**Bit rate** sets the target of the encoder, which varies its bit rate with the music: 96, 128, 160, 192, 256 or 320 kbps. Default 192 kbps. A change of bit rate applies at once, as the other changes.
+
+The player decodes Opus to 48 kHz PCM, so it declares Opus only when its output plays 48 kHz. Of the LuxHPA players, only [LuxDroid](../luxdroid/home.md) decodes Opus; LuxPlayer does not. A saved Opus conversion on a player that no longer declares Opus shows as unavailable, and the player does not play until you choose another conversion.
+
+The [signal path](signal-path.md) shows the encoder as **Opus encoder**, and the format as *Opus 48 kHz · 192 kbps*.
 
 ## PCM output
 

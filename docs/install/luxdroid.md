@@ -19,10 +19,7 @@ The first start opens two pages of the settings, each closed with **Continue**; 
 
 ![The LuxDSP page of the first start](../assets/screenshots/luxdroid-setup-luxdsp.webp)
 
-- **Address**: the name or IP address of the computer of LuxDSP.
-- **Web UI port**: 8790, the port of the admin of LuxDSP.
-- **Player port**: 8791, the port where LuxDSP waits for its players.
-- **LuxDSP password**: the admin password of LuxDSP. The field appears when LuxDSP has one.
+- **Address**: the address of LuxDSP, such as `http://192.168.1.10:8790` on the home network, or the address of its reverse proxy, such as `https://luxdsp.example.org`; see [Settings → Source](../luxdroid/settings.md#source).
 
 ### Output
 

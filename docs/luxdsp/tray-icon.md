@@ -30,7 +30,7 @@ Opening LuxDSP again while it runs opens the admin. One LuxDSP app runs for each
 | *Starting…* | The server is starting. | Wait a few seconds. |
 | *Running* | The server answers and its DSP engine is ready. | — |
 | *Running, DSP engine unavailable* | The server answers and sox_ng2 cannot process audio. | Open the admin: [Settings → DSP engine](settings.md#dsp-engine) names the problem. On Windows, sox_ng2 needs the [Visual C++ Redistributable](../install/luxdsp/windows.md#prerequisite-visual-c-redistributable). |
-| *Port 8790 already in use* (or 8791, 8792) | Another program holds a port of LuxDSP, and the server stopped. | Close that program, often another LuxDSP such as the one of the [LMS plugin](../install/luxdsp/lms-plugin.md), then **Quit** and open LuxDSP again. Another port is set with the variables of [Configuration](../install/luxdsp/configuration.md). |
+| *Port 8790 already in use* | Another program holds the port of LuxDSP, and the server stopped. | Close that program, often another LuxDSP such as the one of the [LMS plugin](../install/luxdsp/lms-plugin.md), then **Quit** and open LuxDSP again. Another port is set with the variables of [Configuration](../install/luxdsp/configuration.md). |
 | *Server stopped: …* | The server stopped on an error, which the line quotes, such as an invalid variable. | Correct the cause, then **Quit** and open LuxDSP again. The log file has the details. |
 | *Server stopped (exit code …)* | The server stopped with that exit code. | Read the log file, then **Quit** and open LuxDSP again. |
 | *Could not start the server: …* | The app could not run the server, for the reason quoted. | Install LuxDSP again. |

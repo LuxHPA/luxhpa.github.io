@@ -16,7 +16,7 @@ services:
       - /path/to/luxdsp:/data:rw
 ```
 
-- **`network_mode: host`**: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on ports 8790, 8791 and 8792 of the host. The image listens on all the interfaces, without an admin password.
+- **`network_mode: host`**: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on port 8790 of the host. The image listens on all the interfaces.
 - **`user`**: the user and group the server runs as. They own the data folder.
 - **`volumes`**: the folder of the host that holds the database, the files and the log of LuxDSP, mounted on `/data`. Create it before the first start, owned by the user of `user`:
 

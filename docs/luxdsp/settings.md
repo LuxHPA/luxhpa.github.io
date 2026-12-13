@@ -1,12 +1,14 @@
 # Settings
 
-**Settings** connects LuxDSP to the music server, sets how the server processes audio and shows the state of the DSP engine. The address of the admin interface, its password and the ports of the server are set at installation, in [Configuration](../install/luxdsp/configuration.md).
+**Settings** connects LuxDSP to the music server, sets how the server processes audio and shows the state of the DSP engine. The address and port of the server and the access from outside are set at installation, in [Configuration](../install/luxdsp/configuration.md).
 
 ![The Settings page with the source connected and its control on](../assets/screenshots/luxdsp-settings.png)
 
 ## Source
 
 LuxDSP takes the music from the music server over SlimProto, the protocol of Squeezebox players: for each LuxPlayer or LuxDroid that connects, the server connects to the music server as a Squeezebox player.
+
+The source is changed and checked from the home network only: from outside its fields are read-only.
 
 1. Choose the music server: **LMS** or **Roon**.
 2. Enter **Host (name or IP)**, the address of the computer that runs the music server, and **SlimProto port**, from 1 to 65535. On an empty form, choosing **LMS** fills in 127.0.0.1 and 3483, the defaults for an LMS on the same computer.
@@ -75,13 +77,15 @@ The entry decides the rate conversion qualities offered in [Output](output.md#sa
 
 ## Players
 
-**Players** shows the network settings the players connect with, set at installation (see [Configuration](../install/luxdsp/configuration.md)):
+**Players** shows the timing of the players, set at installation (see [Configuration](../install/luxdsp/configuration.md)):
 
-- **Player control**: the address and port of the control connection.
-- **Audio to the players**: the address and port of the audio connection.
 - **Heartbeat**: the time between two heartbeats the server sends to a player.
 - **Player disconnected after**: the silence after which the server drops a player.
 - **Connected players**: how many players are connected now.
+
+## Access from outside
+
+**Access from outside** shows whether the sign-in from outside is open, and lists the devices signed in from outside. The two-step verification is set up and removed here, from the home network only. See [Access from outside](../install/luxdsp/remote-access.md).
 
 ## DSP engine
 

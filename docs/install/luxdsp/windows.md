@@ -18,11 +18,11 @@ The installer puts:
 
 - the program in `C:\Program Files\LuxDSP`: the app `luxdsp-tray.exe`, the server with sox_ng2 and the web interface in `server\`, the manual and the licenses in `doc\`;
 - **LuxDSP** in the Start menu;
-- three inbound rules in Windows Firewall, "LuxDSP TCP 8790", "LuxDSP TCP 8791" and "LuxDSP TCP 8792", which let the players and the browsers of the network reach LuxDSP.
+- an inbound rule in Windows Firewall, "LuxDSP TCP 8790", which lets the players and the browsers of the network reach LuxDSP.
 
 ## Start and quit
 
-Open **LuxDSP** from the Start menu. The server starts on all the interfaces of the computer, on ports 8790, 8791 and 8792, without an admin password, and the LuxDSP icon appears in the notification area. A left click on the icon opens the admin in the browser; a right click opens its menu, with the state of the server, **Open LuxDSP**, the version and **Quit**. The menu is described in [Tray icon](../../luxdsp/tray-icon.md).
+Open **LuxDSP** from the Start menu. The server starts on all the interfaces of the computer, on port 8790, and the LuxDSP icon appears in the notification area. A left click on the icon opens the admin in the browser; a right click opens its menu, with the state of the server, **Open LuxDSP**, the version and **Quit**. The menu is described in [Tray icon](../../luxdsp/tray-icon.md).
 
 **Quit** stops the server and closes the app. Opening LuxDSP while it already runs opens the admin.
 
@@ -42,7 +42,7 @@ LuxDSP starts when you open it. To start it at every sign-in, put a shortcut to 
 
 LuxDSP keeps its data in `%LOCALAPPDATA%\LuxDSP` of the user who opens it: the database `luxdsp.sqlite3`, the other files of the server, and the log `luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. The log is also in [Diagnostics](../../luxdsp/diagnostics.md).
 
-The settings LuxDSP reads at startup, such as the admin password, come from `LUXDSP_*` environment variables of the user: see [Configuration](configuration.md#windows-and-macos).
+The settings LuxDSP reads at startup, such as the reverse proxy and its password, come from `LUXDSP_*` environment variables of the user: see [Configuration](configuration.md#windows-and-macos).
 
 ## Update and uninstall
 

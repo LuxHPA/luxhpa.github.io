@@ -1,6 +1,6 @@
 # Configuration
 
-LuxDSP reads a few settings at startup, from `LUXDSP_*` environment variables: the admin password, the addresses it listens on, the timing of the players, the folders and the log. Everything else, such as the music server and the processing, is set in the admin and kept in the database. A change to a variable applies at the next start of the server.
+LuxDSP reads a few settings at startup, from `LUXDSP_*` environment variables: the address it listens on, the access from outside the home, the timing of the players, the folders and the log. Everything else, such as the music server and the processing, is set in the admin and kept in the database. A change to a variable applies at the next start of the server.
 
 An invalid value stops the start, and the log names the variable and the reason, for example "LUXDSP_PLAYER_TIMEOUT_MS must be at least three heartbeat intervals and at most 300000".
 
@@ -8,21 +8,19 @@ An invalid value stops the start, and the log names the variable and the reason,
 
 | Variable | Meaning | Default of the server |
 |---|---|---|
-| `LUXDSP_ADMIN_PASSWORD` | The password the admin asks for, also used by LuxDroid. When set, it holds at least one character. | Unset: the admin opens without a login |
-| `LUXDSP_BIND` | The address and port of the web interface, its API and the live updates | `127.0.0.1:8790` |
-| `LUXDSP_PLAYER_CONTROL_BIND` | The address and port of the control connection of the players | `127.0.0.1:8791` |
-| `LUXDSP_PLAYER_AUDIO_BIND` | The address and port of the audio connection of the players | `127.0.0.1:8792` |
+| `LUXDSP_BIND` | The address and port of the web interface, its API, the live updates and the players | `127.0.0.1:8790` |
+| `LUXDSP_TRUSTED_PROXIES` | The reverse proxies that reach LuxDSP from outside the home: IP addresses or networks, such as `192.168.1.2` or `172.17.0.0/16`, separated by commas | Unset: no access from outside |
+| `LUXDSP_ADMIN_PASSWORD` | The password of the sign-in from outside, through the proxy. When set, it holds at least one character. | Unset: the sign-in from outside is closed |
 | `LUXDSP_PLAYER_HEARTBEAT_INTERVAL_MS` | The time between two heartbeats the server sends to a player, from 250 to 60000 ms | `2000` |
 | `LUXDSP_PLAYER_TIMEOUT_MS` | The silence after which the server drops a player, from three heartbeat intervals to 300000 ms | `10000` |
 | `LUXDSP_DATA_DIR` | The folder of the database and of the files of the server, created at start | `data` in the working folder |
 | `LUXDSP_SOX_PATH` | The sox_ng2 executable | `sox_ng2` next to `luxdsp` |
 | `LUXDSP_LOG_FILE` | A file the log also goes to. At 5 MB it moves to the same name with `.1` added, and a new file starts. | Unset: the log goes to the standard output |
 | `LUXDSP_LOG_LEVEL` | The log filter, described below | Unset: errors only, and the level of [Diagnostics](../../luxdsp/diagnostics.md) applies |
-| `LUXDSP_SECURE_COOKIE` | `true` marks the session cookie of the admin as `Secure`, for an admin served over HTTPS by a reverse proxy | `false` |
 | `LUXDSP_EXIT_ON_STDIN_CLOSE` | `true` stops the server when its standard input closes; the Windows and macOS app sets it for the server it starts | `false` |
 | `DOTNET_BUNDLE_EXTRACT_BASE_DIR` | The folder where the `luxdsp` executable unpacks its native libraries at its first start, for a user without a writable home | Chosen by .NET |
 
-The three addresses are distinct. `0.0.0.0` listens on all the interfaces of the computer, `127.0.0.1` on the computer alone. The players connect to the control port and receive the audio port from the server; the admin shows both in [Settings → Players](../../luxdsp/settings.md#players).
+`0.0.0.0` listens on all the interfaces of the computer, `127.0.0.1` on the computer alone. The players connect to the same port as the browsers.
 
 The switches take `true`, `yes` or `1`, and `false`, `no` or `0`.
 
@@ -37,7 +35,7 @@ For example `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, 
 
 ## Admin password
 
-Without `LUXDSP_ADMIN_PASSWORD` the admin opens to anyone who reaches port 8790. With it, the admin opens on **Sign in to LuxDSP**, and LuxDroid asks for the same password in its settings.
+From the home network LuxDSP never asks for a password. `LUXDSP_ADMIN_PASSWORD` is the password of the sign-in from outside, through the reverse proxy, together with the two-step verification: see [Access from outside](remote-access.md).
 
 ## Values of each installation
 
@@ -45,12 +43,12 @@ Each installation sets some variables for the server. A variable you set in the 
 
 | Installation | Listens on | Data | Log file | Where you set variables |
 |---|---|---|---|---|
-| [LMS plugin](lms-plugin.md) | `0.0.0.0`, ports 8790–8792 | `LuxDSP` in the LMS preferences folder | `luxdsp.log` in the LMS log folder | The environment of LMS |
-| [Windows](windows.md) | `0.0.0.0`, ports 8790–8792 | `%LOCALAPPDATA%\LuxDSP` | `luxdsp.log` in the data folder | The environment variables of the user |
-| [macOS](macos.md) | `0.0.0.0`, ports 8790–8792 | `~/Library/Application Support/LuxDSP` | `luxdsp.log` in the data folder | `launchctl setenv` |
-| [Linux deb, rpm](linux.md) | `0.0.0.0`, ports 8790–8792 | `/var/lib/luxdsp` | `/var/lib/luxdsp/luxdsp.log` | `/etc/luxdsp/luxdsp.env` |
-| [FreeBSD](freebsd.md) | `0.0.0.0`, ports 8790–8792 | `/var/db/luxdsp` | `/var/db/luxdsp/luxdsp.log` | `/usr/local/etc/luxdsp.env` |
-| [Docker](docker.md) | `0.0.0.0`, ports 8790–8792 of the host | `/data`, the volume | the container output | The `environment` of the compose file |
+| [LMS plugin](lms-plugin.md) | `0.0.0.0`, port 8790 | `LuxDSP` in the LMS preferences folder | `luxdsp.log` in the LMS log folder | The environment of LMS |
+| [Windows](windows.md) | `0.0.0.0`, port 8790 | `%LOCALAPPDATA%\LuxDSP` | `luxdsp.log` in the data folder | The environment variables of the user |
+| [macOS](macos.md) | `0.0.0.0`, port 8790 | `~/Library/Application Support/LuxDSP` | `luxdsp.log` in the data folder | `launchctl setenv` |
+| [Linux deb, rpm](linux.md) | `0.0.0.0`, port 8790 | `/var/lib/luxdsp` | `/var/lib/luxdsp/luxdsp.log` | `/etc/luxdsp/luxdsp.env` |
+| [FreeBSD](freebsd.md) | `0.0.0.0`, port 8790 | `/var/db/luxdsp` | `/var/db/luxdsp/luxdsp.log` | `/usr/local/etc/luxdsp.env` |
+| [Docker](docker.md) | `0.0.0.0`, port 8790 of the host | `/data`, the volume | the container output | The `environment` of the compose file |
 
 ### Windows and macOS
 
@@ -60,7 +58,7 @@ The app reads the `LUXDSP_*` variables of its own environment and passes them to
 - **macOS**: an app opened from the Finder takes its environment from launchd. Set the variable in Terminal, then quit LuxDSP and open it again:
 
     ```sh
-    launchctl setenv LUXDSP_ADMIN_PASSWORD 'a password'
+    launchctl setenv LUXDSP_TRUSTED_PROXIES 192.168.1.2
     ```
 
     The value lasts until logout.

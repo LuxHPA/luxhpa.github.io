@@ -65,7 +65,7 @@ The **Information** page of LMS shows these folders.
 
 ## Network
 
-The plugin starts LuxDSP on all the interfaces of the computer, on ports 8790, 8791 and 8792, without an admin password, so the players and the browsers of the network reach it. The three addresses come from `LUXDSP_BIND`, `LUXDSP_PLAYER_CONTROL_BIND` and `LUXDSP_PLAYER_AUDIO_BIND` when they are in the environment of LMS: see [Configuration](configuration.md).
+The plugin starts LuxDSP on all the interfaces of the computer, on port 8790, so the players and the browsers of the network reach it. `LUXDSP_BIND` in the environment of LMS gives another address: see [Configuration](configuration.md).
 
 ## LMS in Docker
 

@@ -29,7 +29,7 @@ The package installs:
 | The man page, `man luxdsp` | `/usr/local/share/man/man8` |
 | The manual and the licenses | `/usr/local/share/doc/luxdsp` |
 
-It creates the user `luxdsp`, which runs the service. LuxDSP listens on all the interfaces of the computer, on ports 8790, 8791 and 8792, without an admin password: open `http://<computer>:8790` in a browser and continue with [First start](../first-start.md).
+It creates the user `luxdsp`, which runs the service. LuxDSP listens on all the interfaces of the computer, on port 8790: open `http://<computer>:8790` in a browser and continue with [First start](../first-start.md).
 
 The configuration lives in `/usr/local/etc/luxdsp.env`, one `NAME=value` per line, as described in [Configuration](configuration.md). After a change, restart the service:
 

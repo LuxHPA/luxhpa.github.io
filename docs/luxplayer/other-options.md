@@ -2,7 +2,7 @@
 
 ## Connection: -w and -I
 
-`-w <host>[:<port>]` is the address of the LuxDSP server; the port is the player control port, 8791 without it. `-I <id>` is the stable ID of the player: 1 to 128 characters among letters, digits, `.`, `_` and `-`. LuxDSP keeps the DSP profile and the output of each player under its ID, so the same ID finds the same settings at every start. `-w` and `-I` go together and are required to play.
+`-w <host>[:<port>]` is the address of the LuxDSP server, on port 8790 without a port. A `ws://` or `wss://` URL gives the scheme, host and port of the server. `-I <id>` is the stable ID of the player: 1 to 128 characters among letters, digits, `.`, `_` and `-`. LuxDSP keeps the DSP profile and the output of each player under its ID, so the same ID finds the same settings at every start. `-w` and `-I` go together and are required to play.
 
 ## Name: -n
 
@@ -40,7 +40,7 @@ Every option has a long form, listed by `-h`: `--output`, `--name`, `--middlewar
 
 ## Connection and reconnection
 
-The player opens the control connection on the `-w` port, then the audio connection on the audio port LuxDSP gives it (8792 by default). When a session ends, because LuxDSP restarts or the network drops, the player reconnects after a pause that starts at 250 ms and doubles at each failed attempt, up to 10 seconds; a session that reaches the ready state resets the pause to 250 ms.
+The player opens two WebSockets to the `-w` port, `/player/control` for the control and `/player/audio` for the audio. When a session ends, because LuxDSP restarts or the network drops, the player reconnects after a pause that starts at 250 ms and doubles at each failed attempt, up to 10 seconds; a session that reaches the ready state resets the pause to 250 ms.
 
 LuxDSP can refuse the player. A refusal ends the player with the message `luxplayer: middleware rejected player (<code>): <message>` and exit status 1:
 
@@ -51,6 +51,8 @@ LuxDSP can refuse the player. A refusal ends the player with the message `luxpla
 | `IdentityCollision` | Another player ID maps to the same player identity (MAC address) on the music server | Change the ID of one of the two players |
 | `InvalidPlayerId` | The ID breaks the rules of `-I` | Fix the ID |
 | `ServerBusy` | LuxDSP cannot register the player at that moment, for example with the player registry full | Read the server log in [Diagnostics](../luxdsp/diagnostics.md) |
+
+An address of `-w` that goes through the reverse proxy of LuxDSP ends the player with `luxplayer: server requires a session`: through the proxy LuxDSP takes only signed-in players, and LuxPlayer does not sign in. Give `-w` the address of LuxDSP on the home network; see [Access from outside](../install/luxdsp/remote-access.md).
 
 ## Stop and exit status
 

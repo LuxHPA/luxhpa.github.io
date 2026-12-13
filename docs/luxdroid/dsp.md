@@ -4,8 +4,8 @@ The **DSP** tab shows the administration of LuxDSP, the same pages a browser ope
 
 What differs on the phone:
 
-- The pages open signed in with the **LuxDSP password** of **Source**, and follow the theme and the language of the app.
-- They load the first time the tab shows, and again when the address or the web port of LuxDSP changes. Pages that failed to load, as with LuxDSP unreachable, load again the next time the tab shows.
+- The pages open with the session of the app, signed in through the proxy when the address of **Source** goes through it, and follow the theme and the language of the app.
+- They load the first time the tab shows, and again when the address of LuxDSP changes. Pages that failed to load, as with LuxDSP unreachable, load again the next time the tab shows.
 - Back closes an open dialog first, then goes to the previous page inside a section, and from the page of a section returns to the tab you came from.
 
 ## Signal path of the phone
