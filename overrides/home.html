@@ -1,0 +1,17 @@
+{#-
+  Home page: the banner above the content, the page content without the automatic title.
+-#}
+{% extends "main.html" %}
+
+{% block hero %}
+  <section class="lux-hero">
+    <img src="{{ 'assets/banner.webp' | url }}"
+         srcset="{{ 'assets/banner-800.webp' | url }} 800w, {{ 'assets/banner-1400.webp' | url }} 1400w, {{ 'assets/banner.webp' | url }} 2172w"
+         sizes="(max-width: 1400px) 100vw, 1400px"
+         alt="Lux High Precision Audio" width="2172" height="724" fetchpriority="high">
+  </section>
+{% endblock %}
+
+{% block content %}
+  {{ page.content }}
+{% endblock %}

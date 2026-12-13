@@ -1,0 +1,105 @@
+/* LuxHPA brand: black background, petrol green #0f7572 (the LuxDSP admin brand). Links use #61a4a1, the
+   light variant the admin uses on its dark theme. */
+
+:root > * {
+  --md-primary-fg-color: #0f7572;
+  --md-primary-fg-color--light: #61a4a1;
+  --md-primary-fg-color--dark: #0a5654;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: #74b0ad;
+  --md-accent-fg-color--transparent: #61a4a11a;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #000000;
+  --md-default-bg-color--light: #000000b3;
+  --md-code-bg-color: #101414;
+  --md-footer-bg-color: #050808;
+  --md-footer-bg-color--dark: #000000;
+  --md-typeset-a-color: #61a4a1;
+}
+
+.md-header,
+.md-tabs {
+  background-color: #000000;
+  border-bottom: 1px solid #0f7572;
+}
+
+/* Home */
+
+.lux-hero {
+  background-color: #000000;
+}
+
+.lux-hero img {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.lux-chain {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 1.5rem auto;
+}
+
+.lux-downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.lux-download {
+  border: 1px solid #0f7572;
+  border-radius: 0.4rem;
+  padding: 0.8rem 1rem 1rem;
+}
+
+.md-typeset .lux-download h3 {
+  margin: 0 0 0.2rem;
+}
+
+.md-typeset .lux-release {
+  margin: 0 0 0.8rem;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.lux-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.md-typeset .lux-buttons .md-button {
+  margin: 0;
+  padding: 0.4em 0.9em;
+  font-size: 0.7rem;
+  text-align: left;
+}
+
+.md-typeset .lux-buttons .md-button[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.md-typeset .lux-all-releases {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 0.7rem;
+}
+
+/* Phone screenshots: as tall as the window allows, centered. */
+.md-typeset img[src*="screenshots/luxdroid-"],
+.md-typeset img[src*="-phone."] {
+  display: block;
+  width: auto;
+  max-height: 80vh;
+  margin: 0 auto;
+}
