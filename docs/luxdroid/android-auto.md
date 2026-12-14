@@ -47,10 +47,10 @@ While a command of the car turns the player on, the car shows it loading. A prob
 | The car shows | What to do |
 |---|---|
 | **Sign in to LuxDSP**, with **Open LuxDroid** | LuxDroid was never signed in through the proxy, or its sign-in has expired or was revoked. Sign in; see [Sign-in](settings.md#sign-in). |
-| *LuxDroid needs access to the local network*, with **Open LuxDroid** | LuxDSP is on the local network, and from Android 17 LuxDroid needs its permission. Allow it when the app asks; once refused, grant it in the Android settings of the app, under **Permissions**. The message clears once it is granted. |
+| *LuxDroid needs access to the local network*, with **Open LuxDroid** | LuxDSP is on the local network, and from Android 17 LuxDroid needs its permission. **Open LuxDroid** opens the app, where the message in [Home](home.md) asks for it. The message clears once it is granted. |
 | *No source*, with **Open LuxDroid** | No LuxDSP is set: fill in [Settings → Source](settings.md#source). |
 | *Waiting for the access to the DAC*, with **Open LuxDroid** | Tap **Request access** on the **Phone player** row of [Settings](settings.md#phone-player) and accept the request of Android. |
-| **LuxDSP not reachable** | LuxDSP does not answer at the address of [Settings → Source](settings.md#source): see the [Requirements](#requirements). |
+| **LuxDSP not reachable** | LuxDSP does not answer at the address of [Settings → Source](settings.md#source): see the [Requirements](#requirements). Also in place of the track playing, when the link to LuxDSP is lost for 20 seconds, or at once when a command of the car fails meanwhile; once LuxDSP is back, the car shows the player as it is. |
 | **LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)**, or **update LuxDSP** | As in [Home](home.md#messages). |
 | **No music server connected**, **The music server rejected the credentials**, **Music server unreachable** | The connection of LuxDSP to the music server; as in [Home](home.md#messages). |
 | *Waiting for the output* | The phone has no output that plays. |
