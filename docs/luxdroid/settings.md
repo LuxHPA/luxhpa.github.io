@@ -38,10 +38,9 @@ Through the proxy, LuxDroid opens **Sign in to LuxDSP** and asks for **Password*
 
 | Message | What to do |
 |---|---|
-| **Wrong password** | Type the password of LuxDSP again. |
-| **Wrong or already used code** | Wait for the next code of the authenticator and type it. |
+| **Wrong password or code** | LuxDSP checks the two together and does not tell which is wrong, and a code works once. Type the password again with the next code of the authenticator. |
 | **Too many attempts: try again in a few minutes** | Wait a few minutes. |
-| **Remote sign-in is closed: set the password and the two-step verification of LuxDSP from home** | Set both in [Settings → Remote access](../luxdsp/settings.md#remote-access) of LuxDSP, from the home network; see [Remote access](../install/luxdsp/remote-access.md). |
+| **Remote sign-in is closed: set the password and the two-step verification, or reopen it, from home** | From the home network, in [Settings → Remote access](../luxdsp/settings.md#remote-access) of LuxDSP: set both, or, after too many wrong attempts, tap **Reopen**. See [Remote access](../install/luxdsp/remote-access.md). |
 
 ## Output
 

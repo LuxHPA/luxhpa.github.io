@@ -31,8 +31,8 @@ The car shows the library in four tabs:
 | **Services and Radio** | The services of the music server, then **Radio** |
 
 - Albums and playlists show as a grid. An album or a playlist opens its tracks, and the album or the playlist plays from the track chosen; a track of **Tracks** plays alone.
-- **Artists**, **Albums** and **Genres** go whole up to 400 items, with the A–Z bar of Android Auto. A longer list opens first on its initial letters, and each letter on its items. For **Artists** and **Albums** this needs a music server that tells LuxDSP where each letter starts; without that, the list goes whole.
-- A list the car receives holds as many items as fit in one transfer to the car, about 384 KB: some 400 to 500 albums. A longer one, such as the tracks of the library or a large folder of a service, shows its first items.
+- **Artists**, **Albums** and **Genres** go whole up to 400 items, with the A–Z bar of Android Auto. A longer list opens first on its initial letters, and each letter on its items. For **Artists** and **Albums** this needs a music server that tells LuxDSP where each letter starts; without that, the list shows its first 400 items.
+- Any other list, such as the tracks of the library or a large folder of a service, shows its first 400 items at most, and a list the car receives holds as many items as fit in one transfer to the car, about 384 KB: some 400 to 500 albums.
 - **Favorites**, **Services and Radio** and the search stay empty until the music server lists the player of the phone.
 - The search of the car looks in the library and in the services, and shows the matches in the groups **Artists**, **Albums**, **Tracks** and **Playlists**, as the search of the app.
 - A voice request plays the first match of what the car understood: a track, an album or an artist. When the car understood none of them, it plays the first match of the search. A request with nothing to search, such as "play music", goes on with the queue.
@@ -42,7 +42,7 @@ The player of the phone starts on the first command of the car, as play, an item
 
 ## Messages
 
-While a command of the car turns the player on, the car shows it loading. A problem that does not pass by itself shows as a message, which stays until the cause is gone or another command of the car. With **Open LuxDroid**, the remedy is in the app: with the car parked, tap it and go on on the phone.
+While a command of the car turns the player on, the car shows it loading. A problem that does not pass by itself shows as a message, which stays until the cause is gone, another command of the car, or the phone connects to the car again. With **Open LuxDroid**, the remedy is in the app: with the car parked, tap it and go on on the phone.
 
 | The car shows | What to do |
 |---|---|

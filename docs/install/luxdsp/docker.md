@@ -16,7 +16,7 @@ services:
       - /path/to/luxdsp:/data:rw
 ```
 
-- **`network_mode: host`**: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on port 8790 of the host. The image listens on all the interfaces.
+- **`network_mode: host`**: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on port 8790 of the host. The image listens on all the interfaces. LuxDSP sees the address each connection comes from, which tells the home network from the [remote access](remote-access.md): on a bridge network, Docker forwards IPv6 to a published port of a container with IPv4 only from the address of its bridge, such as `172.17.0.1`, which counts as the home network.
 - **`user`**: the user and group the server runs as. They own the data folder.
 - **`volumes`**: the folder of the host that holds the database, the files and the log of LuxDSP, mounted on `/data`. Create it before the first start, owned by the user of `user`:
 

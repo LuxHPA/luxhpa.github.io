@@ -10,6 +10,11 @@ LuxDSP is reached from outside the home through a reverse proxy, such as Caddy, 
 
 LuxDSP tells the two apart by the address the connection comes from: a request from an address of `LUXDSP_TRUSTED_PROXIES` comes through the proxy, any other comes from the home network. A request from a public address that is not the proxy is refused, as is a request with the headers of a proxy from an address that is not the proxy.
 
+LuxDSP is reachable from outside only through an HTTP reverse proxy that sends `X-Forwarded-For`, as Caddy does. A forward that connects to LuxDSP from an address of the home without that header counts as the home network and needs no sign-in, for example:
+
+- a TCP tunnel, such as frp, `ssh -R` or HAProxy in `mode tcp`;
+- Docker forwarding IPv6 to a published port of a container with IPv4 only, which connects from its bridge, such as `172.17.0.1`.
+
 ## Reverse proxy
 
 A Caddyfile for Caddy, with LuxDSP at 192.168.1.10:
@@ -44,13 +49,15 @@ Then, from the home network, open [Settings → Remote access](../../luxdsp/sett
 3. Scan the QR code with an authenticator app, or type the secret in it.
 4. Type the code of the app in **Code of the authenticator** and choose **Turn on**.
 
-**Remote sign-in** reads *Open* once **Password** and **Two-step verification** are both *Set*; until then it reads *Closed*, and every remote sign-in is refused. **Change**, on the **Password** row, replaces the password and revokes every device. **Reset**, on the **Two-step verification** row, replaces the secret with a new one, **Remove** turns the verification off and closes the remote sign-in. All of them work from the home network only. With the password forgotten or the authenticator lost, set them again from home: the home network asks for neither.
+**Remote sign-in** reads *Open* once **Password** and **Two-step verification** are both *Set*, until too many wrong sign-ins close it (see [Signing in](#signing-in)); while it reads *Closed*, every remote sign-in is refused. **Change**, on the **Password** row, replaces the password and revokes every device. **Reset**, on the **Two-step verification** row, replaces the secret with a new one, **Remove** turns the verification off and closes the remote sign-in. All of them work from the home network only. With the password forgotten or the authenticator lost, set them again from home: the home network asks for neither.
 
 ## Signing in
 
-In a browser, the admin opens on **Sign in to LuxDSP**, with **Password** and **Authenticator code**. LuxDroid asks for the same two; see [LuxDroid → Sign-in](../../luxdroid/settings.md#sign-in).
+In a browser, the admin opens on **Sign in to LuxDSP**, with **Password** and **Authenticator code**. LuxDroid asks for the same two; see [LuxDroid → Sign-in](../../luxdroid/settings.md#sign-in). LuxDSP checks the two together: a wrong password, a wrong or missing code, or both, get the same message, *The password or the code is not correct, or the code was already used.*
 
-After the sign-in, a device stays signed in as long as it reaches LuxDSP at least once every 30 days. After 5 failed sign-ins in 15 minutes, an address waits 5 minutes before it can try again.
+After the sign-in, a device stays signed in as long as it reaches LuxDSP at least once every 30 days. After 5 failed sign-ins in 15 minutes, an address waits 5 minutes before it can try again; an IPv6 address waits with its whole /64 network.
+
+After 10 wrong passwords, or 10 wrong codes, from all addresses together, **Remote sign-in** reads *Closed* and every remote sign-in is refused, also after a restart of LuxDSP. The devices already signed in stay signed in. **Reopen**, on the **Remote sign-in** row, from the home network, opens it again. The count starts again from zero at every successful sign-in and at every **Reopen**.
 
 ## Devices
 
