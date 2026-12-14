@@ -1,6 +1,9 @@
 # Remote access
 
-LuxDSP is reached from outside the home through a reverse proxy, such as Caddy, on a subdomain of its own, such as `luxdsp.example.org`. The proxy holds the HTTPS certificate and passes the requests to port 8790 of LuxDSP, which stays on HTTP. Everything goes through it: the admin, LuxDroid and its player.
+!!! danger "Use at your own risk"
+    Remote access exposes LuxDSP to the internet, without any warranty.
+
+LuxDSP is reached from outside the home through a reverse proxy, such as Caddy, nginx, Apache or HAProxy, on a subdomain of its own, such as `luxdsp.example.org`. The proxy holds the HTTPS certificate and passes the requests to port 8790 of LuxDSP, which stays on HTTP. Everything goes through it: the admin, LuxDroid and its player.
 
 | Who | From the home network | Through the proxy |
 |---|---|---|
@@ -10,26 +13,105 @@ LuxDSP is reached from outside the home through a reverse proxy, such as Caddy, 
 
 LuxDSP tells the two apart by the address the connection comes from: a request from an address of `LUXDSP_TRUSTED_PROXIES` comes through the proxy, any other comes from the home network. A request from a public address that is not the proxy is refused, as is a request with the headers of a proxy from an address that is not the proxy.
 
-LuxDSP is reachable from outside only through an HTTP reverse proxy that sends `X-Forwarded-For`, as Caddy does. A forward that connects to LuxDSP from an address of the home without that header counts as the home network and needs no sign-in, for example:
+LuxDSP is reachable from outside only through an HTTP reverse proxy that sends `X-Forwarded-For`, as the configurations of [Reverse proxy](#reverse-proxy) do. A forward that connects to LuxDSP from an address of the home without that header counts as the home network and needs no sign-in, for example:
 
 - a TCP tunnel, such as frp, `ssh -R` or HAProxy in `mode tcp`;
 - Docker forwarding IPv6 to a published port of a container with IPv4 only, which connects from its bridge, such as `172.17.0.1`.
 
 ## Reverse proxy
 
-A Caddyfile for Caddy, with LuxDSP at 192.168.1.10:
+The proxy, with LuxDSP at 192.168.1.10:
 
-```
-luxdsp.example.org {
-    reverse_proxy 192.168.1.10:8790 {
-        stream_close_delay 5m
+=== "Caddy"
+
+    ```
+    luxdsp.example.org {
+        reverse_proxy 192.168.1.10:8790 {
+            stream_close_delay 5m
+        }
     }
-}
-```
+    ```
+
+    **`stream_close_delay 5m`** keeps the connections of the players and of the admin open across a reload of Caddy. Without it, each reload drops them and the players reconnect.
+
+=== "nginx"
+
+    ```nginx
+    map $http_upgrade $connection_upgrade {
+        default upgrade;
+        ''      close;
+    }
+
+    server {
+        listen 443 ssl;
+        server_name luxdsp.example.org;
+        ssl_certificate     /etc/ssl/luxdsp.example.org/fullchain.pem;
+        ssl_certificate_key /etc/ssl/luxdsp.example.org/privkey.pem;
+
+        location / {
+            proxy_pass http://192.168.1.10:8790;
+            proxy_http_version 1.1;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_read_timeout 1d;
+            proxy_send_timeout 1d;
+            proxy_buffering off;
+        }
+    }
+    ```
+
+    - **`Host`**, **`X-Forwarded-For`**: nginx sends neither on its own. Without `Host`, LuxDSP refuses the connections of the players and of the admin; without `X-Forwarded-For`, it does not know the address of the device.
+    - **`Upgrade`**, **`Connection`** open the WebSocket connections of the players and of the admin; **`proxy_read_timeout 1d`** keeps them open while they are quiet.
+
+=== "Apache"
+
+    ```apache
+    <VirtualHost *:443>
+        ServerName luxdsp.example.org
+        SSLEngine on
+        SSLCertificateFile    /etc/ssl/luxdsp.example.org/fullchain.pem
+        SSLCertificateKeyFile /etc/ssl/luxdsp.example.org/privkey.pem
+
+        ProxyPreserveHost On
+        ProxyPass        / http://192.168.1.10:8790/ upgrade=websocket timeout=86400
+        ProxyPassReverse / http://192.168.1.10:8790/
+        RequestHeader set X-Forwarded-Proto "https"
+    </VirtualHost>
+    ```
+
+    - Apache 2.4.47 or later, with the modules `ssl`, `proxy`, `proxy_http` and `headers`.
+    - **`ProxyPreserveHost On`**: without it, LuxDSP refuses the connections of the players and of the admin.
+    - **`upgrade=websocket`** opens the WebSocket connections of the players and of the admin; **`timeout=86400`** keeps them open while they are quiet.
+
+=== "HAProxy"
+
+    ```haproxy
+    defaults
+        mode http
+        timeout connect 5s
+        timeout client  1m
+        timeout server  1m
+        timeout tunnel  1d
+
+    frontend https-in
+        bind :443 ssl crt /etc/haproxy/certs/luxdsp.example.org.pem
+        option forwardfor
+        http-request set-header X-Forwarded-Proto https
+        default_backend luxdsp
+
+    backend luxdsp
+        server luxdsp 192.168.1.10:8790
+    ```
+
+    - **`mode http`** with **`option forwardfor`**, which sends `X-Forwarded-For`. In `mode tcp` LuxDSP takes every connection for the home network.
+    - **`timeout tunnel 1d`** keeps the WebSocket connections of the players and of the admin open while they are quiet.
+    - From HAProxy 3.3 a frontend and a backend cannot have the same name.
 
 - **A subdomain**: LuxDSP serves its pages from the root of the address, so the proxy gives it the root of a subdomain of its own, such as `luxdsp.example.org`.
-- **`stream_close_delay 5m`** keeps the connections of the players and of the admin open across a reload of Caddy. Without it, each reload drops them and the players reconnect.
-- **Router**: forward port 443 to Caddy. Never forward port 8790.
+- **Router**: forward port 443 to the proxy. Never forward port 8790.
 - **IPv6**: with IPv6 the computer of LuxDSP can be reachable from outside without any forward. Close port 8790 in the firewall of the router.
 
 ## LuxDSP
@@ -39,7 +121,7 @@ Set `LUXDSP_TRUSTED_PROXIES` of [Configuration](configuration.md) and restart Lu
 Where the proxy runs decides the address:
 
 - **Another computer of the network**: its address on the network.
-- **The computer of LuxDSP**: the address of LuxDSP in `reverse_proxy`, which the proxy connects from too. With `reverse_proxy 127.0.0.1:8790` it is `127.0.0.1`: every program of that computer then counts as the proxy, so a LuxPlayer on the same computer connects with the network address of LuxDSP, such as `-w 192.168.1.10`.
+- **The computer of LuxDSP**: the address of LuxDSP in the configuration of the proxy, which the proxy connects from too. With `127.0.0.1:8790` it is `127.0.0.1`: every program of that computer then counts as the proxy, so a LuxPlayer on the same computer connects with the network address of LuxDSP, such as `-w 192.168.1.10`.
 - **A Docker container on a bridge network**: the address of the container on that network, such as `172.18.0.2`, or the whole network, such as `172.18.0.0/16`. `docker network inspect` shows both.
 
 Then, from the home network, open [Settings → Remote access](../../luxdsp/settings.md#remote-access) in the admin and set the password and the two-step verification:
