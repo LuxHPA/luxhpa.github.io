@@ -126,12 +126,12 @@ Where the proxy runs decides the address:
 
 Then, from the home network, open [Settings → Remote access](../../luxdsp/settings.md#remote-access) in the admin and set the password and the two-step verification:
 
-1. **Set**, on the **Password** row, asks for the password in **New password** and again in **Repeat the password**; **Save** keeps it.
-2. **Set**, on the **Two-step verification** row, shows a QR code and the secret.
+1. The pencil on the **Password** row asks for the password in **New password** and again in **Repeat the password**; **Save** keeps it.
+2. The pencil on the **Two-step verification** row shows a QR code and the secret.
 3. Scan the QR code with an authenticator app, or type the secret in it.
 4. Type the code of the app in **Code of the authenticator** and choose **Turn on**.
 
-**Remote sign-in** reads *Open* once **Password** and **Two-step verification** are both *Set*, until too many wrong sign-ins close it (see [Signing in](#signing-in)); while it reads *Closed*, every remote sign-in is refused. **Change**, on the **Password** row, replaces the password and revokes every device. **Reset**, on the **Two-step verification** row, replaces the secret with a new one, **Remove** turns the verification off and closes the remote sign-in. All of them work from the home network only. With the password forgotten or the authenticator lost, set them again from home: the home network asks for neither.
+**Remote sign-in** reads *Open* once **Password** and **Two-step verification** are both *Set*, until too many wrong sign-ins close it (see [Signing in](#signing-in)); while it reads *Closed*, every remote sign-in is refused. The pencil on the **Password** row then replaces the password and revokes every device. **Reset**, on the **Two-step verification** row, replaces the secret with a new one, **Remove** turns the verification off and closes the remote sign-in. All of them work from the home network only. With the password forgotten or the authenticator lost, set them again from home: the home network asks for neither.
 
 ## Signing in
 

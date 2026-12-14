@@ -9,7 +9,7 @@
 LuxDSP takes the music from the music server over SlimProto, the protocol of Squeezebox players: for each LuxPlayer or LuxDroid that connects, the server connects to the music server as a Squeezebox player.
 
 1. Choose the music server: **LMS** or **Roon**.
-2. Enter **Host (name or IP)**, the address of the computer that runs the music server, and **SlimProto port**, from 1 to 65535. On an empty form, choosing **LMS** fills in 127.0.0.1 and 3483, the defaults for an LMS on the same computer.
+2. Enter **Host (name or IP)**, the address of the computer that runs the music server, and **SlimProto port**, from 1 to 65535. Choosing the music server fills in port 3483 when the port is empty; choosing **LMS** on an empty host also fills in 127.0.0.1, for an LMS on the same computer.
 3. **Check** tries to reach the address from the server and answers "Source reachable in … ms", or "Source unreachable" with the cause:
 
     | Cause | Meaning |
