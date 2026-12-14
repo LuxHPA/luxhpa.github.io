@@ -20,7 +20,7 @@ nav = [
       { "Docker" = "install/luxdsp/docker.md" },
       { "Vulkan dependencies" = "install/luxdsp/vulkan.md" },
       { "Configuration reference" = "install/luxdsp/configuration.md" },
-      { "Access from outside" = "install/luxdsp/remote-access.md" },
+      { "Remote access" = "install/luxdsp/remote-access.md" },
     ] },
     { "First start" = "install/first-start.md" },
     { "LuxPlayer" = [

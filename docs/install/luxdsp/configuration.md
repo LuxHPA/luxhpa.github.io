@@ -1,6 +1,6 @@
 # Configuration
 
-LuxDSP reads a few settings at startup, from `LUXDSP_*` environment variables: the address it listens on, the access from outside the home, the timing of the players, the folders and the log. Everything else, such as the music server and the processing, is set in the admin and kept in the database. A change to a variable applies at the next start of the server.
+LuxDSP reads a few settings at startup, from `LUXDSP_*` environment variables: the address it listens on, the reverse proxy of the remote access, the timing of the players, the folders and the log. Everything else, such as the music server and the processing, is set in the admin and kept in the database. A change to a variable applies at the next start of the server.
 
 An invalid value stops the start, and the log names the variable and the reason, for example "LUXDSP_PLAYER_TIMEOUT_MS must be at least three heartbeat intervals and at most 300000".
 
@@ -9,8 +9,7 @@ An invalid value stops the start, and the log names the variable and the reason,
 | Variable | Meaning | Default of the server |
 |---|---|---|
 | `LUXDSP_BIND` | The address and port of the web interface, its API, the live updates and the players | `127.0.0.1:8790` |
-| `LUXDSP_TRUSTED_PROXIES` | The reverse proxies that reach LuxDSP from outside the home: IP addresses or networks, such as `192.168.1.2` or `172.17.0.0/16`, separated by commas | Unset: no access from outside |
-| `LUXDSP_ADMIN_PASSWORD` | The password of the sign-in from outside, through the proxy. When set, it holds at least one character. | Unset: the sign-in from outside is closed |
+| `LUXDSP_TRUSTED_PROXIES` | The reverse proxies that reach LuxDSP from outside the home: IP addresses or networks, such as `192.168.1.2` or `172.17.0.0/16`, separated by commas | Unset: no remote access |
 | `LUXDSP_PLAYER_HEARTBEAT_INTERVAL_MS` | The time between two heartbeats the server sends to a player, from 250 to 60000 ms | `2000` |
 | `LUXDSP_PLAYER_TIMEOUT_MS` | The silence after which the server drops a player, from three heartbeat intervals to 300000 ms | `10000` |
 | `LUXDSP_DATA_DIR` | The folder of the database and of the files of the server, created at start | `data` in the working folder |
@@ -33,9 +32,9 @@ The switches take `true`, `yes` or `1`, and `false`, `no` or `0`.
 
 For example `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, [Diagnostics](../../luxdsp/diagnostics.md) reads *Set when the server started*.
 
-## Admin password
+## Remote access password
 
-From the home network LuxDSP never asks for a password. `LUXDSP_ADMIN_PASSWORD` is the password of the sign-in from outside, through the reverse proxy, together with the two-step verification: see [Access from outside](remote-access.md).
+From the home network LuxDSP never asks for a password. The password of the remote sign-in, through the reverse proxy, is set with the two-step verification in [Settings → Remote access](../../luxdsp/settings.md#remote-access), from the home network: see [Remote access](remote-access.md).
 
 ## Values of each installation
 

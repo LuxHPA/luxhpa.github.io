@@ -2,7 +2,7 @@
 
 The first time you open the admin of LuxDSP, at `http://<computer>:8790`, it opens on **LuxDSP first start**: three steps that connect LuxDSP to the music server, check the DSP engine and wait for the first player. **Next** opens once the step checks out, and **Back** returns to the previous one. The language of the admin can be chosen on these pages too.
 
-From the home network the admin opens without a sign-in. Through the reverse proxy it first asks for the password and the code of the two-step verification on **Sign in to LuxDSP**: see [Access from outside](luxdsp/remote-access.md).
+From the home network the admin opens without a sign-in. Through the reverse proxy it first asks for the password and the code of the two-step verification on **Sign in to LuxDSP**: see [Remote access](luxdsp/remote-access.md).
 
 ## With Roon
 

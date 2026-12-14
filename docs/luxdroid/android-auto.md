@@ -4,7 +4,7 @@ LuxDroid appears in Android Auto as a music app: the screen of the car browses t
 
 ## Requirements
 
-- **LuxDSP reachable from outside.** In the car the phone is on the mobile network, so the address in [Settings → Source](settings.md#source) is the one of the reverse proxy, and LuxDroid is signed in. See [Access from outside](../install/luxdsp/remote-access.md).
+- **LuxDSP reachable from outside.** In the car the phone is on the mobile network, so the address in [Settings → Source](settings.md#source) is the one of the reverse proxy, and LuxDroid is signed in. See [Remote access](../install/luxdsp/remote-access.md).
 - **Unknown sources in Android Auto.** LuxDroid does not come from the Play Store, and Android Auto shows such an app only with **Unknown sources** on.
 - **Opus, recommended.** On the mobile network, choose **Opus** in the [Output](../luxdsp/output.md#opus) dialog of the player of the phone.
 
@@ -21,17 +21,18 @@ LuxDroid then appears among the apps of Android Auto.
 
 ## In the car
 
-The car shows the Home of the app in four tabs:
+The car shows the library in four tabs:
 
 | Tab | Content |
 |---|---|
+| **Home** | The albums of **Recently added** and of **Recently played**, in two groups, as many as on the Home of the app |
 | **Library** | **Artists**, **Albums** and **Genres**; with the control of the music server set in LuxDSP, also **Tracks** and **Playlists**. An artist and a genre open their albums, an album and a playlist their tracks. |
 | **Favorites** | The favorites of the music server |
-| **Recents** | The albums of **Recently added** and of **Recently played**, in two groups |
 | **Services and Radio** | The services of the music server, then **Radio** |
 
-- Albums and playlists show as a grid. An album or a playlist plays whole, or from the track chosen in it; a track of **Tracks** plays alone.
-- **Artists**, **Albums** and **Genres** go whole up to the number of items the car shows in a list, with the A–Z bar of Android Auto. A longer list opens first on its initial letters, and each letter on its items. This needs a music server that tells LuxDSP where each letter starts; without that, the list goes whole.
+- Albums and playlists show as a grid. An album or a playlist opens its tracks, and the album or the playlist plays from the track chosen; a track of **Tracks** plays alone.
+- **Artists**, **Albums** and **Genres** go whole up to 400 items, with the A–Z bar of Android Auto. A longer list opens first on its initial letters, and each letter on its items. For **Artists** and **Albums** this needs a music server that tells LuxDSP where each letter starts; without that, the list goes whole.
+- A list the car receives holds as many items as fit in one transfer to the car, about 384 KB: some 400 to 500 albums. A longer one, such as the tracks of the library or a large folder of a service, shows its first items.
 - **Favorites**, **Services and Radio** and the search stay empty until the music server lists the player of the phone.
 - The search of the car looks in the library and in the services, and shows the matches in the groups **Artists**, **Albums**, **Tracks** and **Playlists**, as the search of the app.
 - A voice request plays the first match of what the car understood, a track, an album or an artist; failing that, the first match of the search. A request with nothing to search, such as "play music", goes on with the queue.

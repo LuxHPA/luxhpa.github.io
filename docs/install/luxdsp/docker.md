@@ -37,11 +37,11 @@ Open `http://<host>:8790` in a browser and continue with [First start](../first-
 
 ## Configuration
 
-The variables of [Configuration](configuration.md) go in an `environment` section of the service, for example the admin password and the log level:
+The variables of [Configuration](configuration.md) go in an `environment` section of the service, for example the reverse proxy of the remote access and the log level:
 
 ```yaml
     environment:
-      LUXDSP_ADMIN_PASSWORD: "a password"
+      LUXDSP_TRUSTED_PROXIES: 192.168.1.2
       LUXDSP_LOG_LEVEL: info
 ```
 

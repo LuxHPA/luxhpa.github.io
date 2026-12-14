@@ -29,7 +29,7 @@ The LuxDSP the phone plays from.
 The app uses the address as it is, for the music, the player and the [DSP tab](dsp.md):
 
 - The address of LuxDSP on the home network, such as `http://192.168.1.10:8790`, connects directly, without a sign-in. It works only on the home network.
-- The address of the reverse proxy of LuxDSP, such as `https://luxdsp.example.org`, goes through the proxy everywhere, at home too, and needs the sign-in. See [Access from outside](../install/luxdsp/remote-access.md).
+- The address of the reverse proxy of LuxDSP, such as `https://luxdsp.example.org`, goes through the proxy everywhere, at home too, and needs the sign-in. See [Remote access](../install/luxdsp/remote-access.md).
 
 ### Sign-in
 
@@ -40,7 +40,7 @@ Through the proxy, LuxDroid opens **Sign in to LuxDSP** and asks for **Password*
 | **Wrong password** | Type the password of LuxDSP again. |
 | **Wrong or already used code** | Wait for the next code of the authenticator and type it. |
 | **Too many attempts: try again in a few minutes** | Wait a few minutes. |
-| **Signing in from outside is closed: set the password and the two-step verification of LuxDSP from home** | Set both on LuxDSP from the home network; see [Access from outside](../install/luxdsp/remote-access.md). |
+| **Remote sign-in is closed: set the password and the two-step verification of LuxDSP from home** | Set both in [Settings → Remote access](../luxdsp/settings.md#remote-access) of LuxDSP, from the home network; see [Remote access](../install/luxdsp/remote-access.md). |
 
 ## Output
 
