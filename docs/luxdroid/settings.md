@@ -157,6 +157,10 @@ The three release settings act only on the LuxDroid USB driver. A released DAC g
 - **Log level**: how much the player writes to its log: **Warning**, **Info** or **Debug**. Default **Info**. **Debug** is for a [diagnostic log](#diagnostic-log) of a problem.
 - **Theme**: **System default**, **Light** or **Dark**. Default **System default**.
 
+## Support the developer
+
+**Support the developer** opens the [Buy Me a Coffee](https://buymeacoffee.com/simonefil) page of the developer in the browser.
+
 ## Diagnostics
 
 The diagnostic log, the play test and the specifications of the output.
