@@ -83,7 +83,7 @@ The entry decides the rate conversion qualities offered in [Output](output.md#sa
 
 ## Remote access
 
-**Remote access** shows whether the remote sign-in is open, and lists the devices signed in remotely. The password and the two-step verification are set on their rows, from the home network only. **Set** or **Change** on **Password** asks for the new password twice, and a change revokes every device; **Set**, **Reset** and **Remove** on **Two-step verification** act on the verification. See [Remote access](../install/luxdsp/remote-access.md).
+**Remote access** shows **Password** and **Two-step verification**, set from the home network only; **Remote sign-in**, open or closed; and **Signed-in devices**, with **Revoke** on each and **Revoke all**. See [Remote access](../install/luxdsp/remote-access.md).
 
 ## DSP engine
 

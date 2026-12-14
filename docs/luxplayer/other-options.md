@@ -53,7 +53,7 @@ LuxDSP can refuse the player. A refusal ends the player with the message `luxpla
 
 `DuplicatePlayerId` means that LuxDSP still holds a session with the same `-I`, often the one of a connection that broke, which ends at its timeout. The player does not stop: it tries again with the pause of the reconnection. When another player with the same ID is really connected, the refusal repeats and the log shows it at each attempt: give each player its own ID.
 
-An address of `-w` that goes through the reverse proxy of LuxDSP ends the player with `luxplayer: server requires a session`: through the proxy LuxDSP takes only signed-in players, and LuxPlayer does not sign in. Give `-w` the address of LuxDSP on the home network; see [Access from outside](../install/luxdsp/remote-access.md).
+An address of `-w` that goes through the reverse proxy of LuxDSP ends the player with `luxplayer: server requires a session`: through the proxy LuxDSP takes only signed-in players, and LuxPlayer does not sign in. Give `-w` the address of LuxDSP on the home network; see [Remote access](../install/luxdsp/remote-access.md).
 
 ## Stop and exit status
 

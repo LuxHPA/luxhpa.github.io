@@ -34,7 +34,7 @@ For example `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, 
 
 ## Remote access password
 
-From the home network LuxDSP never asks for a password. The password of the remote sign-in, through the reverse proxy, is set with the two-step verification in [Settings → Remote access](../../luxdsp/settings.md#remote-access), from the home network: see [Remote access](remote-access.md).
+From the home network LuxDSP opens without a password. The password of the remote sign-in, through the reverse proxy, is set with the two-step verification in [Settings → Remote access](../../luxdsp/settings.md#remote-access), from the home network: see [Remote access](remote-access.md).
 
 ## Values of each installation
 

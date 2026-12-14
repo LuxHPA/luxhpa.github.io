@@ -22,7 +22,7 @@ luxdsp.example.org {
 }
 ```
 
-- **Only a subdomain**: LuxDSP serves its pages from the root of the address, so it does not work under a path such as `example.org/luxdsp`.
+- **A subdomain**: LuxDSP serves its pages from the root of the address, so the proxy gives it the root of a subdomain of its own, such as `luxdsp.example.org`.
 - **`stream_close_delay 5m`** keeps the connections of the players and of the admin open across a reload of Caddy. Without it, each reload drops them and the players reconnect.
 - **Router**: forward port 443 to Caddy. Never forward port 8790.
 - **IPv6**: with IPv6 the computer of LuxDSP can be reachable from outside without any forward. Close port 8790 in the firewall of the router.

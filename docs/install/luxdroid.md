@@ -32,13 +32,13 @@ Both pages are described in full in [Settings](../luxdroid/settings.md#source) a
 
 ## Permissions
 
-When it opens, LuxDroid asks for the permissions it lacks:
+LuxDroid asks for the permissions it lacks:
 
 | Permission | When | What for |
 |---|---|---|
-| Notifications | Android 13 and later | The notification of the player, with its controls, while it plays |
-| Local network | Android 17 and later | The connection to LuxDSP on the home network |
-| Record audio | With **Start when the DAC is plugged in** on, as at first | Android then offers to open LuxDroid also for a DAC that has an input. LuxDroid records nothing. |
+| Notifications | When it opens, on Android 13 and later | The notification of the player, with its controls, while it plays |
+| Local network | When the address of LuxDSP is on the local network, on Android 17 and later | The connection to LuxDSP on the home network |
+| Record audio | When it opens, with **Start when the DAC is plugged in** on, as at first | Android then offers to open LuxDroid also for a DAC that has an input. LuxDroid records nothing. |
 | USB access | For each USB DAC, on **Request access** | The LuxDroid USB driver plays on the DAC directly |
 
 A permission refused at first can be granted later in the Android settings of the app, under **Permissions**. **Start when the DAC is plugged in** is in [Settings → Behavior](../luxdroid/settings.md#behavior).

@@ -25,7 +25,7 @@ The switch turns the player of the phone on and off; turned off, it stays off un
 
 The LuxDSP the phone plays from.
 
-- **Address**: the address of LuxDSP, `http://` or `https://` followed by the host and the port, without a path. Required.
+- **Address**: the address of LuxDSP, `http://` or `https://` followed by the host and, when it is not the default of the scheme, the port, without a path. Required.
 
 The app uses the address as it is, for the music, the player and the [DSP tab](dsp.md):
 

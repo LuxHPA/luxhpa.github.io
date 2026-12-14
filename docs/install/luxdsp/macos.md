@@ -38,7 +38,7 @@ To start LuxDSP at every login, open **System Settings → General → Login Ite
 
 LuxDSP keeps its data in `~/Library/Application Support/LuxDSP`: the database `luxdsp.sqlite3`, the other files of the server, and the log `luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. The log is also in [Diagnostics](../../luxdsp/diagnostics.md).
 
-The settings LuxDSP reads at startup, such as the reverse proxy and its password, come from `LUXDSP_*` environment variables: see [Configuration](configuration.md#windows-and-macos).
+The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from `LUXDSP_*` environment variables: see [Configuration](configuration.md#windows-and-macos).
 
 ## Update and remove
 
