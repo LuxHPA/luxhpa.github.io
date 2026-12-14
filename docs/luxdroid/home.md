@@ -15,7 +15,7 @@ Browsing and playing need LuxDSP, its connection to the music server, and the pl
 
 | Message | What to do |
 |---|---|
-| **LuxDSP not reachable** | LuxDSP does not answer at the address of [Settings → Source](settings.md#source); LuxDroid keeps trying. Check that LuxDSP runs, that the address matches it, and, with the address of the home network, that the phone is on that network. From Android 17, LuxDroid also needs the permission for the local network; see [Installing LuxDroid](../install/luxdroid.md). |
+| **LuxDSP not reachable** | LuxDSP does not answer at the address of [Settings → Source](settings.md#source); LuxDroid keeps trying. Check that LuxDSP runs, that the address matches it, and, with the address of the home network, that the phone is on that network. |
 | **Sign in to LuxDSP** | The address goes through the reverse proxy and LuxDSP asks for the sign-in. Tap the message and sign in; see [Sign-in](settings.md#sign-in). |
 | **LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)** | LuxDSP speaks a newer version of the protocol of the players. Install the latest LuxDroid. N is the protocol version of the phone, M the one of LuxDSP. |
 | **LuxDSP refused this phone: update LuxDSP (protocol N, LuxDSP M)** | LuxDroid speaks a newer version of the protocol of the players. Update LuxDSP to the latest version. |
@@ -23,6 +23,7 @@ Browsing and playing need LuxDSP, its connection to the music server, and the pl
 | **The music server rejected the credentials** | Correct the credentials of **Control** in the source settings of LuxDSP. |
 | **Music server unreachable** | LuxDSP does not reach the music server. Check that the music server runs and that the source settings of LuxDSP point to it. |
 | *Waiting for the output* | The output chosen is not connected: connect it, or choose another one in [Settings → Output](settings.md#output). |
+| *LuxDroid needs access to the local network* | LuxDSP is on the local network, and from Android 17 LuxDroid needs its permission: allow it when the app asks. Once refused, grant it in the Android settings of the app, under **Permissions**: the message clears by itself. See [Installing LuxDroid](../install/luxdroid.md#permissions). |
 | *Waiting for the access to the DAC* | Tap **Request access** on the **Phone player** row of [Settings](settings.md#phone-player) and accept the request of Android. |
 | *Stopped* | The player of the phone is off: turn on **Phone player** in [Settings](settings.md#phone-player). |
 | **The phone does not appear on** followed by the name of the music server | The player of the phone is connected to LuxDSP and waits for the music server to list it, under the name of [Settings → Advanced](settings.md#advanced). |

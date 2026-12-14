@@ -15,6 +15,7 @@ The switch turns the player of the phone on and off; turned off, it stays off un
 | *No source* | No LuxDSP is set: fill in **Source**. |
 | *Waiting for the output* | The output chosen in **Output** is not connected, or the phone has no output that plays. |
 | *Waiting for the access to the DAC* | The driver needs the USB access to the DAC: tap **Request access**. |
+| *LuxDroid needs access to the local network* | LuxDSP is on the local network and the player waits for its permission, which the app asks for: allow it, or grant it under **Permissions** in the Android settings of the app: the player then starts by itself. |
 | *Starting* | The player is starting. |
 | *Stopped* | The player is off. |
 | *LuxDSP not reachable* | The player runs and does not reach LuxDSP at the address of **Source**. |

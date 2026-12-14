@@ -42,12 +42,22 @@ Connecting the phone to the car starts nothing. A command from the car, as play,
 
 ## Messages
 
+While a command of the car turns the player on, the car shows it loading. A problem that does not pass by itself shows as a message, which stays until the cause is gone or another command of the car. With **Open LuxDroid**, the remedy is in the app: with the car parked, tap it and go on on the phone.
+
 | The car shows | What to do |
 |---|---|
-| **Sign in to LuxDSP**, with **Open LuxDroid** | The sign-in through the proxy has expired or was revoked. With the car parked, open LuxDroid on the phone and sign in; see [Sign-in](settings.md#sign-in). |
-| **LuxDSP not reachable**, or another message of the [Home](home.md#messages) of the app | The same cause as in the app, with the same remedy. |
+| **Sign in to LuxDSP**, with **Open LuxDroid** | The sign-in through the proxy has expired or was revoked. Sign in; see [Sign-in](settings.md#sign-in). |
+| *LuxDroid needs access to the local network*, with **Open LuxDroid** | LuxDSP is on the local network, and from Android 17 LuxDroid needs its permission. Allow it when the app asks; once refused, grant it in the Android settings of the app, under **Permissions**. The message clears once it is granted. |
+| *No source*, with **Open LuxDroid** | No LuxDSP is set: fill in [Settings → Source](settings.md#source). |
+| *Waiting for the access to the DAC*, with **Open LuxDroid** | Tap **Request access** on the **Phone player** row of [Settings](settings.md#phone-player) and accept the request of Android. |
+| **LuxDSP not reachable** | LuxDSP does not answer at the address of [Settings → Source](settings.md#source): see the [Requirements](#requirements). |
+| **LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)**, or **update LuxDSP** | As in [Home](home.md#messages). |
+| **No music server connected**, **The music server rejected the credentials**, **Music server unreachable** | The connection of LuxDSP to the music server; as in [Home](home.md#messages). |
+| *Waiting for the output* | The phone has no output that plays. |
+| *Stopped* | The player of the phone did not start on the command of the car: a new command tries again. |
+| **The phone does not appear on** followed by the name of the music server | The music server does not list the player of the phone; as in [Home](home.md#messages). |
 
-With the player of the phone off and nothing else wrong, the car shows it stopped, with no message: play starts it.
+**Sign in to LuxDSP**, the local network and **LuxDSP not reachable** show also with the player of the phone off. With the player off and nothing else wrong, the car shows it stopped, with no message: play starts it.
 
 ## Output
 
