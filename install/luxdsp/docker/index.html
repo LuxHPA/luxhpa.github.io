@@ -835,6 +835,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1538,6 +1565,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1943,7 +1997,7 @@
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/luxdsp:/data:rw</span>
 </code></pre></div>
 <ul>
-<li><strong><code>network_mode: host</code></strong>: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on ports 8790, 8791 and 8792 of the host. The image listens on all the interfaces, without an admin password.</li>
+<li><strong><code>network_mode: host</code></strong>: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on port 8790 of the host. The image listens on all the interfaces. LuxDSP sees the address each connection comes from, which tells the home network from the <a href="../remote-access/">remote access</a>: on a bridge network, Docker forwards IPv6 to a published port of a container with IPv4 only from the address of its bridge, such as <code>172.17.0.1</code>, which counts as the home network.</li>
 <li><strong><code>user</code></strong>: the user and group the server runs as. They own the data folder.</li>
 <li>
 <p><strong><code>volumes</code></strong>: the folder of the host that holds the database, the files and the log of LuxDSP, mounted on <code>/data</code>. Create it before the first start, owned by the user of <code>user</code>:</p>
@@ -1960,9 +2014,9 @@
 </code></pre></div>
 <p>Open <code>http://&lt;host&gt;:8790</code> in a browser and continue with <a href="../../first-start/">First start</a>.</p>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
-<p>The variables of <a href="../configuration/">Configuration</a> go in an <code>environment</code> section of the service, for example the admin password and the log level:</p>
+<p>The variables of <a href="../configuration/">Configuration</a> go in an <code>environment</code> section of the service, for example the reverse proxy of the remote access and the log level:</p>
 <div class="language-yaml highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">      </span><span class="nt">LUXDSP_ADMIN_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"a</span><span class="nv"> </span><span class="s">password"</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">      </span><span class="nt">LUXDSP_TRUSTED_PROXIES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.2</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">      </span><span class="nt">LUXDSP_LOG_LEVEL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">info</span>
 </code></pre></div>
 <p><code>docker compose up -d</code> applies a change by recreating the container. The output of the server is in <code>docker logs luxdsp</code>.</p>

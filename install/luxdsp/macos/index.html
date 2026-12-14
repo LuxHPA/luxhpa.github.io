@@ -852,6 +852,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1555,6 +1582,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1985,14 +2039,14 @@
 </ol>
 <p>From then on LuxDSP opens like any other app. When it first connects to the music server and the players, macOS asks to let LuxDSP find and connect to devices on the local network: allow it. The choice stays in <strong>System Settings → Privacy &amp; Security → Local Network</strong>.</p>
 <h2 id="start-and-quit">Start and quit<a class="headerlink" href="#start-and-quit" title="Permanent link">&para;</a></h2>
-<p>Opening LuxDSP starts the server on all the interfaces of the Mac, on ports 8790, 8791 and 8792, without an admin password, and puts the LuxDSP icon in the menu bar. A click on the icon opens its menu, with the state of the server, <strong>Open LuxDSP</strong>, which opens the admin in the browser, the version and <strong>Quit</strong>. The menu is described in <a href="../../../luxdsp/tray-icon/">Tray icon</a>.</p>
+<p>Opening LuxDSP starts the server on all the interfaces of the Mac, on port 8790, and puts the LuxDSP icon in the menu bar. A click on the icon opens its menu, with the state of the server, <strong>Open LuxDSP</strong>, which opens the admin in the browser, the version and <strong>Quit</strong>. The menu is described in <a href="../../../luxdsp/tray-icon/">Tray icon</a>.</p>
 <p><strong>Quit</strong> stops the server and closes the app. Opening LuxDSP while it already runs opens the admin.</p>
 <p>Continue with <a href="../../first-start/">First start</a>.</p>
 <h3 id="open-at-login">Open at login<a class="headerlink" href="#open-at-login" title="Permanent link">&para;</a></h3>
 <p>To start LuxDSP at every login, open <strong>System Settings → General → Login Items &amp; Extensions</strong>, choose <strong>+</strong> under <strong>Open at Login</strong> and select <strong>LuxDSP</strong> in Applications.</p>
 <h2 id="data-and-log">Data and log<a class="headerlink" href="#data-and-log" title="Permanent link">&para;</a></h2>
 <p>LuxDSP keeps its data in <code>~/Library/Application Support/LuxDSP</code>: the database <code>luxdsp.sqlite3</code>, the other files of the server, and the log <code>luxdsp.log</code>, which moves to <code>luxdsp.log.1</code> at 5 MB. The log is also in <a href="../../../luxdsp/diagnostics/">Diagnostics</a>.</p>
-<p>The settings LuxDSP reads at startup, such as the admin password, come from <code>LUXDSP_*</code> environment variables: see <a href="../configuration/#windows-and-macos">Configuration</a>.</p>
+<p>The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from <code>LUXDSP_*</code> environment variables: see <a href="../configuration/#windows-and-macos">Configuration</a>.</p>
 <h2 id="update-and-remove">Update and remove<a class="headerlink" href="#update-and-remove" title="Permanent link">&para;</a></h2>
 <p>To update, quit LuxDSP, download the new disk image and drag <strong>LuxDSP</strong> onto <strong>Applications</strong> again, replacing the old app. The new app may ask for <strong>Open Anyway</strong> once more. The data stays.</p>
 <p>To remove LuxDSP, quit it and move the app from Applications to the Trash. The data in <code>~/Library/Application Support/LuxDSP</code> stays, and you delete the folder to remove it.</p>

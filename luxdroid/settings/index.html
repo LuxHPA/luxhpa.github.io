@@ -723,6 +723,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1432,6 +1459,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sign-in
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1601,6 +1645,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#support-the-developer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Support the developer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#diagnostics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1723,6 +1778,33 @@
     
   
   Notification and remote controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
 
     
   </span>
@@ -1996,6 +2078,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sign-in
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2158,6 +2257,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Advanced
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#support-the-developer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Support the developer
       </span>
     </span>
   </a>
@@ -2336,6 +2446,10 @@
 <td>The driver needs the USB access to the DAC: tap <strong>Request access</strong>.</td>
 </tr>
 <tr>
+<td><em>LuxDroid needs access to the local network</em></td>
+<td>LuxDSP is on the local network and the player waits for its permission, which the app asks for: allow it. After a refusal it is asked again when you turn the player on, or from the message in <a href="../home/">Home</a>; once Android no longer asks, that message opens the Android settings of the app. Once granted, the player starts within a few seconds, or, when Android has meanwhile suspended LuxDroid in the background, as soon as LuxDroid opens again.</td>
+</tr>
+<tr>
 <td><em>Starting</em></td>
 <td>The player is starting.</td>
 </tr>
@@ -2345,7 +2459,7 @@
 </tr>
 <tr>
 <td><em>LuxDSP not reachable</em></td>
-<td>The player runs and does not reach LuxDSP at the address and player port of <strong>Source</strong>.</td>
+<td>The player runs and does not reach LuxDSP at the address of <strong>Source</strong>.</td>
 </tr>
 <tr>
 <td><em>Playing</em>, <em>Paused</em>, <em>Idle</em></td>
@@ -2356,12 +2470,38 @@
 <h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
 <p>The LuxDSP the phone plays from.</p>
 <ul>
-<li><strong>Address</strong>: the host name or IP address of LuxDSP. Required.</li>
-<li><strong>Web UI port</strong>: the port of the web interface, the API and the live updates of LuxDSP, from 1 to 65535. Default 8790.</li>
-<li><strong>Player port</strong>: the port where LuxDSP waits for its players, from 1 to 65535. Default 8791.</li>
-<li><strong>LuxDSP password</strong>: the administrator password of LuxDSP. The field shows when LuxDSP, asked at the address and web port typed, says it has a password, or when one is already saved. The app signs in with it to browse the music, to follow the player and to show the <a href="../dsp/">DSP tab</a>.</li>
+<li><strong>Address</strong>: the address of LuxDSP, <code>http://</code> or <code>https://</code> followed by the host and, when it is not the default of the scheme, the port, without a path. Required.</li>
+<li><strong>Accept self-signed certificates</strong>: on, an <code>https://</code> address is accepted with any certificate, such as a self-signed one. Anyone between the phone and LuxDSP can then read the password, the code and the music. Default off.</li>
 </ul>
-<p>Change the ports only when LuxDSP runs with other ports; they must match the ones of LuxDSP.</p>
+<p>The app uses the address as it is, for the music, the player and the <a href="../dsp/">DSP tab</a>:</p>
+<ul>
+<li>The address of LuxDSP on the home network, such as <code>http://192.168.1.10:8790</code>, connects directly, without a sign-in. It works only on the home network.</li>
+<li>The address of the reverse proxy of LuxDSP, such as <code>https://luxdsp.example.org</code>, goes through the proxy everywhere, at home too, and needs the sign-in. See <a href="../../install/luxdsp/remote-access/">Remote access</a>.</li>
+</ul>
+<h3 id="sign-in">Sign-in<a class="headerlink" href="#sign-in" title="Permanent link">&para;</a></h3>
+<p>Through the proxy, LuxDroid opens <strong>Sign in to LuxDSP</strong> and asks for <strong>Password</strong>, the password of LuxDSP, and <strong>Authenticator code</strong>, the code of the two-step verification. The device takes the name of the model of the phone in the signed-in devices of LuxDSP. The app then stays signed in as long as it reaches LuxDSP at least once every 30 days; past that, or after a revocation in LuxDSP, it asks again.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wrong password or code</strong></td>
+<td>LuxDSP checks the two together and does not tell which is wrong, and a code works once. Type the password again with the next code of the authenticator.</td>
+</tr>
+<tr>
+<td><strong>Too many attempts: try again in a few minutes</strong></td>
+<td>Wait a few minutes.</td>
+</tr>
+<tr>
+<td><strong>Remote sign-in is closed: set the password and the two-step verification, or reopen it, from home</strong></td>
+<td>From the home network, in <a href="../../luxdsp/settings/#remote-access">Settings → Remote access</a> of LuxDSP: set both, or, after too many wrong attempts, tap <strong>Reopen</strong>. See <a href="../../install/luxdsp/remote-access/">Remote access</a>.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 <p>Where the player plays and with which driver. The drivers, where each appears and how close to the DAC it gets are in <a href="../output-drivers/">Output drivers</a>.</p>
 <p><img alt="The Output page with the USB driver chosen" src="../../assets/screenshots/luxdroid-settings-output.webp" /></p>
@@ -2452,6 +2592,8 @@
 <li><strong>Log level</strong>: how much the player writes to its log: <strong>Warning</strong>, <strong>Info</strong> or <strong>Debug</strong>. Default <strong>Info</strong>. <strong>Debug</strong> is for a <a href="#diagnostic-log">diagnostic log</a> of a problem.</li>
 <li><strong>Theme</strong>: <strong>System default</strong>, <strong>Light</strong> or <strong>Dark</strong>. Default <strong>System default</strong>.</li>
 </ul>
+<h2 id="support-the-developer">Support the developer<a class="headerlink" href="#support-the-developer" title="Permanent link">&para;</a></h2>
+<p><strong>Support the developer</strong> opens the <a href="https://buymeacoffee.com/simonefil">Buy Me a Coffee</a> page of the developer in the browser.</p>
 <h2 id="diagnostics">Diagnostics<a class="headerlink" href="#diagnostics" title="Permanent link">&para;</a></h2>
 <p>The diagnostic log, the play test and the specifications of the output.</p>
 <p><img alt="Diagnostics with the result of a verification" src="../../assets/screenshots/luxdroid-diagnostics.webp" /></p>

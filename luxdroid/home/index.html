@@ -723,6 +723,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1486,6 +1513,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1831,11 +1885,11 @@
 <tbody>
 <tr>
 <td><strong>LuxDSP not reachable</strong></td>
-<td>LuxDSP does not answer at the address and web port of <a href="../settings/#source">Settings → Source</a>; LuxDroid keeps trying. Check that LuxDSP runs, that the address and the ports match it, and that the phone is on the same network. From Android 17, LuxDroid also needs the permission for the local network; see <a href="../../install/luxdroid/">Installing LuxDroid</a>.</td>
+<td>LuxDSP does not answer at the address of <a href="../settings/#source">Settings → Source</a>; LuxDroid keeps trying. Check that LuxDSP runs, that the address matches it, and, with the address of the home network, that the phone is on that network.</td>
 </tr>
 <tr>
-<td><strong>LuxDSP refused the password</strong></td>
-<td>Type the administrator password of LuxDSP in <strong>LuxDSP password</strong> of <a href="../settings/#source">Settings → Source</a>.</td>
+<td><strong>Sign in to LuxDSP</strong></td>
+<td>The address goes through the reverse proxy and LuxDSP asks for the sign-in. Tap the message and sign in; see <a href="../settings/#sign-in">Sign-in</a>.</td>
 </tr>
 <tr>
 <td><strong>LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)</strong></td>
@@ -1860,6 +1914,10 @@
 <tr>
 <td><em>Waiting for the output</em></td>
 <td>The output chosen is not connected: connect it, or choose another one in <a href="../settings/#output">Settings → Output</a>.</td>
+</tr>
+<tr>
+<td><em>LuxDroid needs access to the local network</em></td>
+<td>LuxDSP is on the local network, and from Android 17 LuxDroid needs its permission: allow it when the app asks. After a refusal the app does not ask again by itself: tap the message to be asked again, or, once Android no longer asks, to open the Android settings of the app, where you grant it under <strong>Permissions</strong>. Once it is granted the message clears within a few seconds, or, when Android has meanwhile suspended LuxDroid in the background, as soon as LuxDroid opens again. See <a href="../../install/luxdroid/#permissions">Installing LuxDroid</a>.</td>
 </tr>
 <tr>
 <td><em>Waiting for the access to the DAC</em></td>

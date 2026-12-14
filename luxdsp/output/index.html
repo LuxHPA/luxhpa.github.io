@@ -723,6 +723,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1106,6 +1133,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         By source type
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Opus
       </span>
     </span>
   </a>
@@ -1708,6 +1746,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -2005,6 +2070,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#opus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Opus
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2256,7 +2332,7 @@
 
 
 <h1 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h1>
-<p>The <strong>Output</strong> dialog decides what LuxDSP sends to one player: the source as it is, or a conversion to a PCM or DSD format the player accepts. Open it with <strong>Output</strong> on the card of the player in <a href="../players/">Players</a>.</p>
+<p>The <strong>Output</strong> dialog decides what LuxDSP sends to one player: the source as it is, or a conversion to a PCM, DSD or Opus format the player accepts. Open it with <strong>Output</strong> on the card of the player in <a href="../players/">Players</a>.</p>
 <p><img alt="The Output dialog in By source type mode, with the advanced options open" src="../../assets/screenshots/luxdsp-output.png" /></p>
 <h2 id="how-the-dialog-works">How the dialog works<a class="headerlink" href="#how-the-dialog-works" title="Permanent link">&para;</a></h2>
 <p>The choices come from the formats the player declares when it connects: its rates, depths and DSD rates, after its start options apply (see <a href="../players/#player-information">Player information</a>). Every change goes to the server, which checks it against those formats for every source rate it plays (PCM from 44.1 to 768 kHz, DSD from DSD64 to DSD1024) and answers with the choices that remain valid. A list holds only the entries the player can take for every source of that kind.</p>
@@ -2269,7 +2345,7 @@
 <p><strong>Bit-perfect</strong> sends the source unchanged: PCM samples at their rate, in the widest depth the player declares at that rate, and DSD at its own rate. Nothing runs on the samples, so a bit-perfect player takes no DSP profile.</p>
 <p>Bit-perfect is checked track by track. A source the player cannot take as it is stops with "Bit-perfect: the player does not accept the source (…)" on the card of the player.</p>
 <h2 id="conversion">Conversion<a class="headerlink" href="#conversion" title="Permanent link">&para;</a></h2>
-<p>With bit-perfect off, <strong>Conversion</strong> has two entries.</p>
+<p>With bit-perfect off, <strong>Conversion</strong> has three entries: <strong>Automatic</strong>, <strong>By source type</strong> and <strong>Opus</strong>. <strong>Opus</strong> appears only for a player that decodes Opus.</p>
 <h3 id="automatic">Automatic<a class="headerlink" href="#automatic" title="Permanent link">&para;</a></h3>
 <p>The server picks the output for each source:</p>
 <ul>
@@ -2280,6 +2356,11 @@
 <p>The rate conversion uses <strong>Very high (175 dB)</strong> with linear phase, or <strong>Extreme (150 dB)</strong> where the engine in use computes in single precision.</p>
 <h3 id="by-source-type">By source type<a class="headerlink" href="#by-source-type" title="Permanent link">&para;</a></h3>
 <p><strong>By source type</strong> gives one section to <strong>PCM sources</strong> and one to <strong>DSD sources</strong>, each with its own output. <strong>Output format</strong> chooses <strong>PCM</strong> or <strong>DSD</strong> for that kind of source; the fields below follow the format chosen.</p>
+<h3 id="opus">Opus<a class="headerlink" href="#opus" title="Permanent link">&para;</a></h3>
+<p><strong>Opus</strong> compresses every source for a player on a slow network, such as a phone on the mobile network. The audio goes out as Opus at 48 kHz, stereo: a PCM source goes to 48 kHz with the rate conversion of <strong>Automatic</strong>, a DSD source goes to PCM and then to 48 kHz, and the encoder adds no dither. The DSP profile of the player runs before the encoder. Opus is lossy, so a player on Opus is never bit-perfect.</p>
+<p><strong>Bit rate</strong> sets the target of the encoder, which varies its bit rate with the music: 96, 128, 160, 192, 256 or 320 kbps. Default 192 kbps. A change of bit rate applies at once, as the other changes.</p>
+<p>The player decodes Opus to 48 kHz PCM, so it declares Opus only when its output plays 48 kHz. Of the LuxHPA players, only <a href="../../luxdroid/home/">LuxDroid</a> decodes Opus. A saved Opus conversion on a player that no longer declares Opus shows as unavailable, and the player does not play until you choose another conversion.</p>
+<p>The <a href="../signal-path/">signal path</a> shows the encoder as <strong>Opus encoder</strong>, with <em>Opus · 48 kHz · 192 kbps · VBR</em>; the <a href="../players/#the-player-card">card of the player</a> shows the output as <em>Opus 48 kHz · 192 kbps</em>.</p>
 <h2 id="pcm-output">PCM output<a class="headerlink" href="#pcm-output" title="Permanent link">&para;</a></h2>
 <h3 id="rate">Rate<a class="headerlink" href="#rate" title="Permanent link">&para;</a></h3>
 <ul>

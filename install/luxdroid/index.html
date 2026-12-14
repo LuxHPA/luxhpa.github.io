@@ -731,6 +731,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../luxdsp/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1542,6 +1569,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1932,10 +1986,7 @@
 <h3 id="luxdsp">LuxDSP<a class="headerlink" href="#luxdsp" title="Permanent link">&para;</a></h3>
 <p><img alt="The LuxDSP page of the first start" src="../../assets/screenshots/luxdroid-setup-luxdsp.webp" /></p>
 <ul>
-<li><strong>Address</strong>: the name or IP address of the computer of LuxDSP.</li>
-<li><strong>Web UI port</strong>: 8790, the port of the admin of LuxDSP.</li>
-<li><strong>Player port</strong>: 8791, the port where LuxDSP waits for its players.</li>
-<li><strong>LuxDSP password</strong>: the admin password of LuxDSP. The field appears when LuxDSP has one.</li>
+<li><strong>Address</strong>: the address of LuxDSP, such as <code>http://192.168.1.10:8790</code> on the home network, or the address of its reverse proxy, such as <code>https://luxdsp.example.org</code>; see <a href="../../luxdroid/settings/#source">Settings → Source</a>.</li>
 </ul>
 <h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
 <p><img alt="The Output page of the first start" src="../../assets/screenshots/luxdroid-setup-output.webp" /></p>
@@ -1945,7 +1996,7 @@
 </ul>
 <p>Both pages are described in full in <a href="../../luxdroid/settings/#source">Settings</a> and <a href="../../luxdroid/output-drivers/">Output drivers</a>; they stay in the <strong>Settings</strong> tab.</p>
 <h2 id="permissions">Permissions<a class="headerlink" href="#permissions" title="Permanent link">&para;</a></h2>
-<p>When it opens, LuxDroid asks for the permissions it lacks:</p>
+<p>LuxDroid asks for the permissions it lacks:</p>
 <table>
 <thead>
 <tr>
@@ -1957,17 +2008,17 @@
 <tbody>
 <tr>
 <td>Notifications</td>
-<td>Android 13 and later</td>
+<td>When it opens, on Android 13 and later</td>
 <td>The notification of the player, with its controls, while it plays</td>
 </tr>
 <tr>
 <td>Local network</td>
-<td>Android 17 and later</td>
+<td>When the address of LuxDSP is on the local network, on Android 17 and later</td>
 <td>The connection to LuxDSP on the home network</td>
 </tr>
 <tr>
 <td>Record audio</td>
-<td>With <strong>Start when the DAC is plugged in</strong> on, as at first</td>
+<td>When it opens, with <strong>Start when the DAC is plugged in</strong> on, as at first</td>
 <td>Android then offers to open LuxDroid also for a DAC that has an input. LuxDroid records nothing.</td>
 </tr>
 <tr>

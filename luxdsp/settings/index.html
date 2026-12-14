@@ -723,6 +723,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdsp/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1297,6 +1324,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#remote-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remote access
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dsp-engine" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1552,6 +1590,33 @@
     
   
   Notification and remote controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
 
     
   </span>
@@ -1884,6 +1949,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#remote-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remote access
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dsp-engine" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1968,7 +2044,7 @@
 
 
 <h1 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h1>
-<p><strong>Settings</strong> connects LuxDSP to the music server, sets how the server processes audio and shows the state of the DSP engine. The address of the admin interface, its password and the ports of the server are set at installation, in <a href="../../install/luxdsp/configuration/">Configuration</a>.</p>
+<p><strong>Settings</strong> connects LuxDSP to the music server, sets how the server processes audio and shows the state of the DSP engine. The address and port of the server and the reverse proxy of the remote access are set at installation, in <a href="../../install/luxdsp/configuration/">Configuration</a>.</p>
 <p><img alt="The Settings page with the source connected and its control on" src="../../assets/screenshots/luxdsp-settings.png" /></p>
 <h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
 <p>LuxDSP takes the music from the music server over SlimProto, the protocol of Squeezebox players: for each LuxPlayer or LuxDroid that connects, the server connects to the music server as a Squeezebox player.</p>
@@ -2055,14 +2131,14 @@
 <li><strong>Multi-threaded</strong>: SoX spreads the channels of most filters over several threads of the CPU. It gains most with a larger buffer, such as 131,072, and it is designed for one SoX at a time.</li>
 </ul>
 <h2 id="players">Players<a class="headerlink" href="#players" title="Permanent link">&para;</a></h2>
-<p><strong>Players</strong> shows the network settings the players connect with, set at installation (see <a href="../../install/luxdsp/configuration/">Configuration</a>):</p>
+<p><strong>Players</strong> shows the timing of the players, set at installation (see <a href="../../install/luxdsp/configuration/">Configuration</a>):</p>
 <ul>
-<li><strong>Player control</strong>: the address and port of the control connection.</li>
-<li><strong>Audio to the players</strong>: the address and port of the audio connection.</li>
 <li><strong>Heartbeat</strong>: the time between two heartbeats the server sends to a player.</li>
 <li><strong>Player disconnected after</strong>: the silence after which the server drops a player.</li>
 <li><strong>Connected players</strong>: how many players are connected now.</li>
 </ul>
+<h2 id="remote-access">Remote access<a class="headerlink" href="#remote-access" title="Permanent link">&para;</a></h2>
+<p><strong>Remote access</strong> shows <strong>Password</strong> and <strong>Two-step verification</strong>, set from the home network only; <strong>Remote sign-in</strong>, open or closed, with <strong>Reopen</strong> after too many wrong passwords or codes; and <strong>Signed-in devices</strong>, with <strong>Revoke</strong> on each and <strong>Revoke all</strong>. See <a href="../../install/luxdsp/remote-access/">Remote access</a>.</p>
 <h2 id="dsp-engine">DSP engine<a class="headerlink" href="#dsp-engine" title="Permanent link">&para;</a></h2>
 <p><strong>DSP engine</strong> shows what the server found when it checked SoX at startup.</p>
 <ul>

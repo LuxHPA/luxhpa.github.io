@@ -852,6 +852,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1555,6 +1582,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1981,10 +2035,10 @@
 <ul>
 <li>the program in <code>C:\Program Files\LuxDSP</code>: the app <code>luxdsp-tray.exe</code>, the server with sox_ng2 and the web interface in <code>server\</code>, the manual and the licenses in <code>doc\</code>;</li>
 <li><strong>LuxDSP</strong> in the Start menu;</li>
-<li>three inbound rules in Windows Firewall, "LuxDSP TCP 8790", "LuxDSP TCP 8791" and "LuxDSP TCP 8792", which let the players and the browsers of the network reach LuxDSP.</li>
+<li>an inbound rule in Windows Firewall, "LuxDSP TCP 8790", which lets the players and the browsers of the network reach LuxDSP.</li>
 </ul>
 <h2 id="start-and-quit">Start and quit<a class="headerlink" href="#start-and-quit" title="Permanent link">&para;</a></h2>
-<p>Open <strong>LuxDSP</strong> from the Start menu. The server starts on all the interfaces of the computer, on ports 8790, 8791 and 8792, without an admin password, and the LuxDSP icon appears in the notification area. A left click on the icon opens the admin in the browser; a right click opens its menu, with the state of the server, <strong>Open LuxDSP</strong>, the version and <strong>Quit</strong>. The menu is described in <a href="../../../luxdsp/tray-icon/">Tray icon</a>.</p>
+<p>Open <strong>LuxDSP</strong> from the Start menu. The server starts on all the interfaces of the computer, on port 8790, and the LuxDSP icon appears in the notification area. A left click on the icon opens the admin in the browser; a right click opens its menu, with the state of the server, <strong>Open LuxDSP</strong>, the version and <strong>Quit</strong>. The menu is described in <a href="../../../luxdsp/tray-icon/">Tray icon</a>.</p>
 <p><strong>Quit</strong> stops the server and closes the app. Opening LuxDSP while it already runs opens the admin.</p>
 <p>Continue with <a href="../../first-start/">First start</a>.</p>
 <h3 id="start-with-windows">Start with Windows<a class="headerlink" href="#start-with-windows" title="Permanent link">&para;</a></h3>
@@ -1997,7 +2051,7 @@
 <p><strong>Settings → Apps → Startup</strong> then lists LuxDSP, with a switch that turns its start on and off.</p>
 <h2 id="data-and-log">Data and log<a class="headerlink" href="#data-and-log" title="Permanent link">&para;</a></h2>
 <p>LuxDSP keeps its data in <code>%LOCALAPPDATA%\LuxDSP</code> of the user who opens it: the database <code>luxdsp.sqlite3</code>, the other files of the server, and the log <code>luxdsp.log</code>, which moves to <code>luxdsp.log.1</code> at 5 MB. The log is also in <a href="../../../luxdsp/diagnostics/">Diagnostics</a>.</p>
-<p>The settings LuxDSP reads at startup, such as the admin password, come from <code>LUXDSP_*</code> environment variables of the user: see <a href="../configuration/#windows-and-macos">Configuration</a>.</p>
+<p>The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from <code>LUXDSP_*</code> environment variables of the user: see <a href="../configuration/#windows-and-macos">Configuration</a>.</p>
 <h2 id="update-and-uninstall">Update and uninstall<a class="headerlink" href="#update-and-uninstall" title="Permanent link">&para;</a></h2>
 <p>To update, quit LuxDSP, download the new MSI and open it: it replaces the installed version. The data in <code>%LOCALAPPDATA%\LuxDSP</code> stays.</p>
 <p>To uninstall, quit LuxDSP and remove <strong>LuxDSP</strong> in <strong>Settings → Apps → Installed apps</strong>. The program, the Start menu entry and the firewall rules go away; the data in <code>%LOCALAPPDATA%\LuxDSP</code> stays, and you delete the folder to remove it.</p>

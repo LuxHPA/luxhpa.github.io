@@ -34,6 +34,9 @@
         <loc>https://luxhpa.github.io/install/luxdsp/macos/</loc>
       </url>
       <url>
+        <loc>https://luxhpa.github.io/install/luxdsp/remote-access/</loc>
+      </url>
+      <url>
         <loc>https://luxhpa.github.io/install/luxdsp/vulkan/</loc>
       </url>
       <url>
@@ -44,6 +47,9 @@
       </url>
       <url>
         <loc>https://luxhpa.github.io/install/luxplayer/start-at-boot/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdroid/android-auto/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdroid/dsp/</loc>

@@ -800,6 +800,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./luxdsp/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1503,6 +1530,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1845,29 +1899,7 @@
 <li><strong>LuxDSP</strong> runs on a computer of your home network that stays on while you listen. It can share the computer of the music server, or run on another one that reaches it.</li>
 <li><strong>A player</strong> runs where the DAC is connected: LuxPlayer on a computer or a streamer, LuxDroid on an Android phone. One LuxDSP serves all the players of the network.</li>
 </ul>
-<p>LuxDSP is made for the home network: the players and the browsers of the same network reach it on its three ports.</p>
-<table>
-<thead>
-<tr>
-<th>Port</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>8790</td>
-<td>The web interface, its API and the live updates, which LuxDroid also uses</td>
-</tr>
-<tr>
-<td>8791</td>
-<td>The control connection of the players</td>
-</tr>
-<tr>
-<td>8792</td>
-<td>The audio connection of the players</td>
-</tr>
-</tbody>
-</table>
+<p>LuxDSP is made for the home network: the players and the browsers of the same network reach it on one port, 8790, which carries the web interface, its API, the live updates and the connections of the players. From outside the home LuxDSP is reached through a reverse proxy: see <a href="luxdsp/remote-access/">Remote access</a>.</p>
 <h2 id="install-luxdsp">Install LuxDSP<a class="headerlink" href="#install-luxdsp" title="Permanent link">&para;</a></h2>
 <p>Each way installs the same server; they differ in who starts it and where it keeps its data.</p>
 <table>

@@ -20,7 +20,7 @@
         <link rel="prev" href="../vulkan/">
       
       
-        <link rel="next" href="../../first-start/">
+        <link rel="next" href="../remote-access/">
       
       
         
@@ -800,10 +800,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#admin-password" class="md-nav__link">
+  <a href="#remote-access-password" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Admin password
+        Remote access password
       </span>
     </span>
   </a>
@@ -842,6 +842,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1550,6 +1577,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1820,10 +1874,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#admin-password" class="md-nav__link">
+  <a href="#remote-access-password" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Admin password
+        Remote access password
       </span>
     </span>
   </a>
@@ -1954,7 +2008,7 @@
 
 
 <h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
-<p>LuxDSP reads a few settings at startup, from <code>LUXDSP_*</code> environment variables: the admin password, the addresses it listens on, the timing of the players, the folders and the log. Everything else, such as the music server and the processing, is set in the admin and kept in the database. A change to a variable applies at the next start of the server.</p>
+<p>LuxDSP reads a few settings at startup, from <code>LUXDSP_*</code> environment variables: the address it listens on, the reverse proxy of the remote access, the timing of the players, the folders and the log. Everything else, such as the music server and the processing, is set in the admin and kept in the database. A change to a variable applies at the next start of the server.</p>
 <p>An invalid value stops the start, and the log names the variable and the reason, for example "LUXDSP_PLAYER_TIMEOUT_MS must be at least three heartbeat intervals and at most 300000".</p>
 <h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
 <table>
@@ -1967,24 +2021,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>LUXDSP_ADMIN_PASSWORD</code></td>
-<td>The password the admin asks for, also used by LuxDroid. When set, it holds at least one character.</td>
-<td>Unset: the admin opens without a login</td>
-</tr>
-<tr>
 <td><code>LUXDSP_BIND</code></td>
-<td>The address and port of the web interface, its API and the live updates</td>
+<td>The address and port of the web interface, its API, the live updates and the players</td>
 <td><code>127.0.0.1:8790</code></td>
 </tr>
 <tr>
-<td><code>LUXDSP_PLAYER_CONTROL_BIND</code></td>
-<td>The address and port of the control connection of the players</td>
-<td><code>127.0.0.1:8791</code></td>
-</tr>
-<tr>
-<td><code>LUXDSP_PLAYER_AUDIO_BIND</code></td>
-<td>The address and port of the audio connection of the players</td>
-<td><code>127.0.0.1:8792</code></td>
+<td><code>LUXDSP_TRUSTED_PROXIES</code></td>
+<td>The reverse proxies that reach LuxDSP from outside the home: IP addresses or networks, such as <code>192.168.1.2</code> or <code>172.17.0.0/16</code>, separated by commas</td>
+<td>Unset: no remote access</td>
 </tr>
 <tr>
 <td><code>LUXDSP_PLAYER_HEARTBEAT_INTERVAL_MS</code></td>
@@ -2017,11 +2061,6 @@
 <td>Unset: errors only, and the level of <a href="../../../luxdsp/diagnostics/">Diagnostics</a> applies</td>
 </tr>
 <tr>
-<td><code>LUXDSP_SECURE_COOKIE</code></td>
-<td><code>true</code> marks the session cookie of the admin as <code>Secure</code>, for an admin served over HTTPS by a reverse proxy</td>
-<td><code>false</code></td>
-</tr>
-<tr>
 <td><code>LUXDSP_EXIT_ON_STDIN_CLOSE</code></td>
 <td><code>true</code> stops the server when its standard input closes; the Windows and macOS app sets it for the server it starts</td>
 <td><code>false</code></td>
@@ -2033,7 +2072,7 @@
 </tr>
 </tbody>
 </table>
-<p>The three addresses are distinct. <code>0.0.0.0</code> listens on all the interfaces of the computer, <code>127.0.0.1</code> on the computer alone. The players connect to the control port and receive the audio port from the server; the admin shows both in <a href="../../../luxdsp/settings/#players">Settings → Players</a>.</p>
+<p><code>0.0.0.0</code> listens on all the interfaces of the computer, <code>127.0.0.1</code> on the computer alone. The players connect to the same port as the browsers.</p>
 <p>The switches take <code>true</code>, <code>yes</code> or <code>1</code>, and <code>false</code>, <code>no</code> or <code>0</code>.</p>
 <h3 id="log-level">Log level<a class="headerlink" href="#log-level" title="Permanent link">&para;</a></h3>
 <p><code>LUXDSP_LOG_LEVEL</code> holds directives separated by commas:</p>
@@ -2042,8 +2081,8 @@
 <li><code>target=level</code>, which applies to a part: <code>luxdsp</code> is the server, <code>microsoft</code> and <code>system</code> are the .NET libraries, which stay at errors unless a directive names them.</li>
 </ul>
 <p>For example <code>info</code> or <code>luxdsp=debug,microsoft=warn</code>. While the variable is set, <a href="../../../luxdsp/diagnostics/">Diagnostics</a> reads <em>Set when the server started</em>.</p>
-<h2 id="admin-password">Admin password<a class="headerlink" href="#admin-password" title="Permanent link">&para;</a></h2>
-<p>Without <code>LUXDSP_ADMIN_PASSWORD</code> the admin opens to anyone who reaches port 8790. With it, the admin opens on <strong>Sign in to LuxDSP</strong>, and LuxDroid asks for the same password in its settings.</p>
+<h2 id="remote-access-password">Remote access password<a class="headerlink" href="#remote-access-password" title="Permanent link">&para;</a></h2>
+<p>From the home network LuxDSP opens without a password. The password of the remote sign-in, through the reverse proxy, is set with the two-step verification in <a href="../../../luxdsp/settings/#remote-access">Settings → Remote access</a>, from the home network: see <a href="../remote-access/">Remote access</a>.</p>
 <h2 id="values-of-each-installation">Values of each installation<a class="headerlink" href="#values-of-each-installation" title="Permanent link">&para;</a></h2>
 <p>Each installation sets some variables for the server. A variable you set in the place of the last column wins over them, except the data folder and the log file of the LMS plugin, which the plugin always sets.</p>
 <table>
@@ -2059,42 +2098,42 @@
 <tbody>
 <tr>
 <td><a href="../lms-plugin/">LMS plugin</a></td>
-<td><code>0.0.0.0</code>, ports 8790–8792</td>
+<td><code>0.0.0.0</code>, port 8790</td>
 <td><code>LuxDSP</code> in the LMS preferences folder</td>
 <td><code>luxdsp.log</code> in the LMS log folder</td>
 <td>The environment of LMS</td>
 </tr>
 <tr>
 <td><a href="../windows/">Windows</a></td>
-<td><code>0.0.0.0</code>, ports 8790–8792</td>
+<td><code>0.0.0.0</code>, port 8790</td>
 <td><code>%LOCALAPPDATA%\LuxDSP</code></td>
 <td><code>luxdsp.log</code> in the data folder</td>
 <td>The environment variables of the user</td>
 </tr>
 <tr>
 <td><a href="../macos/">macOS</a></td>
-<td><code>0.0.0.0</code>, ports 8790–8792</td>
+<td><code>0.0.0.0</code>, port 8790</td>
 <td><code>~/Library/Application Support/LuxDSP</code></td>
 <td><code>luxdsp.log</code> in the data folder</td>
 <td><code>launchctl setenv</code></td>
 </tr>
 <tr>
 <td><a href="../linux/">Linux deb, rpm</a></td>
-<td><code>0.0.0.0</code>, ports 8790–8792</td>
+<td><code>0.0.0.0</code>, port 8790</td>
 <td><code>/var/lib/luxdsp</code></td>
 <td><code>/var/lib/luxdsp/luxdsp.log</code></td>
 <td><code>/etc/luxdsp/luxdsp.env</code></td>
 </tr>
 <tr>
 <td><a href="../freebsd/">FreeBSD</a></td>
-<td><code>0.0.0.0</code>, ports 8790–8792</td>
+<td><code>0.0.0.0</code>, port 8790</td>
 <td><code>/var/db/luxdsp</code></td>
 <td><code>/var/db/luxdsp/luxdsp.log</code></td>
 <td><code>/usr/local/etc/luxdsp.env</code></td>
 </tr>
 <tr>
 <td><a href="../docker/">Docker</a></td>
-<td><code>0.0.0.0</code>, ports 8790–8792 of the host</td>
+<td><code>0.0.0.0</code>, port 8790 of the host</td>
 <td><code>/data</code>, the volume</td>
 <td>the container output</td>
 <td>The <code>environment</code> of the compose file</td>
@@ -2107,7 +2146,7 @@
 <li><strong>Windows</strong>: search <strong>Edit environment variables for your account</strong> in the Start menu, add the variable under <strong>User variables</strong>, then quit LuxDSP and open it again.</li>
 <li>
 <p><strong>macOS</strong>: an app opened from the Finder takes its environment from launchd. Set the variable in Terminal, then quit LuxDSP and open it again:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>launchctl<span class="w"> </span>setenv<span class="w"> </span>LUXDSP_ADMIN_PASSWORD<span class="w"> </span><span class="s1">'a password'</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>launchctl<span class="w"> </span>setenv<span class="w"> </span>LUXDSP_TRUSTED_PROXIES<span class="w"> </span><span class="m">192</span>.168.1.2
 </code></pre></div>
 <p>The value lasts until logout.</p>
 </li>
@@ -2166,13 +2205,13 @@
         
         
           
-          <a href="../../first-start/" class="md-footer__link md-footer__link--next" aria-label="Next: First start">
+          <a href="../remote-access/" class="md-footer__link md-footer__link--next" aria-label="Next: Remote access">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                First start
+                Remote access
               </div>
             </div>
             <div class="md-footer__button md-icon">

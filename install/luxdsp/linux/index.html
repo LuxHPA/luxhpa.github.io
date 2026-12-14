@@ -824,6 +824,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote access
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1527,6 +1554,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../luxdroid/android-auto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1981,7 +2035,7 @@
 </tr>
 </tbody>
 </table>
-<p>It creates the system user <code>luxdsp</code>, which runs the service, then enables and starts the service. LuxDSP listens on all the interfaces of the computer, on ports 8790, 8791 and 8792, without an admin password: open <code>http://&lt;computer&gt;:8790</code> in a browser and continue with <a href="../../first-start/">First start</a>.</p>
+<p>It creates the system user <code>luxdsp</code>, which runs the service, then enables and starts the service. LuxDSP listens on all the interfaces of the computer, on port 8790: open <code>http://&lt;computer&gt;:8790</code> in a browser and continue with <a href="../../first-start/">First start</a>.</p>
 <p>The configuration lives in <code>/etc/luxdsp/luxdsp.env</code>, one <code>NAME=value</code> per line, as described in <a href="../configuration/">Configuration</a>. After a change, restart the service:</p>
 <div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>luxdsp
 </code></pre></div>
@@ -1992,16 +2046,16 @@
 </code></pre></div>
 <p>The log also goes to <code>/var/lib/luxdsp/luxdsp.log</code>, which moves to <code>luxdsp.log.1</code> at 5 MB. <a href="../../../luxdsp/diagnostics/">Diagnostics</a> shows it in the admin.</p>
 <h2 id="firewall">Firewall<a class="headerlink" href="#firewall" title="Permanent link">&para;</a></h2>
-<p>With a firewall active on the computer, open the three ports to the network:</p>
+<p>With a firewall active on the computer, open port 8790 to the network:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">firewalld (Fedora)</label><label for="__tabbed_2_2">ufw (Ubuntu)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--permanent<span class="w"> </span>--add-port<span class="o">=</span><span class="m">8790</span>-8792/tcp
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--permanent<span class="w"> </span>--add-port<span class="o">=</span><span class="m">8790</span>/tcp
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--reload
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">8790</span>:8792/tcp
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">8790</span>/tcp
 </code></pre></div>
 </div>
 </div>
