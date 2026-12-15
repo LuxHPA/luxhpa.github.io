@@ -11,6 +11,9 @@
   /** Key prefix of the API answers kept in sessionStorage */
   var CACHE_PREFIX = "lux-release-";
 
+  /** How long a kept API answer stays valid, in milliseconds: 10 minutes, as GitHub Pages keeps the page */
+  var CACHE_TTL = 10 * 60 * 1000;
+
   /**
    * The system of the visitor, as the data-os value of the buttons.
    * @returns {string|null} android, windows, macos, freebsd, linux, or null when unknown
@@ -26,19 +29,22 @@
   }
 
   /**
-   * The latest release of a repository: from sessionStorage, otherwise from the GitHub API.
+   * The latest release of a repository: from sessionStorage when read less than CACHE_TTL ago, otherwise from
+   * the GitHub API.
    * @param {string} repo repository name
-   * @returns {Promise<object>} tag_name, published_at and the asset names
+   * @returns {Promise<object>} tag_name, published_at, the asset names and read_at, the time of the API read
    */
   function latestRelease(repo) {
     var key = CACHE_PREFIX + repo;
     var cached = null;
     try {
-      cached = window.sessionStorage.getItem(key);
+      cached = JSON.parse(window.sessionStorage.getItem(key));
     } catch (e) {
       cached = null;
     }
-    if (cached) return Promise.resolve(JSON.parse(cached));
+    if (cached && typeof cached.read_at === "number" && Date.now() - cached.read_at < CACHE_TTL) {
+      return Promise.resolve(cached);
+    }
     return fetch("https://api.github.com/repos/" + OWNER + "/" + repo + "/releases/latest", {
       headers: { Accept: "application/vnd.github+json" }
     }).then(function (response) {
@@ -48,7 +54,8 @@
       var kept = {
         tag_name: release.tag_name,
         published_at: release.published_at,
-        assets: (release.assets || []).map(function (asset) { return asset.name; })
+        assets: (release.assets || []).map(function (asset) { return asset.name; }),
+        read_at: Date.now()
       };
       try {
         window.sessionStorage.setItem(key, JSON.stringify(kept));
