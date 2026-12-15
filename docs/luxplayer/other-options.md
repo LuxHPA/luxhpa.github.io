@@ -26,11 +26,11 @@
 
 ## Log: -d and -f
 
-`-d <log>=<level>` sets the detail of a log: `output` (the audio device), `middleware` (the connection to LuxDSP), or `all`. Levels, from the least to the most detailed: `warn` (the default), `info`, `debug`, `sdebug`. `-d` repeats: `-d all=info -d output=debug`.
+`-d <log>=<level>` sets the detail of a log: `output` (the audio device), `middleware` (the connection to LuxDSP), or `all`. Levels, from the least to the most detailed: `error`, `warn`, `info` (the default), `debug`. `-d` repeats: `-d all=info -d output=debug`.
 
 The log goes to stderr. `-f <file>` appends stderr to a file; when the file does not open, the player says so and the log stays on stderr.
 
-LuxDSP also reads the log of a connected player and sets its level from **Diagnostics**: see [Diagnostics](../luxdsp/diagnostics.md).
+`-d` holds until the player connects: from then on the player records at the level LuxDSP saved for it, and sends its log to LuxDSP. See [Diagnostics](../luxdsp/diagnostics.md#player-log).
 
 ## Version and help: -t and -h
 

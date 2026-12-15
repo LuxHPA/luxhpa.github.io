@@ -1,6 +1,6 @@
 # Settings
 
-The **Settings** tab holds the settings of the phone. A page applies its fields with **Save**. When the saved values change what the player runs with (the source, the output, the volume, the buffers, the name, the log level, the USB or built-in DAC options), the player stops and starts again with them; a player you turned off with **Phone player** stays off.
+The **Settings** tab holds the settings of the phone. A page applies its fields with **Save**. When the saved values change what the player runs with (the source, the output, the volume, the buffers, the name, the USB or built-in DAC options), the player stops and starts again with them; a player you turned off with **Phone player** stays off.
 
 The pages **LuxDSP** and **Output** are also the two pages of the first start; see [Installing LuxDroid](../install/luxdroid.md).
 

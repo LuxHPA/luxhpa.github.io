@@ -15,7 +15,7 @@ An invalid value stops the start, and the log names the variable and the reason,
 | `LUXDSP_DATA_DIR` | The folder of the database and of the files of the server, created at start | `data` in the working folder |
 | `LUXDSP_SOX_PATH` | The sox_ng2 executable | `sox_ng2` next to `luxdsp` |
 | `LUXDSP_LOG_FILE` | A file the log also goes to. At 5 MB it moves to the same name with `.1` added, and a new file starts. | Unset: the log goes to the standard output |
-| `LUXDSP_LOG_LEVEL` | The log filter, described below | Unset: errors only, and the level of [Diagnostics](../../luxdsp/diagnostics.md) applies |
+| `LUXDSP_LOG_LEVEL` | The log filter, described below | Unset: the level of [Diagnostics](../../luxdsp/diagnostics.md) applies, `info` until one is chosen |
 | `LUXDSP_EXIT_ON_STDIN_CLOSE` | `true` stops the server when its standard input closes; the Windows and macOS app sets it for the server it starts | `false` |
 | `DOTNET_BUNDLE_EXTRACT_BASE_DIR` | The folder where the `luxdsp` executable unpacks its native libraries at its first start, for a user without a writable home | Chosen by .NET |
 
@@ -27,7 +27,7 @@ The switches take `true`, `yes` or `1`, and `false`, `no` or `0`.
 
 `LUXDSP_LOG_LEVEL` holds directives separated by commas:
 
-- a level, which applies to every part of the server: `off`, `error`, `warn`, `info`, `debug` or `trace`, from the least to the most detailed;
+- a level, which applies to every part of the server: `off`, `error`, `warn`, `info` or `debug`, from the least to the most detailed;
 - `target=level`, which applies to a part: `luxdsp` is the server, `microsoft` and `system` are the .NET libraries, which stay at errors unless a directive names them.
 
 For example `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, [Diagnostics](../../luxdsp/diagnostics.md) reads *Set when the server started*.
