@@ -120,7 +120,7 @@ A DAC without a volume control has a fixed volume: it plays at full scale, the k
 These settings shape how the LuxDroid USB driver streams to the DAC; the row shows while the output plays on that driver.
 
 - **Buffer**: the audio queued for the DAC ahead of playback: 100, 200, 400 or 600 ms, or 1024, 2048, 4096, 8192, 16384 or 32768 frames. Default 200 ms. A larger buffer rides over longer stalls of the phone; raise it when the signal path counts underruns. A size in frames lasts less as the rate rises: 32768 frames are 743 ms at 44.1 kHz and 85 ms at 384 kHz.
-- **Bus speed**: the USB speed of a DAC whose speed Android does not report: **Automatic** follows the descriptors of the DAC; **Full speed (USB 1.1)** and **High speed (USB 2.0)** set it. Default **Automatic**. The [diagnostic log](#diagnostic-log) then reads *link speed not reported, taken as high speed* (or *full speed*).
+- **Bus speed**: the USB speed of a DAC whose speed Android does not report: **Automatic** follows the descriptors of the DAC; **Full speed (USB 1.1)** and **High speed (USB 2.0)** set it. Default **Automatic**. The log of the player in LuxDSP then reads *link speed not reported, taken as high speed* (or *full speed*).
 - **Packets per transfer**: how the queued audio is cut into USB transfers. Default **Default**.
     - **Default**: transfers of up to 32 KiB, 4 to 16 ms long.
     - **Fewer, larger transfers**: up to 115 packets and 32 KiB in each, so fewer transfers for the phone to handle.
@@ -155,7 +155,6 @@ The three release settings act only on the LuxDroid USB driver. A released DAC g
 
 - **Name**: the name of the player of the phone in LuxDSP and on the music server. Required, at most 64 bytes, without control characters. Default the model of the phone.
 - **Audio buffer**: the decoded audio the player holds ahead of the output: 1, 2, 4, 8, 16, 32 or 64 MB. Default 4 MB. A larger buffer rides over longer gaps of the network; the time it holds shrinks as the rate and the sample size grow.
-- **Log level**: how much the player writes to its log: **Warning**, **Info** or **Debug**. Default **Info**. **Debug** is for a [diagnostic log](#diagnostic-log) of a problem.
 - **Theme**: **System default**, **Light** or **Dark**. Default **System default**.
 
 ## Support the developer
@@ -164,13 +163,9 @@ The three release settings act only on the LuxDroid USB driver. A released DAC g
 
 ## Diagnostics
 
-The diagnostic log, the play test and the specifications of the output.
+The play test, the specifications of the output and the export of the dump. The log of the app, the player and the output library is in LuxDSP, under [Diagnostics](../luxdsp/diagnostics.md), with the level set there.
 
 ![Diagnostics with the result of a verification](../assets/screenshots/luxdroid-diagnostics.webp)
-
-### Diagnostic log
-
-Turn on **Record the diagnostic log**, reproduce the problem, then **Export diagnostic log** and choose where to save the file. Recording starts a new log, replacing the previous one, with the whole state of the outputs of the phone: the device, each output with its specifications and the drivers that reach it, with the reason a driver is unavailable, and the audio policy. Every line of the app, the player and the output library follows. The file keeps the latest 10 MB at most.
 
 ### Play test
 
@@ -193,6 +188,10 @@ The status line shows the position, the underruns as **xruns** (or **xruns not r
 ### Specifications
 
 What the output library reads of the output chosen: the Android device or the USB DAC with its formats and controls, and the system output of Android, followed by the version of the output library.
+
+### Dump
+
+**Export the dump** reads the whole state of the outputs of the phone and saves it as a text file where you choose: the device, each output with its specifications and the drivers that reach it, with the reason a driver is unavailable, and the audio policy. Send it along with a problem report when an output does not play.
 
 ## Exit
 

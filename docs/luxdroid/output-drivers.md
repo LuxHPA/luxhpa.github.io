@@ -9,7 +9,7 @@ The **Driver** field lists the drivers of the output chosen, the most direct fir
 - **Android · device** carries the nine drivers of Android, those the device where Android plays media can use. They follow Android: when media moves to another device, the player moves with it.
 - Each USB DAC is an output of its own, with the **LuxDroid USB driver**. A DAC that Android also uses as a media device appears in both places.
 
-Devices that carry calls, as the earpiece and Bluetooth for calls, are never listed. To read why a driver is missing on your phone, record the [diagnostic log](settings.md#diagnostic-log): it lists every driver of each output, available or not, with the reason.
+Devices that carry calls, as the earpiece and Bluetooth for calls, are never listed. To read why a driver is missing on your phone, export the [dump](settings.md#dump): it lists every driver of each output, available or not, with the reason.
 
 ## Choosing a driver
 
