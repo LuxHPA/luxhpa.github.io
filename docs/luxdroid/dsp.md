@@ -14,7 +14,7 @@ The format shown on the player opens the [signal path](../luxdsp/signal-path.md)
 
 - *exclusive* or *shared*: whether the driver holds the output for itself or shares it with Android.
 - The format; **requested** → **granted** when the driver got another format than the one asked.
-- The volume: **Android volume** with its level, and *muted* while the app muted it, on a driver of Android; otherwise *hardware volume*, *software volume* or *fixed volume*.
+- The volume: **Android volume** with the position of the media volume of Android, such as *Android volume 4/15*, and *muted* while the app muted it, on a driver of Android; otherwise *hardware volume*, *software volume* or *fixed volume*.
 
 ## Android System WebView too old
 

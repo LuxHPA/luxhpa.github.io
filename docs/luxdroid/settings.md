@@ -98,7 +98,7 @@ The phone owns the volume: whatever the music server asks, the player keeps the 
 
 - **Align the volume with the music server**: on, a volume change on the music server moves the media volume of Android, and the media volume of Android moves the volume on the music server. Default off.
 
-The player plays at full scale, DSD included where the driver carries it, and the media volume of Android sets the level, as in any app. When the player starts on this output, LuxDroid lowers the media volume of Android to its minimum, so that it never starts loud; the player does not start when Android refuses to lower it. The volume bar of the player and the music server stop the media volume one position below its maximum, and the music server never sets it above the level it asks for; only the volume keys reach the top.
+The player plays at full scale, DSD included where the driver carries it, and the media volume of Android sets the level, as in any app. When the player starts on this output, LuxDroid lowers the media volume of Android to its minimum, so that it never starts loud; the player does not start when Android refuses to lower it. The volume bar of the player and the music server stop the media volume one position below its maximum, and the music server never sets it above the volume it asks for; only the volume keys reach the top. The bar shows the position of the media volume, such as 4/15, and the alignment goes by position: position 7 of 15 stands for volume 47 of 100.
 
 ### On a USB DAC
 
