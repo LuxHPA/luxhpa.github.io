@@ -90,6 +90,10 @@ Silence a stream on the LuxDroid USB driver plays before the audio, while the DA
 
 Raise it when a DAC cuts the beginning of the music each time a stream starts. Each start of a stream then costs that much silence.
 
+### Idle close
+
+**Seconds idle before the output closes (0: never)**: after that many seconds without playback the player closes the output and frees it for other apps; the next track opens it again. Default **0**: the output stays open while the player is on.
+
 ## Volume
 
 The phone owns the volume: whatever the music server asks, the player keeps the volume of the phone, unless you align the two. What the page offers depends on the output.
