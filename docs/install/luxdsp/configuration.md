@@ -11,7 +11,7 @@ An invalid value stops the start, and the log names the variable and the reason,
 | `LUXDSP_BIND` | The address and port of the web interface, its API, the live updates and the players | `127.0.0.1:8790` |
 | `LUXDSP_TRUSTED_PROXIES` | The reverse proxies that reach LuxDSP from outside the home: IP addresses or networks, such as `192.168.1.2` or `172.17.0.0/16`, separated by commas | Unset: no remote access |
 | `LUXDSP_PLAYER_HEARTBEAT_INTERVAL_MS` | The time between two heartbeats the server sends to a player, from 250 to 60000 ms | `2000` |
-| `LUXDSP_PLAYER_TIMEOUT_MS` | The silence after which the server drops a player, from three heartbeat intervals to 300000 ms | `10000` |
+| `LUXDSP_PLAYER_TIMEOUT_MS` | The silence after which the server closes the connections of a player and keeps its session 60 s for the player to resume, from three heartbeat intervals to 300000 ms | `10000` |
 | `LUXDSP_DATA_DIR` | The folder of the database and of the files of the server, created at start | `data` in the working folder |
 | `LUXDSP_SOX_PATH` | The sox_ng2 executable | `sox_ng2` next to `luxdsp` |
 | `LUXDSP_LOG_FILE` | A file the log also goes to. At 5 MB it moves to the same name with `.1` added, and a new file starts. | Unset: the log goes to the standard output |

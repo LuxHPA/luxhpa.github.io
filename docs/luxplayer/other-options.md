@@ -40,7 +40,17 @@ Every option has a long form, listed by `-h`: `--output`, `--name`, `--middlewar
 
 ## Connection and reconnection
 
-The player opens two WebSockets to the `-w` port, `/player/control` for the control and `/player/audio` for the audio. When a session ends, because LuxDSP restarts or the network drops, the player reconnects after a pause that starts at 250 ms and doubles at each failed attempt, up to 10 seconds; a session that reaches the ready state resets the pause to 250 ms.
+The player opens two WebSockets to the `-w` port, `/player/control` for the control and `/player/audio` for the audio.
+
+The player takes the connection for lost when it breaks, or when LuxDSP sends nothing for two heartbeats, 4 s with the default [heartbeat](../install/luxdsp/configuration.md). It goes on playing what it buffered, and tries to resume its session at once, then after a pause that starts at 250 ms and doubles up to 2 s, and up to 10 s once the 60 s below have passed. A resumed session goes on from the first block the player did not receive whole: the track goes on where it was.
+
+LuxDSP keeps the session of a lost player for 60 s, counted from when it suspends it: at once when the connections close, and after the player timeout and the close of the connections when the network drops without closing them, about 20 s with the default timing. Meanwhile the music server keeps driving the session. Once the 60 s pass, LuxDSP closes the session and the music server stops the track; at its next attempt the player stops the track as well and opens a new session. A restart of LuxDSP ends the session in the same way. A new session that does not open is tried again after a pause that starts at 250 ms and doubles up to 10 s; a session that reaches the ready state resets the pause to 250 ms.
+
+When the buffer runs empty while a track plays, the player pauses its output where the audio ran out, and plays again once it holds what the output needs to start, as at the start of a track, or the rest of the track.
+
+A player that connects with the `-I` of a session LuxDSP still holds, as after a restart of the player, takes the place of that session at once. Two players with the same `-I` therefore take the session from each other in turn: give each player its own ID.
+
+[LuxDroid](../luxdroid/home.md) reconnects at once when the network of the phone changes, as from Wi-Fi to mobile data.
 
 LuxDSP can refuse the player. A refusal ends the player with the message `luxplayer: middleware rejected player (<code>): <message>` and exit status 1, except `DuplicatePlayerId`:
 
@@ -51,7 +61,7 @@ LuxDSP can refuse the player. A refusal ends the player with the message `luxpla
 | `InvalidPlayerId` | The ID breaks the rules of `-I` | Fix the ID |
 | `ServerBusy` | LuxDSP cannot register the player at that moment, for example with the player registry full | Read the server log in [Diagnostics](../luxdsp/diagnostics.md) |
 
-`DuplicatePlayerId` means that LuxDSP still holds a session with the same `-I`, often the one of a connection that broke, which ends at its timeout. The player does not stop: it tries again with the pause of the reconnection. When another player with the same ID is really connected, the refusal repeats and the log shows it at each attempt: give each player its own ID.
+`DuplicatePlayerId` means that a device signed in through the reverse proxy of LuxDSP holds a session with the same `-I`. The player does not stop: it tries again with the pause of the reconnection until that session ends.
 
 An address of `-w` that goes through the reverse proxy of LuxDSP ends the player with `luxplayer: server requires a session`: through the proxy LuxDSP takes only signed-in players, and LuxPlayer does not sign in. Give `-w` the address of LuxDSP on the home network; see [Remote access](../install/luxdsp/remote-access.md).
 

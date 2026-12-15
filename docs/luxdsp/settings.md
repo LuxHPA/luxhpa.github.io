@@ -78,7 +78,7 @@ The entry decides the rate conversion qualities offered in [Output](output.md#sa
 **Players** shows the timing of the players, set at installation (see [Configuration](../install/luxdsp/configuration.md)):
 
 - **Heartbeat**: the time between two heartbeats the server sends to a player.
-- **Player disconnected after**: the silence after which the server drops a player.
+- **Player disconnected after**: the silence after which the server closes the connections of a player; it keeps its session 60 s for the player to resume (see [Connection and reconnection](../luxplayer/other-options.md#connection-and-reconnection)).
 - **Connected players**: how many players are connected now.
 
 ## Remote access
