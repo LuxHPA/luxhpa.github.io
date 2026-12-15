@@ -1938,7 +1938,7 @@
 
 
 <h1 id="first-start">First start<a class="headerlink" href="#first-start" title="Permanent link">&para;</a></h1>
-<p>The first time you open the admin of LuxDSP, at <code>http://&lt;computer&gt;:8790</code>, it opens on <strong>LuxDSP first start</strong>: three steps that connect LuxDSP to the music server, check the DSP engine and wait for the first player. <strong>Next</strong> opens once the step checks out, and <strong>Back</strong> returns to the previous one. The language of the admin can be chosen on these pages too.</p>
+<p>The first time you open the admin of LuxDSP, at <code>http://&lt;computer&gt;:8790</code>, it opens on <strong>LuxDSP first start</strong>: three steps that connect LuxDSP to the music server, check the DSP engine and show where the players connect. <strong>Back</strong> returns to the previous step. The language of the admin can be chosen on these pages too.</p>
 <p>From the home network the admin opens without a sign-in. Through the reverse proxy it first asks for the password and the code of the two-step verification on <strong>Sign in to LuxDSP</strong>: see <a href="../luxdsp/remote-access/">Remote access</a>.</p>
 <h2 id="with-roon">With Roon<a class="headerlink" href="#with-roon" title="Permanent link">&para;</a></h2>
 <p>LuxDSP reaches Roon as a Squeezebox player. Before the first start, turn on the Squeezebox support of the Roon Core: in Roon, open <strong>Settings</strong>, the <strong>Setup</strong> tab, and choose <strong>Yes</strong> for <strong>Enable Squeezebox Support</strong>. Each player of LuxDSP then appears in the <strong>Audio</strong> tab of the Roon settings: turn it on there, and it becomes a zone of Roon. With the Roon <strong>Control</strong> of LuxDSP set, LuxDSP turns on a new player itself, once, and names its zone after the player; from then on, turning it off, on or renaming it in Roon is up to you.</p>
@@ -1946,12 +1946,10 @@
 <p><img alt="The Source step of the first start" src="../../assets/screenshots/setup-source.png" /></p>
 <ol>
 <li>Choose the music server: <strong>LMS</strong> or <strong>Roon</strong>.</li>
-<li>Enter <strong>Host (name or IP)</strong>, the computer of the music server, and <strong>SlimProto port</strong>, 3483 by default. Choosing <strong>LMS</strong> fills in 127.0.0.1 and 3483, for an LMS on the same computer as LuxDSP.</li>
-<li><strong>Check</strong> tries the address from LuxDSP and answers "Source reachable in … ms", or "Source unreachable" with the cause.</li>
+<li>Enter <strong>Host (name or IP)</strong>, the computer of the music server, and <strong>SlimProto port</strong>, 3483 by default. Choosing the music server fills in 3483; choosing <strong>LMS</strong> on an empty host also fills in 127.0.0.1, for an LMS on the same computer as LuxDSP.</li>
 <li>Set <strong>Control</strong>, which is optional: it lets LuxDroid browse the library and keeps the volume of the devices in step with the music server.</li>
-<li><strong>Save</strong>.</li>
+<li><strong>Next</strong> tries the address from LuxDSP, saves the step when the music server answers and opens the next step. When it does not answer, the step stays open with the cause. <strong>Check</strong> tries the address alone and answers "Source reachable in … ms", or "Source unreachable" with the cause. The fields and the states of <strong>Control</strong> are described in <a href="../../luxdsp/settings/#source">Settings → Source</a>.</li>
 </ol>
-<p><strong>Next</strong> opens when the saved address passed <strong>Check</strong>. The fields and the states of <strong>Control</strong> are described in <a href="../../luxdsp/settings/#source">Settings → Source</a>.</p>
 <h2 id="2-dsp-engine">2. DSP engine<a class="headerlink" href="#2-dsp-engine" title="Permanent link">&para;</a></h2>
 <p><img alt="The DSP engine step of the first start" src="../../assets/screenshots/setup-engine.png" /></p>
 <p>The step shows what LuxDSP found when it checked sox_ng2: <strong>SoX CPU</strong> with its state and version, and <strong>SoX Vulkan</strong> with the GPU and the state of each Vulkan profile. <strong>Next</strong> opens when <strong>SoX CPU</strong> is <em>Ready</em>.</p>
@@ -1962,12 +1960,12 @@
 <p>The rows are described in <a href="../../luxdsp/settings/#dsp-engine">Settings → DSP engine</a>.</p>
 <h2 id="3-first-player">3. First player<a class="headerlink" href="#3-first-player" title="Permanent link">&para;</a></h2>
 <p><img alt="The First player step of the first start" src="../../assets/screenshots/setup-player.png" /></p>
-<p><strong>Control address</strong> is the address and port where LuxDSP waits for the players; <code>0.0.0.0</code> stands for all the interfaces of the computer. Start a player with the address of the computer of LuxDSP:</p>
+<p>The players connect to the address of LuxDSP, the same as the admin, on port 8790 by default. Start a player with the address of the computer of LuxDSP:</p>
 <ul>
 <li><a href="../luxplayer/install/">LuxPlayer</a> on a computer or a streamer: <code>luxplayer -w &lt;address of LuxDSP&gt; -I &lt;player ID&gt; -o &lt;device&gt;</code>;</li>
 <li><a href="../luxdroid/">LuxDroid</a> on an Android phone, with the address of LuxDSP in its first start.</li>
 </ul>
-<p><strong>Connected players</strong> reads <em>Waiting for a player…</em> until one connects, then lists the players by name. <strong>Finish</strong> closes the first start and opens <a href="../../luxdsp/players/">Players</a>, where you choose the output and the DSP profile of each player.</p>
+<p><strong>Connected players</strong> reads <em>Waiting for a player…</em> until one connects, then lists the players by name. A player can also be connected later. <strong>Finish</strong> closes the first start and opens <a href="../../luxdsp/players/">Players</a>, where you choose the output and the DSP profile of each player.</p>
 
 
 
