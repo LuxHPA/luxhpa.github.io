@@ -6,7 +6,7 @@ The **Players** page shows every player connected to LuxDSP and follows it live:
 
 ## The player card
 
-Each connected player has a card titled with the name the player declares. LuxPlayer takes its name from the `-n` option (see [Other options and behavior](../luxplayer/other-options.md)); a player without a name shows its identifier. A player that plays takes the whole width of the page; the others share it.
+Each connected player has a card titled with the name the player declares. LuxPlayer takes its name from the `-n` option (see [Other options and behavior](../luxplayer/other-options.md)); a player without a name shows its identifier.
 
 - The mark before the name tells whether the player is connected to the music server.
 - After the name comes the state of the playback: *Stopped*, *Filling the buffer*, *Playing*, *Paused*, *Start scheduled*, *Skipping*, *Ending the track* or *Error*. The addition *waiting for a free stream* means that every processing chain of the server is busy and the track starts when one is released; their number is **Concurrent processing chains** in [Settings](settings.md#processing).
