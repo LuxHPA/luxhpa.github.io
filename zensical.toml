@@ -43,6 +43,8 @@ nav = [
   ] },
   { "LuxDroid" = [
     { "Overview" = "luxdroid/home.md" },
+    { "Library" = "luxdroid/library.md" },
+    { "Player" = "luxdroid/player.md" },
     { "DSP" = "luxdroid/dsp.md" },
     { "Settings" = "luxdroid/settings.md" },
     { "Output drivers" = "luxdroid/output-drivers.md" },
