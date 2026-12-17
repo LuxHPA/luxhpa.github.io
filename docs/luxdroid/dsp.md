@@ -10,7 +10,7 @@ What differs on the phone:
 
 ## Signal path of the phone
 
-The format shown on the player opens the [signal path](../luxdsp/signal-path.md) of the phone. Its last step, **This phone · Android**, takes the place of the **Device** step, and on a driver of Android of the **Volume** step too: the output and the driver, the underruns, and a line that tells how the phone plays.
+The signal line of the [player](player.md), with the format the phone plays, opens the [signal path](../luxdsp/signal-path.md) of the phone. Its last step, **This phone · Android**, takes the place of the **Device** step, and on a driver of Android of the **Volume** step too: the output and the driver, the underruns, and a line that tells how the phone plays.
 
 - *exclusive* or *shared*: whether the driver holds the output for itself or shares it with Android.
 - The format; **requested** → **granted** when the driver got another format than the one asked.

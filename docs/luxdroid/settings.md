@@ -47,7 +47,7 @@ Through the proxy, LuxDroid opens **Sign in to LuxDSP** and asks for **Password*
 
 Where the player plays and with which driver. The drivers, where each appears and how close to the DAC it gets are in [Output drivers](output-drivers.md).
 
-![The Output page with the USB driver chosen](../assets/screenshots/luxdroid-settings-output.webp)
+![The Output page on Automatic, with the output of Android it took](../assets/screenshots/luxdroid-settings-output.webp)
 
 ### Output
 
@@ -169,7 +169,7 @@ The three release settings act only on the LuxDroid USB driver. A released DAC g
 
 The play test, the specifications of the output and the export of the dump. The log of the app, the player and the output library is in LuxDSP, under [Diagnostics](../luxdsp/diagnostics.md), with the level set there.
 
-![Diagnostics with the result of a verification](../assets/screenshots/luxdroid-diagnostics.webp)
+![Diagnostics with the play test](../assets/screenshots/luxdroid-diagnostics.webp)
 
 ### Play test
 

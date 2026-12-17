@@ -36,7 +36,7 @@ An FIR convolution whose impulse is missing from the library of this server read
 
 ## The editor
 
-The editor has the name of the profile in its title, up to 128 characters, and two tabs:
+The name of the profile is the title of the editor, edited in place, up to 128 characters. Under it come two tabs:
 
 - **Chain**: the headroom and the filters, with the settings of the one selected.
 - **Overall response**: the frequency response of the whole profile, described in [Response graph](response-graph.md).
@@ -45,7 +45,7 @@ The editor has the name of the profile in its title, up to 128 characters, and t
 
 ### The chain
 
-The chain starts with **Headroom** and lists the filters in the order they run. **Add filter** adds a filter at the end of the chain: Equalizer, FIR convolution, Equalizer curve, Biquad, Gain, Delay or Crossfeed. Each filter and its fields are described in [Filters](filters.md). A profile holds up to 64 filters, and every band of an equalizer counts as one.
+The chain starts with **Headroom** and lists the filters in the order they run. **Add filter** lists the types of filter: Equalizer, FIR convolution, Equalizer curve, Biquad, Gain, Delay and Crossfeed; the one you choose goes at the end of the chain. Each filter and its fields are described in [Filters](filters.md). A profile holds up to 64 filters, and every band of an equalizer counts as one.
 
 For each filter:
 
@@ -66,7 +66,7 @@ The row of **Headroom** in the chain shows the value in force: the gain set by h
 
 ### Save and leave
 
-**Save** sends the profile to the server. The name is required ("Enter a name for the profile."), and a filter with a value out of range stops the saving with "«…» has values the server does not accept." and opens that filter.
+**Save**, at the end of the title row, sends the profile to the server. The name is required ("Enter a name for the profile."), and a filter with a value out of range stops the saving with "«…» has values the server does not accept." and opens that filter.
 
 A save answers "Profile saved and applied": every player with the profile takes the new version, as described in [Players](players.md#assign-a-dsp-profile). Edits you make while the save runs stay unsaved, and the answer is then "Profile saved, newer changes still unsaved".
 
@@ -76,6 +76,6 @@ Leaving the editor with unsaved changes asks *Discard the changes?*: **Keep** st
 
 ## On a phone
 
-On a narrow screen the editor shows the chain first. Choosing a filter or **Headroom** opens its settings on a screen of its own, with **Back to the filters** to return. That screen offers **Add band** for an equalizer, **Remove the filter** and **Save**; the back gesture of the phone returns to the chain too.
+On a narrow screen the editor shows the chain first, under the response of the whole chain. Choosing a filter or **Headroom** opens its settings on a screen of its own, with **Back to the filters** to return. That screen offers **Add band** for an equalizer, **Remove the filter** and **Save**; the back gesture of the phone returns to the chain too.
 
 ![The profile editor on a phone, with the settings of a filter](../assets/screenshots/luxdsp-profile-editor-phone.webp)

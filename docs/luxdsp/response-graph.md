@@ -1,6 +1,6 @@
 # Response graph
 
-The response graph shows how a filter, a group of equalizer bands or a whole profile changes the signal at each frequency. The server computes it from the same SoX chain it plays, at the rate you choose, so the curve is the response of the filters as they run. The graph appears in the settings of each filter, on the **Overall response** tab of the [profile editor](profiles.md#the-editor) and in the detail of an [FIR impulse](fir-impulses.md#the-impulse-detail).
+The response graph shows how a filter, a group of equalizer bands or a whole profile changes the signal at each frequency. The server computes it from the same SoX chain it plays, at the rate you choose, so the curve is the response of the filters as they run. The graph appears in the settings of each filter, on the **Overall response** tab of the [profile editor](profiles.md#the-editor), above the chain on a [phone](profiles.md#on-a-phone) and in the detail of an [FIR impulse](fir-impulses.md#the-impulse-detail).
 
 ![The Overall response tab of a profile with an equalizer and an FIR convolution](../assets/screenshots/luxdsp-overall-response.png)
 

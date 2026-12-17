@@ -2,23 +2,24 @@
 
 The **Players** page shows every player connected to LuxDSP and follows it live: what it plays, in which format, with which DSP profile. Below the connected players come the players LuxDSP refused for their protocol version and the players it knows that are offline.
 
-![The Players page with a connected player and an offline one](../assets/screenshots/luxdsp-players.png)
+![The Players page with a player that plays, a stopped one and an offline one](../assets/screenshots/luxdsp-players.png)
 
 ## The player card
 
-Each connected player has a card titled with the name the player declares. LuxPlayer takes its name from the `-n` option (see [Other options and behavior](../luxplayer/other-options.md)); a player without a name shows its identifier.
+Each connected player has a card titled with the name the player declares. LuxPlayer takes its name from the `-n` option (see [Other options and behavior](../luxplayer/other-options.md)); a player without a name shows its identifier. A player that plays takes the whole width of the page; the others share it.
 
-- **Playback** is the state of the player: *Stopped*, *Filling the buffer*, *Playing*, *Paused*, *Start scheduled*, *Skipping*, *Ending the track* or *Error*. The addition *waiting for a free stream* means that every processing chain of the server is busy and the track starts when one is released; their number is **Concurrent processing chains** in [Settings](settings.md#processing).
-- **Source** is the format of the track as it arrives from the music server.
-- **Output** is the format LuxDSP sends to the player. A bit-perfect output carries the **Bit-perfect** mark.
+- The mark before the name tells whether the player is connected to the music server.
+- After the name comes the state of the playback: *Stopped*, *Filling the buffer*, *Playing*, *Paused*, *Start scheduled*, *Skipping*, *Ending the track* or *Error*. The addition *waiting for a free stream* means that every processing chain of the server is busy and the track starts when one is released; their number is **Concurrent processing chains** in [Settings](settings.md#processing).
+- While the player plays, the wings of the card carry the waveform of the track: the bars of what has played rise up to the cursor, the left channel above the line and the right one below.
+- While the player plays, **Source** is the format of the track as it arrives from the music server, and **Output** the format LuxDSP sends to the player. A bit-perfect output carries the **Bit-perfect** mark.
 
-The card has three actions:
+The three icons at the end of the title row are the actions of the card:
 
 - **Path** opens the [signal path](signal-path.md) of the track in progress.
 - **Output** opens the [output configuration](output.md) of the player.
 - **Information** opens the [player information](#player-information).
 
-While the page has lost its connection to the server, the values read "—" and the controls stay locked until the connection returns.
+While the page has lost its connection to the server, the state reads "—" and the controls stay locked until the connection returns.
 
 ## Assign a DSP profile
 
@@ -71,7 +72,7 @@ A card lists what keeps the player from playing, the most important first. The f
 
 **Players not connected** lists the players LuxDSP has registered that are offline, each with the profile assigned to it.
 
-To remove one, choose **Delete** and confirm. The player is removed with its assigned profile and its output configuration; if it connects again, it starts as a new player. A connected player cannot be deleted.
+To remove one, choose **Delete** at the end of its row and confirm. The player is removed with its assigned profile and its output configuration; if it connects again, it starts as a new player. A connected player cannot be deleted.
 
 ## Recently rejected players
 
