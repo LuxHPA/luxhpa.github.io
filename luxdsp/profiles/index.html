@@ -1484,6 +1484,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../luxdroid/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/player/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../luxdroid/dsp/" class="md-nav__link">
         
   
@@ -2060,14 +2114,14 @@
 </tbody>
 </table>
 <h2 id="the-editor">The editor<a class="headerlink" href="#the-editor" title="Permanent link">&para;</a></h2>
-<p>The editor has the name of the profile in its title, up to 128 characters, and two tabs:</p>
+<p>The name of the profile is the title of the editor, edited in place, up to 128 characters. Under it come two tabs:</p>
 <ul>
 <li><strong>Chain</strong>: the headroom and the filters, with the settings of the one selected.</li>
 <li><strong>Overall response</strong>: the frequency response of the whole profile, described in <a href="../response-graph/">Response graph</a>.</li>
 </ul>
 <p><img alt="The profile editor on the Chain tab, with an equalizer band selected" src="../../assets/screenshots/luxdsp-profile-editor.png" /></p>
 <h3 id="the-chain">The chain<a class="headerlink" href="#the-chain" title="Permanent link">&para;</a></h3>
-<p>The chain starts with <strong>Headroom</strong> and lists the filters in the order they run. <strong>Add filter</strong> adds a filter at the end of the chain: Equalizer, FIR convolution, Equalizer curve, Biquad, Gain, Delay or Crossfeed. Each filter and its fields are described in <a href="../filters/">Filters</a>. A profile holds up to 64 filters, and every band of an equalizer counts as one.</p>
+<p>The chain starts with <strong>Headroom</strong> and lists the filters in the order they run. <strong>Add filter</strong> lists the types of filter: Equalizer, FIR convolution, Equalizer curve, Biquad, Gain, Delay and Crossfeed; the one you choose goes at the end of the chain. Each filter and its fields are described in <a href="../filters/">Filters</a>. A profile holds up to 64 filters, and every band of an equalizer counts as one.</p>
 <p>For each filter:</p>
 <ul>
 <li>The switch of its row bypasses it or puts it back. A bypassed filter stays in the profile and leaves the chain that plays; the <strong>Active</strong> switch in its settings does the same.</li>
@@ -2083,12 +2137,12 @@
 </ul>
 <p>The row of <strong>Headroom</strong> in the chain shows the value in force: the gain set by hand, or <em>Automatic</em> with the computed value.</p>
 <h3 id="save-and-leave">Save and leave<a class="headerlink" href="#save-and-leave" title="Permanent link">&para;</a></h3>
-<p><strong>Save</strong> sends the profile to the server. The name is required ("Enter a name for the profile."), and a filter with a value out of range stops the saving with "«…» has values the server does not accept." and opens that filter.</p>
+<p><strong>Save</strong>, at the end of the title row, sends the profile to the server. The name is required ("Enter a name for the profile."), and a filter with a value out of range stops the saving with "«…» has values the server does not accept." and opens that filter.</p>
 <p>A save answers "Profile saved and applied": every player with the profile takes the new version, as described in <a href="../players/#assign-a-dsp-profile">Players</a>. Edits you make while the save runs stay unsaved, and the answer is then "Profile saved, newer changes still unsaved".</p>
 <p>When the profile changed on the server after you opened it, for example from another browser, the save fails and offers <strong>Reload</strong>: it replaces your edits with the version on the server, after asking to discard them.</p>
 <p>Leaving the editor with unsaved changes asks <em>Discard the changes?</em>: <strong>Keep</strong> stays in the editor, <strong>Discard</strong> leaves and drops the edits. The editor keeps the draft while you visit the FIR library, for example through <strong>Open the FIR library</strong> in an FIR convolution, and restores it when you come back. <strong>Sign out</strong> asks the same question. Closing or reloading the page with unsaved changes brings up the confirmation of the browser.</p>
 <h2 id="on-a-phone">On a phone<a class="headerlink" href="#on-a-phone" title="Permanent link">&para;</a></h2>
-<p>On a narrow screen the editor shows the chain first. Choosing a filter or <strong>Headroom</strong> opens its settings on a screen of its own, with <strong>Back to the filters</strong> to return. That screen offers <strong>Add band</strong> for an equalizer, <strong>Remove the filter</strong> and <strong>Save</strong>; the back gesture of the phone returns to the chain too.</p>
+<p>On a narrow screen the editor shows the chain first, under the response of the whole chain. Choosing a filter or <strong>Headroom</strong> opens its settings on a screen of its own, with <strong>Back to the filters</strong> to return. That screen offers <strong>Add band</strong> for an equalizer, <strong>Remove the filter</strong> and <strong>Save</strong>; the back gesture of the phone returns to the chain too.</p>
 <p><img alt="The profile editor on a phone, with the settings of a filter" src="../../assets/screenshots/luxdsp-profile-editor-phone.webp" /></p>
 
 

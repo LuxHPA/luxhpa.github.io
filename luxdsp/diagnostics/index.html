@@ -1451,6 +1451,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../luxdroid/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/player/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../luxdroid/dsp/" class="md-nav__link">
         
   
@@ -1946,35 +2000,41 @@
 <h1 id="diagnostics">Diagnostics<a class="headerlink" href="#diagnostics" title="Permanent link">&para;</a></h1>
 <p><strong>Diagnostics</strong> shows the log of the server and the log of each connected player, sets how much they record and gathers everything into one file to send along with a problem report.</p>
 <p><img alt="The server log with lines at several levels" src="../../assets/screenshots/luxdsp-diagnostics.png" /></p>
-<p>The page reads the logs again every 1.5 seconds. <strong>Pause</strong> stops the reading, so the lines stay still while you read them; <strong>Resume</strong> starts it again.</p>
+<p>Both logs list the newest line first. The page reads them again every 1.5 seconds and puts the new lines on top. <strong>Pause</strong> stops the reading, so the lines stay still while you read them; <strong>Resume</strong> starts it again.</p>
+<p>The levels, from the most to the least severe, are <em>Error</em>, <em>Warning</em>, <em>Info</em> and <em>Debug</em>. Each level records its own lines and those of the more severe levels.</p>
+<ul>
+<li><strong>Info</strong>, the default, records the errors, the warnings and the main events: each new track with its server, path and format, the players that connect and disconnect, the profile assigned to a player, the settings saved, the state of the connection to LMS.</li>
+<li><strong>Debug</strong> adds every step: each sox_ng2 run with its full command line, its exit code and what it wrote on its error output, the transport and LMS commands, the volume changes. Choose it to reproduce a problem, then go back to <em>Info</em>.</li>
+</ul>
+<p>A message that repeats, such as a refused request, appears once every 10 seconds; the line "N more: …" that follows counts the repeats.</p>
 <h2 id="server-log">Server log<a class="headerlink" href="#server-log" title="Permanent link">&para;</a></h2>
-<p><strong>Server log</strong> lists the most recent lines of the server, the newest at the end, with <strong>Time</strong>, <strong>Level</strong>, <strong>Origin</strong> (the part of the server that wrote the line, and the player it concerns) and <strong>Message</strong>.</p>
+<p><strong>Server log</strong> lists the lines of the server with <strong>Time</strong>, <strong>Level</strong>, <strong>Origin</strong> (the part of the server that wrote the line, and the player it concerns) and <strong>Message</strong>.</p>
 <p>Three filters narrow the list:</p>
 <ul>
-<li><strong>Lowest level shown</strong>: <em>Error</em>, <em>Warning</em>, <em>Info</em>, <em>Debug</em> or <em>Trace</em>; the list shows that level and the more severe ones.</li>
+<li><strong>Lowest level shown</strong>: the list shows that level and the more severe ones.</li>
 <li><strong>Player</strong>: the lines about one player, or <strong>All</strong>.</li>
 <li><strong>Text</strong>: the lines whose origin or message contain the text.</li>
 </ul>
-<p>The server keeps its last 2,000 lines in memory, each message up to 2,048 bytes; the page holds the last 1,000 it read. The line "Last … lines · server keeps …" gives both numbers.</p>
+<p>The server keeps its last 2,000 lines in memory, each message up to 16 KiB; the page holds the last 1,000 it read. The line "Last … lines · server keeps …" gives both numbers.</p>
 <h3 id="level-the-server-records">Level the server records<a class="headerlink" href="#level-the-server-records" title="Permanent link">&para;</a></h3>
-<p><strong>Level the server records</strong> sets how much the server writes to its log: <em>Error</em> records only the errors; each level below adds more detail, down to <em>Trace</em>. Choose the level and <strong>Apply</strong>. The level takes effect at once, is saved, and holds after a restart of the server. The libraries the server uses record only their errors at any level.</p>
-<p>The level can also come from the <code>LUXDSP_LOG_LEVEL</code> variable, set at installation (see <a href="../../install/luxdsp/configuration/">Configuration</a>). While the variable sets it, the field reads <em>Set when the server started</em>; <strong>Apply</strong> replaces it until the server restarts, and at the next start the variable applies again.</p>
-<p>With the <code>LUXDSP_LOG_FILE</code> variable the server also writes its log to that file. Past 5 MiB the file moves to the same name with <code>.1</code> appended and a new file starts, so the log takes at most 10 MiB on disk.</p>
+<p><strong>Level the server records</strong> sets how much the server writes to its log. Choose the level and <strong>Apply</strong>: it takes effect at once, is saved, and holds after a restart of the server. The .NET libraries the server uses record only their errors at any level.</p>
+<p>The level can also come from the <code>LUXDSP_LOG_LEVEL</code> variable, set at installation (see <a href="../../install/luxdsp/configuration/#log-level">Configuration</a>). While the variable sets it, the field reads <em>Set when the server started</em>; <strong>Apply</strong> replaces it until the server restarts, and at the next start the variable applies again.</p>
+<p>With the <code>LUXDSP_LOG_FILE</code> variable the server also writes its log, and the lines of the players, to that file. Past 5 MiB the file moves to the same name with <code>.1</code> appended and a new file starts, so the log takes at most 10 MiB on disk.</p>
 <h2 id="player-log">Player log<a class="headerlink" href="#player-log" title="Permanent link">&para;</a></h2>
-<p><strong>Player log</strong> reads the log of a connected player.</p>
+<p>Each player sends its log to LuxDSP as it writes it, and LuxDSP keeps it whether or not Diagnostics is open: the last 2,000 lines of each player in memory, and every line in the server output and in the log file, marked with <code>player</code> and the ID of the player. While the connection is down, the player holds up to 2,048 lines and sends them when it connects again; past them the oldest are dropped, and the log reads "N log lines dropped by the player".</p>
 <ol>
 <li>Choose the player in <strong>Player</strong>. The list holds the connected players; with none, the tab reads "No player connected."</li>
-<li>The lines appear with <strong>Time</strong>, <strong>Level</strong>, <strong>Component</strong> (the part of the player that wrote the line) and <strong>Message</strong>.</li>
-<li><strong>Level the player records</strong> sets how much the player writes: <em>Warning</em>, <em>Info</em>, <em>Debug</em> or <em>Trace</em>. <strong>Apply</strong> sends it to the player, and the field shows it once the player confirms.</li>
+<li>The lines appear with <strong>Time</strong>, <strong>Level</strong>, <strong>Component</strong> (the part of the player that wrote the line) and <strong>Message</strong>. The lines of LuxDroid, those of the app and of its output library, have the component <code>droid</code>.</li>
+<li><strong>Level the player records</strong> sets how much the player writes. <strong>Apply</strong> saves the level for that player and sends it at once; the player takes it again at every connection. A new player records at <em>Info</em>.</li>
 </ol>
-<p>The player keeps its log in its own memory; LuxDSP asks for it at every reading. "The player has too many pending log requests." means 64 requests are waiting for an answer from the player: it is busy or its connection is slow, and the next readings catch up once it answers.</p>
+<p>Until it connects, LuxPlayer records at the level of its <a href="../../luxplayer/other-options/#log-d-and-f">-d option</a>, and LuxDroid at <em>Debug</em>. LuxDroid keeps the last 512 lines it writes while no player runs, from the start of the app on, and sends them when the player connects.</p>
 <h2 id="diagnostic-package">Diagnostic package<a class="headerlink" href="#diagnostic-package" title="Permanent link">&para;</a></h2>
 <p><strong>Download the diagnostic package</strong> saves a JSON file named <code>luxdsp-diagnostics-</code> followed by the date and time. It holds:</p>
 <ul>
 <li>the browser that made it and the time;</li>
 <li>the health and system information of the server, the settings, the players, the profiles and the FIR impulses;</li>
 <li>the level of the server log and its last 2,000 lines;</li>
-<li>the last 1,000 lines of the log of every connected player.</li>
+<li>the last 2,000 lines of the log of every connected player.</li>
 </ul>
 <p>A part the server cannot read goes into the file as an error, and the rest is there all the same. Attach the file to a problem report: it shows the setup and what happened before the problem.</p>
 

@@ -1476,6 +1476,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../luxdroid/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../luxdroid/player/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../luxdroid/dsp/" class="md-nav__link">
         
   
@@ -2037,7 +2091,7 @@
 </tr>
 <tr>
 <td><code>LUXDSP_PLAYER_TIMEOUT_MS</code></td>
-<td>The silence after which the server drops a player, from three heartbeat intervals to 300000 ms</td>
+<td>The silence after which the server closes the connections of a player and keeps its session 60 s for the player to resume, from three heartbeat intervals to 300000 ms</td>
 <td><code>10000</code></td>
 </tr>
 <tr>
@@ -2058,7 +2112,7 @@
 <tr>
 <td><code>LUXDSP_LOG_LEVEL</code></td>
 <td>The log filter, described below</td>
-<td>Unset: errors only, and the level of <a href="../../../luxdsp/diagnostics/">Diagnostics</a> applies</td>
+<td>Unset: the level of <a href="../../../luxdsp/diagnostics/">Diagnostics</a> applies, <code>info</code> until one is chosen</td>
 </tr>
 <tr>
 <td><code>LUXDSP_EXIT_ON_STDIN_CLOSE</code></td>
@@ -2077,7 +2131,7 @@
 <h3 id="log-level">Log level<a class="headerlink" href="#log-level" title="Permanent link">&para;</a></h3>
 <p><code>LUXDSP_LOG_LEVEL</code> holds directives separated by commas:</p>
 <ul>
-<li>a level, which applies to every part of the server: <code>off</code>, <code>error</code>, <code>warn</code>, <code>info</code>, <code>debug</code> or <code>trace</code>, from the least to the most detailed;</li>
+<li>a level, which applies to every part of the server: <code>off</code>, <code>error</code>, <code>warn</code>, <code>info</code> or <code>debug</code>, from the least to the most detailed;</li>
 <li><code>target=level</code>, which applies to a part: <code>luxdsp</code> is the server, <code>microsoft</code> and <code>system</code> are the .NET libraries, which stay at errors unless a directive names them.</li>
 </ul>
 <p>For example <code>info</code> or <code>luxdsp=debug,microsoft=warn</code>. While the variable is set, <a href="../../../luxdsp/diagnostics/">Diagnostics</a> reads <em>Set when the server started</em>.</p>

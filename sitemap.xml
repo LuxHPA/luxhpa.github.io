@@ -58,10 +58,16 @@
         <loc>https://luxhpa.github.io/luxdroid/home/</loc>
       </url>
       <url>
+        <loc>https://luxhpa.github.io/luxdroid/library/</loc>
+      </url>
+      <url>
         <loc>https://luxhpa.github.io/luxdroid/notification/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdroid/output-drivers/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdroid/player/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdroid/settings/</loc>

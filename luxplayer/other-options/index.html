@@ -1349,6 +1349,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../luxdroid/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/player/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../luxdroid/dsp/" class="md-nav__link">
         
   
@@ -2077,14 +2131,19 @@
 <h2 id="pid-file-p">PID file: -P<a class="headerlink" href="#pid-file-p" title="Permanent link">&para;</a></h2>
 <p><code>-P &lt;file&gt;</code> writes the process ID to the file at start and removes it at exit, for service managers. It works on Linux and FreeBSD.</p>
 <h2 id="log-d-and-f">Log: -d and -f<a class="headerlink" href="#log-d-and-f" title="Permanent link">&para;</a></h2>
-<p><code>-d &lt;log&gt;=&lt;level&gt;</code> sets the detail of a log: <code>output</code> (the audio device), <code>middleware</code> (the connection to LuxDSP), or <code>all</code>. Levels, from the least to the most detailed: <code>warn</code> (the default), <code>info</code>, <code>debug</code>, <code>sdebug</code>. <code>-d</code> repeats: <code>-d all=info -d output=debug</code>.</p>
+<p><code>-d &lt;log&gt;=&lt;level&gt;</code> sets the detail of a log: <code>output</code> (the audio device), <code>middleware</code> (the connection to LuxDSP), or <code>all</code>. Levels, from the least to the most detailed: <code>error</code>, <code>warn</code>, <code>info</code> (the default), <code>debug</code>. <code>-d</code> repeats: <code>-d all=info -d output=debug</code>.</p>
 <p>The log goes to stderr. <code>-f &lt;file&gt;</code> appends stderr to a file; when the file does not open, the player says so and the log stays on stderr.</p>
-<p>LuxDSP also reads the log of a connected player and sets its level from <strong>Diagnostics</strong>: see <a href="../../luxdsp/diagnostics/">Diagnostics</a>.</p>
+<p><code>-d</code> holds until the player connects: from then on the player records at the level LuxDSP saved for it, and sends its log to LuxDSP. See <a href="../../luxdsp/diagnostics/#player-log">Diagnostics</a>.</p>
 <h2 id="version-and-help-t-and-h">Version and help: -t and -h<a class="headerlink" href="#version-and-help-t-and-h" title="Permanent link">&para;</a></h2>
 <p><code>-t</code> prints the version and the license. <code>-h</code>, <code>-?</code> or <code>--help</code> prints the options of the platform. <code>-t</code>, <code>-h</code> and <code>-l</code> run alone.</p>
 <p>Every option has a long form, listed by <code>-h</code>: <code>--output</code>, <code>--name</code>, <code>--middleware</code> and so on.</p>
 <h2 id="connection-and-reconnection">Connection and reconnection<a class="headerlink" href="#connection-and-reconnection" title="Permanent link">&para;</a></h2>
-<p>The player opens two WebSockets to the <code>-w</code> port, <code>/player/control</code> for the control and <code>/player/audio</code> for the audio. When a session ends, because LuxDSP restarts or the network drops, the player reconnects after a pause that starts at 250 ms and doubles at each failed attempt, up to 10 seconds; a session that reaches the ready state resets the pause to 250 ms.</p>
+<p>The player opens two WebSockets to the <code>-w</code> port, <code>/player/control</code> for the control and <code>/player/audio</code> for the audio.</p>
+<p>The player takes the connection for lost when it breaks, or when LuxDSP sends nothing for two heartbeats, 4 s with the default <a href="../../install/luxdsp/configuration/">heartbeat</a>. It goes on playing what it buffered, and tries to resume its session at once, then after a pause that starts at 250 ms and doubles up to 2 s, and up to 10 s once the 60 s below have passed. A resumed session goes on from the first block the player did not receive whole: the track goes on where it was.</p>
+<p>LuxDSP keeps the session of a lost player for 60 s, counted from when it suspends it: at once when the connections close, and after the player timeout and the close of the connections when the network drops without closing them, about 20 s with the default timing. Meanwhile the music server keeps driving the session. Once the 60 s pass, LuxDSP closes the session and the music server stops the track; at its next attempt the player stops the track as well and opens a new session. A restart of LuxDSP ends the session in the same way. A new session that does not open is tried again after a pause that starts at 250 ms and doubles up to 10 s; a session that reaches the ready state resets the pause to 250 ms.</p>
+<p>When the buffer runs empty while a track plays, the player pauses its output where the audio ran out, and plays again once it holds what the output needs to start, as at the start of a track, or the rest of the track.</p>
+<p>A player that connects with the <code>-I</code> of a session LuxDSP still holds, as after a restart of the player, takes the place of that session at once. Two players with the same <code>-I</code> therefore take the session from each other in turn: give each player its own ID.</p>
+<p><a href="../../luxdroid/home/">LuxDroid</a> reconnects at once when the network of the phone changes, as from Wi-Fi to mobile data.</p>
 <p>LuxDSP can refuse the player. A refusal ends the player with the message <code>luxplayer: middleware rejected player (&lt;code&gt;): &lt;message&gt;</code> and exit status 1, except <code>DuplicatePlayerId</code>:</p>
 <table>
 <thead>
@@ -2117,7 +2176,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>DuplicatePlayerId</code> means that LuxDSP still holds a session with the same <code>-I</code>, often the one of a connection that broke, which ends at its timeout. The player does not stop: it tries again with the pause of the reconnection. When another player with the same ID is really connected, the refusal repeats and the log shows it at each attempt: give each player its own ID.</p>
+<p><code>DuplicatePlayerId</code> means that a device signed in through the reverse proxy of LuxDSP holds a session with the same <code>-I</code>. The player does not stop: it tries again with the pause of the reconnection until that session ends.</p>
 <p>An address of <code>-w</code> that goes through the reverse proxy of LuxDSP ends the player with <code>luxplayer: server requires a session</code>: through the proxy LuxDSP takes only signed-in players, and LuxPlayer does not sign in. Give <code>-w</code> the address of LuxDSP on the home network; see <a href="../../install/luxdsp/remote-access/">Remote access</a>.</p>
 <h2 id="stop-and-exit-status">Stop and exit status<a class="headerlink" href="#stop-and-exit-status" title="Permanent link">&para;</a></h2>
 <p>SIGINT, SIGTERM, SIGQUIT and SIGHUP stop the player in order; on Windows Ctrl+C and Ctrl+Break do the same. The first signal starts the clean stop, a second one ends the process at once.</p>

@@ -1467,6 +1467,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../luxdroid/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/player/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../luxdroid/dsp/" class="md-nav__link">
         
   
@@ -1977,21 +2031,22 @@
 
 <h1 id="players">Players<a class="headerlink" href="#players" title="Permanent link">&para;</a></h1>
 <p>The <strong>Players</strong> page shows every player connected to LuxDSP and follows it live: what it plays, in which format, with which DSP profile. Below the connected players come the players LuxDSP refused for their protocol version and the players it knows that are offline.</p>
-<p><img alt="The Players page with a connected player and an offline one" src="../../assets/screenshots/luxdsp-players.png" /></p>
+<p><img alt="The Players page with a player that plays, a stopped one and an offline one" src="../../assets/screenshots/luxdsp-players.png" /></p>
 <h2 id="the-player-card">The player card<a class="headerlink" href="#the-player-card" title="Permanent link">&para;</a></h2>
 <p>Each connected player has a card titled with the name the player declares. LuxPlayer takes its name from the <code>-n</code> option (see <a href="../../luxplayer/other-options/">Other options and behavior</a>); a player without a name shows its identifier.</p>
 <ul>
-<li><strong>Playback</strong> is the state of the player: <em>Stopped</em>, <em>Filling the buffer</em>, <em>Playing</em>, <em>Paused</em>, <em>Start scheduled</em>, <em>Skipping</em>, <em>Ending the track</em> or <em>Error</em>. The addition <em>waiting for a free stream</em> means that every processing chain of the server is busy and the track starts when one is released; their number is <strong>Concurrent processing chains</strong> in <a href="../settings/#processing">Settings</a>.</li>
-<li><strong>Source</strong> is the format of the track as it arrives from the music server.</li>
-<li><strong>Output</strong> is the format LuxDSP sends to the player. A bit-perfect output carries the <strong>Bit-perfect</strong> mark.</li>
+<li>The mark before the name tells whether the player is connected to the music server.</li>
+<li>After the name comes the state of the playback: <em>Stopped</em>, <em>Filling the buffer</em>, <em>Playing</em>, <em>Paused</em>, <em>Start scheduled</em>, <em>Skipping</em>, <em>Ending the track</em> or <em>Error</em>. The addition <em>waiting for a free stream</em> means that every processing chain of the server is busy and the track starts when one is released; their number is <strong>Concurrent processing chains</strong> in <a href="../settings/#processing">Settings</a>.</li>
+<li>While the player plays, the wings of the card carry the waveform of the track: the bars of what has played rise up to the cursor, the left channel above the line and the right one below.</li>
+<li>While the player plays, <strong>Source</strong> is the format of the track as it arrives from the music server, and <strong>Output</strong> the format LuxDSP sends to the player. A bit-perfect output carries the <strong>Bit-perfect</strong> mark.</li>
 </ul>
-<p>The card has three actions:</p>
+<p>The three icons at the end of the title row are the actions of the card:</p>
 <ul>
 <li><strong>Path</strong> opens the <a href="../signal-path/">signal path</a> of the track in progress.</li>
 <li><strong>Output</strong> opens the <a href="../output/">output configuration</a> of the player.</li>
 <li><strong>Information</strong> opens the <a href="#player-information">player information</a>.</li>
 </ul>
-<p>While the page has lost its connection to the server, the values read "—" and the controls stay locked until the connection returns.</p>
+<p>While the page has lost its connection to the server, the state reads "—" and the controls stay locked until the connection returns.</p>
 <h2 id="assign-a-dsp-profile">Assign a DSP profile<a class="headerlink" href="#assign-a-dsp-profile" title="Permanent link">&para;</a></h2>
 <p>Choose a profile in <strong>DSP profile</strong> to apply it to the player, or <strong>No profile</strong> to remove it. The list holds the profiles saved on the <a href="../profiles/">Profiles</a> page. With bit-perfect on, the field is locked: a bit-perfect output carries the source unchanged, so it takes no profile.</p>
 <p>The card also shows where the profile stands:</p>
@@ -2079,7 +2134,7 @@
 </ul>
 <h2 id="players-not-connected">Players not connected<a class="headerlink" href="#players-not-connected" title="Permanent link">&para;</a></h2>
 <p><strong>Players not connected</strong> lists the players LuxDSP has registered that are offline, each with the profile assigned to it.</p>
-<p>To remove one, choose <strong>Delete</strong> and confirm. The player is removed with its assigned profile and its output configuration; if it connects again, it starts as a new player. A connected player cannot be deleted.</p>
+<p>To remove one, choose <strong>Delete</strong> at the end of its row and confirm. The player is removed with its assigned profile and its output configuration; if it connects again, it starts as a new player. A connected player cannot be deleted.</p>
 <h2 id="recently-rejected-players">Recently rejected players<a class="headerlink" href="#recently-rejected-players" title="Permanent link">&para;</a></h2>
 <p>A player that speaks a different version of the LuxHPA protocol is refused at connection. <strong>Recently rejected players</strong> lists these players so you know what to update. Each row shows the name of the player, or its identifier, and the line "Version … · protocol …, LuxDSP protocol …": the version of the player program, its protocol version (<em>none</em> when it sends none) and the protocol version of LuxDSP. The last item says what to update:</p>
 <ul>

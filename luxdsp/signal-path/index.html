@@ -1445,6 +1445,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../luxdroid/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/player/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../luxdroid/dsp/" class="md-nav__link">
         
   
@@ -1935,29 +1989,29 @@
 <p>The signal path shows every step the track in progress goes through, from the file the music server sends to the device of the player, with live values. Open it with <strong>Path</strong> on the card of the player in <a href="../players/">Players</a>. The dialog follows the player while it stays open; with the player stopped it reads <em>Player stopped</em>.</p>
 <p><img alt="The signal path of a track with a profile and a conversion, one step open" src="../../assets/screenshots/luxdsp-signal-path.png" /></p>
 <h2 id="reading-the-path">Reading the path<a class="headerlink" href="#reading-the-path" title="Permanent link">&para;</a></h2>
-<p>A summary line gives the route: the container and format of the source, then the format the player receives.</p>
+<p>The route stands beside the title: the container and format of the source, then the format the player receives.</p>
 <p>Each step has a name and a one-line summary. Steps with more data open with <strong>Details</strong>: the parameters of the step and, for the decoding and for the processing chain, the SoX command LuxDSP runs.</p>
 <h2 id="the-steps">The steps<a class="headerlink" href="#the-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Source</strong>: the file or stream the music server sends, with its container. Its buffer value is how much audio LuxDSP holds ahead, out of what it can hold.</li>
 <li><strong>Decode</strong>: a SoX process reads the source into 64-bit floating point. <strong>Details</strong> shows its SoX command.</li>
 <li><strong>Sample rate</strong>: a rate conversion, from the rate before it to the new one. <strong>Details</strong> shows the quality and phase chosen in <a href="../output/#advanced-options">Output</a>. A path can hold more than one, for example a DSD source converted to 352.8 kHz for the profile and then to the DSD rate.</li>
+<li><strong>Silence tail</strong>: the silence added at the end of the track so the delay of the FIR filters comes out whole.</li>
 <li><strong>Headroom</strong>: the gain in front of the profile, with <em>Auto</em> when the profile computes it (see <a href="../profiles/#headroom">Headroom</a>).</li>
 <li>The filters of the profile, each under its own name: an equalizer band with its shape, frequency, Q, gain and channels; an FIR convolution with its impulse, length, variant, peak offset and paths; a crossfeed with its preset, cutoff and level; a gain, a delay, an equalizer curve or a biquad. A bypassed filter is absent from the path. An equalizer band at or above half the working rate is left out of the chain, since its filter exists only below that frequency.</li>
 <li><strong>Channel alignment</strong>: the delays that line the channels up with the slowest FIR filter, present when an FIR or a crossfeed needs the channels aligned.</li>
-<li><strong>Silence tail</strong>: the silence added at the end of the track so the delay of the FIR filters comes out whole.</li>
 <li><strong>Dither</strong>: the output depth and the dither, from <a href="../output/#dither">Output</a>.</li>
 <li><strong>DSD modulator</strong>: the modulator or its filter and the DSD rate; <strong>Details</strong> shows the trellis search when it is on.</li>
 <li><strong>Output write</strong>: the format SoX writes, PCM integer at the depth of the player or the DSD bitstream. A depth narrower than its container reads, for example, "24-bit in 32".</li>
 <li><strong>Server → player</strong>: the format LuxDSP sends to the player. Its queue value is how much audio waits to leave the server.</li>
 <li><strong>Device</strong>: the device and backend of the player. <strong>Details</strong> shows the access (exclusive or shared), the sample format, the hardware rate and the delay the device declares. Its buffer value is how much audio the player holds.</li>
-<li><strong>Volume</strong>: the volume control of the player (<em>Software</em>, <em>Hardware</em> or <em>Fixed</em>) and its level in dB or in steps, such as "Step 30 of 0–100". <em>Muted</em> and <em>Player silence</em> mark a silent output.</li>
+<li><strong>Volume</strong>: the volume control of the player (<em>Software</em>, <em>Hardware</em> or <em>Fixed</em>) and its level in dB or in steps, such as "Step 30 of 0–100". <em>Muted</em> and <em>Player silence</em> mark a silent output. Software volume acts on the samples, so its step comes before <strong>Device</strong>; the others come after it.</li>
 </ul>
 <h2 id="the-processing-chain">The processing chain<a class="headerlink" href="#the-processing-chain" title="Permanent link">&para;</a></h2>
 <p>The steps that run inside SoX sit under one heading: <strong>SoX · CPU</strong>, or <strong>SoX · Vulkan</strong> with the profile in use, after <strong>Processing on</strong> in <a href="../settings/#processing-on">Settings</a>. The heading shows <em>Running</em> while the chain processes the track and <em>Finished</em> once it has processed all of it, and its speed as a multiple of real time, such as "12×". <strong>Details</strong> shows the FIR latency of the chain, in milliseconds and samples at its rate, and the whole SoX command.</p>
 <h2 id="clipping-and-underruns">Clipping and underruns<a class="headerlink" href="#clipping-and-underruns" title="Permanent link">&para;</a></h2>
 <p><strong>Clipping</strong> appears when samples of the track in progress exceed full scale somewhere in the chain. The step where it happens carries its count: "Clip 0" when nothing clipped, "Clip …" with the exact count of that step, "Clip ≈ …" with the running total SoX reports while the chain runs, and "Clip —" while that total is still unknown. A step that clips points to a gain that is too high for the signal: the headroom of the profile, a filter that boosts, or a loud source. <a href="../profiles/#headroom">Headroom</a> sets the margin in front of the filters.</p>
-<p><strong>Underruns …</strong> counts the times the device of the player ran out of audio since the player connected. The count stays on the <strong>Device</strong> step and joins the summary of the path once it is above zero. An underrun is a gap in the sound: the player received the audio too late. The buffer values of <strong>Source</strong>, <strong>Server → player</strong> and <strong>Device</strong> show where the audio runs short, and the processing speed of the chain shows whether the server keeps up with real time.</p>
+<p><strong>Underruns …</strong> counts the times the device of the player ran out of audio since the player connected. The count stays on the <strong>Device</strong> step and appears at the top of the path once it is above zero. An underrun is a gap in the sound: the player received the audio too late. The buffer values of <strong>Source</strong>, <strong>Server → player</strong> and <strong>Device</strong> show where the audio runs short, and the processing speed of the chain shows whether the server keeps up with real time.</p>
 
 
 
