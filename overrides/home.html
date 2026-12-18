@@ -1,17 +1,21 @@
 {#-
-  Home page: the banner above the content, the page content without the automatic title.
+  Home page: the page content right after the tabs, at full width, with its own stylesheet and script. The theme's
+  content area stays empty.
 -#}
 {% extends "main.html" %}
 
-{% block hero %}
-  <section class="lux-hero">
-    <img src="{{ 'assets/banner.webp' | url }}"
-         srcset="{{ 'assets/banner-800.webp' | url }} 800w, {{ 'assets/banner-1400.webp' | url }} 1400w, {{ 'assets/banner.webp' | url }} 2172w"
-         sizes="(max-width: 1400px) 100vw, 1400px"
-         alt="Lux High Precision Audio" width="2172" height="724" fetchpriority="high">
-  </section>
+{% block extrahead %}
+  <link rel="stylesheet" href="{{ 'stylesheets/home.css' | url }}">
 {% endblock %}
 
-{% block content %}
+{% block tabs %}
+  {{ super() }}
   {{ page.content }}
+{% endblock %}
+
+{% block container %}{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'javascripts/home.js' | url }}"></script>
 {% endblock %}
