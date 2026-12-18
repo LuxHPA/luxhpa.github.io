@@ -77,7 +77,7 @@ The driver needs the USB access to the DAC: until Android grants it, the driver 
 | Driver | DSD |
 |---|---|
 | LuxDroid USB driver | The DSD the DAC declares: DoP, native DSD, or both. With both, **DSD (LuxDroid USB driver only)** chooses. |
-| Built-in DAC: native AudioTrack (private API) | Native DSD on the HiBy, Cayin and EvoAria players that take it, with **Native DSD (HiBy, Cayin)** on, at full scale under the media volume of Android. DoP, in the **24-bit packed** or **32-bit** format of the track and within its rates: on the FiiO M players up to DSD128 (every rate on the M11), PCM only on those of the qti brand; on the Astell&Kern players; on the LG V30, V35, V40, V50, V50S, G7, G8, G8S and G8X up to Android 9. PCM only on the other phones, and on those LG phones from Android 10: LuxDSP converts DSD to PCM. |
+| Built-in DAC: native AudioTrack (private API) | Native DSD on the players whose built-in DAC takes it, with **Native DSD (built-in DAC)** on, at full scale under the media volume of Android. DoP, in the **24-bit packed** or **32-bit** format of the track, within its rates and up to the DSD rate the model takes, on the players and phones LuxDroid knows to carry it, on some phones only up to Android 9. PCM only on the other phones: LuxDSP converts DSD to PCM. |
 | The other eight | PCM only. |
 
 The player declares to LuxDSP the formats of its driver; the conversions LuxDSP offers for them are in [Output](../luxdsp/output.md) of the LuxDSP guide.
