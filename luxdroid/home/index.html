@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../../luxdsp/tray-icon/">
+        <link rel="prev" href="../../luxdsp/troubleshooting/">
       
       
         <link rel="next" href="../library/">
@@ -906,9 +906,25 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../install/luxdroid/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -921,7 +937,51 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDroid
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdroid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install and first run
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
@@ -1256,6 +1316,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdsp/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1336,23 +1423,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Overview
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -1368,37 +1438,6 @@
   
 
       </a>
-      
-        
-
-
-<nav class="md-nav md-nav--secondary" aria-label="On this page">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#messages" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Messages
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1582,6 +1621,33 @@
     
   
   Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
 
     
   </span>
@@ -1812,11 +1878,6 @@
                       
                     
                     
-                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-                      <div class="md-sidebar-button__wrapper">
-                        <label class="md-sidebar-button" for="__toc"></label>
-                      </div>
-                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1828,25 +1889,6 @@
   
     
   
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#messages" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Messages
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
   
 </nav>
                   </div>
@@ -1927,67 +1969,6 @@
 </ul>
 <p>The <strong>DSP</strong> tab is the administration of LuxDSP inside the app: see <a href="../dsp/">DSP</a>. <strong>Settings</strong> holds what the phone plays with: the LuxDSP it connects to, the output and its driver, the volume, and the behavior with calls and other apps; see <a href="../settings/">Settings</a> and <a href="../output-drivers/">Output drivers</a>. The player keeps running in the background; see <a href="../notification/">Notification and remote controls</a>.</p>
 <p><img alt="Home with its shelves" src="../../assets/screenshots/luxdroid-home.webp" /></p>
-<h2 id="messages">Messages<a class="headerlink" href="#messages" title="Permanent link">&para;</a></h2>
-<p>Browsing and playing need LuxDSP, its connection to the music server, and the player of the phone listed on the music server. While one of them is missing, Home shows the player of the phone with the reason in place of the title; the reason clears by itself once the cause is gone. With LuxDSP not reachable, Home also shows its address, <strong>Retry</strong>, which tries again at once, and <strong>Settings</strong>, which opens <a href="../settings/#source">Settings → Source</a>.</p>
-<table>
-<thead>
-<tr>
-<th>Message</th>
-<th>What to do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>LuxDSP not reachable</strong></td>
-<td>LuxDSP does not answer at the address of <a href="../settings/#source">Settings → Source</a>; LuxDroid keeps trying. Check that LuxDSP runs, that the address matches it, and, with the address of the home network, that the phone is on that network.</td>
-</tr>
-<tr>
-<td><strong>Sign in to LuxDSP</strong></td>
-<td>The address goes through the reverse proxy and LuxDSP asks for the sign-in. Tap the message and sign in; see <a href="../settings/#sign-in">Sign-in</a>.</td>
-</tr>
-<tr>
-<td><strong>LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)</strong></td>
-<td>LuxDSP speaks a newer version of the protocol of the players. Install the latest LuxDroid. N is the protocol version of the phone, M the one of LuxDSP.</td>
-</tr>
-<tr>
-<td><strong>LuxDSP refused this phone: update LuxDSP (protocol N, LuxDSP M)</strong></td>
-<td>LuxDroid speaks a newer version of the protocol of the players. Update LuxDSP to the latest version.</td>
-</tr>
-<tr>
-<td><strong>No music server connected</strong></td>
-<td>LuxDSP has no connection to control the music server. Set <strong>Control</strong> in the source settings of LuxDSP; see <a href="../../luxdsp/settings/">Settings</a> in the LuxDSP guide.</td>
-</tr>
-<tr>
-<td><strong>The music server rejected the credentials</strong></td>
-<td>Correct the credentials of <strong>Control</strong> in the source settings of LuxDSP.</td>
-</tr>
-<tr>
-<td><strong>Music server unreachable</strong></td>
-<td>LuxDSP does not reach the music server. Check that the music server runs and that the source settings of LuxDSP point to it.</td>
-</tr>
-<tr>
-<td><em>Waiting for the output</em></td>
-<td>The output chosen is not connected: connect it, or choose another one in <a href="../settings/#output">Settings → Output</a>.</td>
-</tr>
-<tr>
-<td><em>LuxDroid needs access to the local network</em></td>
-<td>LuxDSP is on the local network, and from Android 17 LuxDroid needs its permission: allow it when the app asks. After a refusal the app does not ask again by itself: tap the message to be asked again, or, once Android no longer asks, to open the Android settings of the app, where you grant it under <strong>Permissions</strong>. Once it is granted the message clears within a few seconds, or, when Android has meanwhile suspended LuxDroid in the background, as soon as LuxDroid opens again. See <a href="../../install/luxdroid/#permissions">Installing LuxDroid</a>.</td>
-</tr>
-<tr>
-<td><em>Waiting for the access to the DAC</em></td>
-<td>Tap <strong>Request access</strong> on the <strong>Phone player</strong> row of <a href="../settings/#phone-player">Settings</a> and accept the request of Android.</td>
-</tr>
-<tr>
-<td><em>Stopped</em></td>
-<td>The player of the phone is off: turn on <strong>Phone player</strong> in <a href="../settings/#phone-player">Settings</a>.</td>
-</tr>
-<tr>
-<td><strong>The phone does not appear on</strong> followed by the name of the music server</td>
-<td>The player of the phone is connected to LuxDSP and waits for the music server to list it, under the name of <a href="../settings/#advanced">Settings → Advanced</a>.</td>
-</tr>
-</tbody>
-</table>
-<p>The protocol refusals also show in <a href="../../luxdsp/players/#recently-rejected-players">Recently rejected players</a> of the LuxDSP administration.</p>
 
 
 
@@ -2025,7 +2006,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../luxdsp/tray-icon/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Tray icon">
+          <a href="../../luxdsp/troubleshooting/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Troubleshooting">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2035,7 +2016,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Tray icon
+                Troubleshooting
               </div>
             </div>
           </a>

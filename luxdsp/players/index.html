@@ -906,9 +906,25 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../install/luxdroid/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -921,7 +937,51 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  LuxDroid
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/luxdroid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install and first run
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
@@ -1374,6 +1434,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1637,6 +1724,33 @@
     
   
   Android Auto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../luxdroid/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
 
     
   </span>
@@ -2056,71 +2170,9 @@
 <li><em>From the next track</em>: the player is stopped; the profile takes effect with the next track it plays.</li>
 </ul>
 <p>Saving a profile in the editor creates a new version of it, so every player that uses the profile goes through the same states again.</p>
-<p>An assignment that the output of the player cannot play fails with <strong>Profile not assigned</strong> and the reason, for example an FIR impulse without a variant at the rate the output works at. The reasons and what to do about them are in the table below.</p>
+<p>An assignment that the output of the player cannot play fails with <strong>Profile not assigned</strong> and the reason, for example an FIR impulse without a variant at the rate the output works at. The reasons and what to do about them are in <a href="../troubleshooting/">Troubleshooting</a>.</p>
 <h2 id="messages-on-the-card">Messages on the card<a class="headerlink" href="#messages-on-the-card" title="Permanent link">&para;</a></h2>
-<p>A card lists what keeps the player from playing, the most important first. The first message about the output configuration has an <strong>Open Output</strong> action that opens the dialog where you fix it.</p>
-<table>
-<thead>
-<tr>
-<th>Message</th>
-<th>What to do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>"The configured output does not fit the formats the player declares: the player does not play." followed by the reasons</td>
-<td>Open <strong>Output</strong> and choose values the player accepts. This happens when the player restarts with other options, for example other rates or without DSD.</td>
-</tr>
-<tr>
-<td>"Bit-perfect: the player does not accept the source (…)"</td>
-<td>The player declares no format that holds the source as it is. Turn <strong>Bit-perfect</strong> off in <a href="../output/#bit-perfect">Output</a>, or start the player with the rates of the source.</td>
-</tr>
-<tr>
-<td>"The source at … is below 44.1 kHz."</td>
-<td>LuxDSP plays PCM sources from 44.1 kHz up.</td>
-</tr>
-<tr>
-<td>"Bit-perfect excludes the DSP profile: remove the profile from the player or turn bit-perfect off."</td>
-<td>Choose <strong>No profile</strong>, or turn <strong>Bit-perfect</strong> off.</td>
-</tr>
-<tr>
-<td>"The impulse «…» of the profile has no variant at …: add it in the FIR library or choose another output."</td>
-<td>Add or generate the variant in <a href="../fir-impulses/#missing-rates">FIR impulses</a>, or choose an output that works at a rate the impulse covers.</td>
-</tr>
-<tr>
-<td>"The DSP engine lacks the «…» effect the profile uses: update the engine or bypass the filter."</td>
-<td>Update LuxDSP, which carries the engine, or bypass that filter in the <a href="../profiles/#the-chain">profile editor</a>.</td>
-</tr>
-<tr>
-<td>"Playback stopped because of an error in the audio chain."</td>
-<td>Read the <strong>Server log</strong> in <a href="../diagnostics/#server-log">Diagnostics</a>.</td>
-</tr>
-<tr>
-<td>"Playback stopped because of an error in the player output."</td>
-<td>Read the <strong>Player log</strong> of the player in <a href="../diagnostics/#player-log">Diagnostics</a>.</td>
-</tr>
-<tr>
-<td>"Source: disconnected"</td>
-<td>The player has lost its connection to the music server. Check the address and <strong>Check</strong> it in <a href="../settings/#source">Settings</a>.</td>
-</tr>
-<tr>
-<td>"No music server configured"</td>
-<td>Set the music server in <a href="../settings/#source">Settings</a>.</td>
-</tr>
-<tr>
-<td>"LMS did not take the volume of the DAC, so it cannot raise it."</td>
-<td>With the control of the music server on, the volume set on the device goes back to LMS. Check the state of <strong>Control</strong> in <a href="../settings/#control">Settings</a>. The message clears with the next volume LMS takes.</td>
-</tr>
-<tr>
-<td>"Roon did not take the volume of the DAC: the Roon Core cannot be reached."</td>
-<td>Check that the Roon Core is running and reachable from the server.</td>
-</tr>
-<tr>
-<td>"Roon did not take the volume of the DAC."</td>
-<td>Roon refused the last volume; the message clears with the next volume Roon takes.</td>
-</tr>
-</tbody>
-</table>
+<p>A card lists what keeps the player from playing, the most important first; the first message about the output configuration has <strong>Open Output</strong>, which opens the dialog where you fix it. What to do for each message is in <a href="../troubleshooting/">Troubleshooting</a>.</p>
 <h2 id="player-information">Player information<a class="headerlink" href="#player-information" title="Permanent link">&para;</a></h2>
 <p><strong>Information</strong> opens the data the player reports about itself and its device, updated live. <strong>Open the log</strong> closes the dialog and opens <a href="../diagnostics/#player-log">Diagnostics</a> on the log of this player.</p>
 <p><img alt="The Information dialog of a player" src="../../assets/screenshots/luxdsp-player-information.png" /></p>
@@ -2180,7 +2232,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../install/luxdroid/" class="md-footer__link md-footer__link--prev" aria-label="Previous: LuxDroid">
+          <a href="../../install/luxdroid/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Install and first run">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2190,7 +2242,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                LuxDroid
+                Install and first run
               </div>
             </div>
           </a>

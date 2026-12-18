@@ -73,6 +73,9 @@
         <loc>https://luxhpa.github.io/luxdroid/settings/</loc>
       </url>
       <url>
+        <loc>https://luxhpa.github.io/luxdroid/troubleshooting/</loc>
+      </url>
+      <url>
         <loc>https://luxhpa.github.io/luxdsp/diagnostics/</loc>
       </url>
       <url>
@@ -101,6 +104,9 @@
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdsp/tray-icon/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/troubleshooting/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxplayer/devices-and-outputs/</loc>
