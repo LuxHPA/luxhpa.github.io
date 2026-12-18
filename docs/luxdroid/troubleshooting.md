@@ -29,3 +29,18 @@ The refusals also show in [Recently rejected players](../luxdsp/players.md#recen
 | *LuxDroid needs access to the local network* | Allow it when the app asks. After a refusal, tap the message: Android asks again, or, if it does not, the Android settings of the app open, where you grant it under **Permissions**. |
 | *Waiting for the access to the DAC* | Tap **Request access** on the **Phone player** row of [Settings](settings.md#phone-player) and accept the request of Android. |
 | *Stopped* | Turn on **Phone player** in [Settings](settings.md#phone-player). |
+
+## Android Auto
+
+With **Open LuxDroid** next to the message, park the car, tap it, and go on on the phone.
+
+| The car shows | What to do |
+|---|---|
+| **Sign in to LuxDSP** | Sign in; see [Sign-in](settings.md#sign-in). |
+| *LuxDroid needs access to the local network* | Allow it in the app, as in [Phone player](#phone-player). |
+| *No source* | Fill in [Settings → Source](settings.md#source). |
+| *Waiting for the access to the DAC* | Tap **Request access** on the **Phone player** row of [Settings](settings.md#phone-player) and accept the request of Android. |
+| **LuxDSP not reachable** | As in [LuxDSP](#luxdsp); see also the [Requirements](android-auto.md#requirements) of Android Auto. |
+| **LuxDSP refused this phone: update LuxDroid**, or **update LuxDSP** | As in [LuxDSP](#luxdsp). |
+| **No music server connected**, **The music server rejected the credentials**, **Music server unreachable** | As in [Music server](#music-server). |
+| *Stopped* | Give the command again from the car. |
