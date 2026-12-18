@@ -69,6 +69,8 @@
 
     
     
+  <link rel="stylesheet" href="./stylesheets/home.css">
+
   </head>
   
   
@@ -176,14 +178,8 @@
     
     <div class="md-container" data-md-component="container">
       
-  <section class="lux-hero">
-    <img src="./assets/banner.webp"
-         srcset="./assets/banner-800.webp 800w, ./assets/banner-1400.webp 1400w, ./assets/banner.webp 2172w"
-         sizes="(max-width: 1400px) 100vw, 1400px"
-         alt="Lux High Precision Audio" width="2172" height="724" fetchpriority="high">
-  </section>
-
       
+  
         
           
             
@@ -319,6 +315,112 @@
           
         
       
+  <div class="lux-home" id="home">
+  <svg class="lux-frame" id="frame" xmlns="http://www.w3.org/2000/svg"></svg>
+  <section class="hero">
+    <h1 class="taper" data-taper>High Precision Audio</h1>
+    <p class="lede">A DSP server for Lyrion Music Server and Roon, and bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android.</em></p>
+    <p class="licence">Free software, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a></p>
+  </section>
+  <section class="dsp" id="dsp">
+    <div>
+      <h2>LuxDSP</h2>
+      <p class="say">It sits between the music server and the players: upsampling, DSD conversion, equalizer and FIR convolution, on the CPU or on a GPU with Vulkan. Each player gets its own output and DSP profile, set from the browser.</p>
+      <dl class="kv">
+        <div><dt>Sources</dt><dd>PCM 44.1 to 768 kHz, DSD64 to DSD1024</dd></div>
+        <div><dt>Output</dt><dd>Bit-perfect, or converted to PCM, DSD or Opus</dd></div>
+        <div><dt>Filters</dt><dd>Equalizer, FIR convolution, equalizer curve, biquad, gain, delay, crossfeed; up to 64 per profile</dd></div>
+        <div><dt>CPU</dt><dd>64-bit float, or double-double (about 106 bits)</dd></div>
+        <div><dt>GPU with Vulkan</dt><dd>32-bit float, 64-bit float or double-double</dd></div>
+      </dl>
+      <span class="readout">PCM 44.1 kHz 16-bit → DSD256</span><a class="more" href="luxdsp/players/">LuxDSP guide</a>
+    </div>
+    <figure class="shot"><img src="assets/screenshots/luxdsp-profile-editor.png" alt="The profile editor of LuxDSP"></figure>
+  </section>
+  <section class="players" id="players">
+    <div class="grid nodes">
+      <div></div>
+      <div class="os" data-node><b>Windows</b><span>WASAPI · ASIO</span></div>
+      <div class="os" data-node><b>macOS</b><span>CoreAudio</span></div>
+      <div class="os" data-node><b>Linux</b><span>ALSA</span></div>
+      <div class="os" data-node><b>FreeBSD</b><span>OSS</span></div>
+      <div class="os" data-node><b>Android</b><span>LuxDroid</span></div>
+      <div class="os other"></div>
+    </div>
+    <div class="grid band">
+      <div class="lp">
+        <h2>LuxPlayer</h2>
+        <p>Command-line player for computers and streamers. It declares to LuxDSP the rates and DSD formats the DAC takes. With hardware or fixed volume the samples reach the DAC unchanged.</p>
+        <div class="cmd">luxplayer -w 192.168.1.10 -I livingroom -o hw:CARD=DAC,DEV=0</div>
+        <a class="more" href="luxplayer/devices-and-outputs/">LuxPlayer guide</a>
+      </div>
+    </div>
+  </section>
+  <section class="droid" id="droid">
+    <div class="droid-text">
+      <h2>LuxDroid</h2>
+      <p class="say">Player and remote for Android. It plays what LuxDSP sends and browses the library of Lyrion Music Server or Roon: search, queue and playback controls.</p>
+      <dl class="kv">
+        <div><dt>USB DAC</dt><dd>Custom USB bit-perfect driver</dd></div>
+        <div><dt>Other outputs</dt><dd>Built-in DAC, Bluetooth and the other devices of Android, through nine Android drivers</dd></div>
+        <div><dt>In the car</dt><dd>Android Auto: browse, search by voice, playback controls</dd></div>
+        <div><dt>LuxDSP</dt><dd>Output, profiles and the signal path of the phone, inside the app</dd></div>
+        <div><dt>Away from home</dt><dd>Remote access to LuxDSP, Opus on the mobile network</dd></div>
+      </dl>
+      <a class="more first" href="luxdroid/home/">LuxDroid guide</a>
+    </div>
+    <div class="screens">
+      <figure><img src="assets/home/luxdroid-home.jpg" alt="LuxDroid, Home"></figure>
+      <figure class="lit"><img src="assets/home/luxdroid-signal-path.jpg" alt="LuxDroid, signal path of the phone"></figure>
+      <figure><img src="assets/home/luxdroid-player.jpg" alt="LuxDroid, Player"></figure>
+    </div>
+  </section>
+  <section class="downloads" id="downloads">
+    <div class="grid dhead">
+      <h2>Download</h2><span>Windows</span><span>macOS</span><span>Linux</span><span>FreeBSD</span><span>Android</span><span>Any system</span>
+    </div>
+    <div class="grid lux-downloads" id="matrix">
+      <section class="lux-download" data-repo="luxdsp">
+        <div class="name"><h3>LuxDSP</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxdsp/releases">All releases</a></div>
+        <div class="lux-buttons">
+          <a data-os="any" href="install/luxdsp/lms-plugin/">LMS plugin</a>
+          <a data-os="windows" data-asset="luxdsp-windows-x86_64.msi" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-windows-x86_64.msi">x64 · MSI</a>
+          <a data-os="windows" data-asset="luxdsp-windows-arm64.msi" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-windows-arm64.msi">ARM64 · MSI</a>
+          <a data-os="macos" data-asset="luxdsp-macos-arm64.dmg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-macos-arm64.dmg">Apple Silicon · DMG</a>
+          <a data-os="macos" data-asset="luxdsp-macos-x86_64.dmg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-macos-x86_64.dmg">Intel · DMG</a>
+          <a data-os="linux" data-asset="luxdsp-amd64.deb" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-amd64.deb">x86_64 · deb</a>
+          <a data-os="linux" data-asset="luxdsp-x86_64.rpm" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-x86_64.rpm">x86_64 · rpm</a>
+          <a data-os="linux" data-asset="luxdsp-arm64.deb" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-arm64.deb">ARM64 · deb</a>
+          <a data-os="linux" data-asset="luxdsp-aarch64.rpm" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-aarch64.rpm">ARM64 · rpm</a>
+          <a data-os="freebsd" data-asset="luxdsp-freebsd-x86_64.pkg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-freebsd-x86_64.pkg">x86_64 · pkg</a>
+          <a data-os="any" href="install/luxdsp/docker/">Docker</a>
+        </div>
+      </section>
+      <section class="lux-download" data-repo="luxplayer">
+        <div class="name"><h3>LuxPlayer</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxplayer/releases">All releases</a></div>
+        <div class="lux-buttons">
+          <a data-os="windows" data-asset="luxplayer-windows-x64.zip" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip">x64 · zip</a>
+          <a data-os="linux" data-asset="luxplayer-amd64.deb" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-amd64.deb">x64 · deb</a>
+          <a data-os="linux" data-asset="luxplayer-x86_64.rpm" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-x86_64.rpm">x64 · rpm</a>
+          <a data-os="linux" data-asset="luxplayer-linux-x64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-x64.tar.gz">x64 · tar.gz</a>
+          <a data-os="linux" data-asset="luxplayer-arm64.deb" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-arm64.deb">ARM64 · deb</a>
+          <a data-os="linux" data-asset="luxplayer-aarch64.rpm" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-aarch64.rpm">ARM64 · rpm</a>
+          <a data-os="linux" data-asset="luxplayer-linux-arm64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-arm64.tar.gz">ARM64 · tar.gz</a>
+          <a data-os="macos" data-asset="luxplayer-macos-arm64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz">Apple Silicon · tar.gz</a>
+          <a data-os="freebsd" data-asset="luxplayer-freebsd-x64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.tar.gz">x64 · tar.gz</a>
+        </div>
+      </section>
+      <section class="lux-download" data-repo="luxdroid">
+        <div class="name"><h3>LuxDroid</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxdroid/releases">All releases</a></div>
+        <div class="lux-buttons">
+          <a data-os="android" data-asset="luxdroid.apk" href="https://github.com/LuxHPA/luxdroid/releases/latest/download/luxdroid.apk">APK</a>
+        </div>
+      </section>
+    </div>
+  </section>
+  <a class="devline" href="developers/"><b>For developers</b><span>Repositories, build instructions, man pages and protocol specifications</span></a>
+</div>
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
@@ -373,23 +475,6 @@
       
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Home
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="" class="md-nav__link md-nav__link--active">
         
   
@@ -405,68 +490,6 @@
   
 
       </a>
-      
-        
-
-
-<nav class="md-nav md-nav--secondary" aria-label="On this page">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#what-luxhpa-is" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        What LuxHPA is
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-components" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        The components
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#download" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Download
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quickstart" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quickstart
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1957,11 +1980,6 @@
                     
                     
                     
-                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-                      <div class="md-sidebar-button__wrapper">
-                        <label class="md-sidebar-button" for="__toc"></label>
-                      </div>
-                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1972,145 +1990,12 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#what-luxhpa-is" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        What LuxHPA is
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-components" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        The components
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#download" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Download
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quickstart" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quickstart
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
               </div>
             
           
-          
-            <div class="md-content" data-md-component="content">
-              
-                
-
-  
-
-
-
-  
-
-
-              
-              <article class="md-content__inner md-typeset">
-                <a id="__skip" tabindex="-1"></a>
-                
-  <h2 id="what-luxhpa-is">What LuxHPA is<a class="headerlink" href="#what-luxhpa-is" title="Permanent link">&para;</a></h2>
-<p>LuxHPA brings the music of Lyrion Music Server or Roon to your DACs, with the conversion and the correction you choose for each player.</p>
-<p><img alt="The signal chain: music server, LuxDSP, players, DACs" class="lux-chain" src="assets/signal-chain.svg" /></p>
-<h2 id="the-components">The components<a class="headerlink" href="#the-components" title="Permanent link">&para;</a></h2>
-<p><strong>LuxDSP</strong> is the server. It receives the stream of the music server, processes it with sox_ng2 on the CPU or on a Vulkan GPU, and delivers it to the players. You manage it from the browser: see the <a href="luxdsp/players/">LuxDSP guide</a>.</p>
-<p><strong>LuxPlayer</strong> is the player for Linux, macOS, FreeBSD and Windows. It runs from the command line and plays on ALSA, CoreAudio, OSS, WASAPI, ASIO or stdout: see the <a href="luxplayer/devices-and-outputs/">LuxPlayer guide</a>.</p>
-<p><strong>LuxDroid</strong> is the player and the remote for Android. It drives a USB DAC with its own driver, browses the library of the music server, and holds the queue and the playback commands: see the <a href="luxdroid/home/">LuxDroid guide</a>.</p>
-<h2 id="download">Download<a class="headerlink" href="#download" title="Permanent link">&para;</a></h2>
-<div class="lux-downloads" markdown="0">
-  <section class="lux-download" data-repo="luxdsp">
-    <h3>LuxDSP</h3>
-    <p class="lux-release" data-release>Latest release</p>
-    <div class="lux-buttons">
-      <a class="md-button" data-os="any" href="install/luxdsp/lms-plugin/">LMS plugin</a>
-      <a class="md-button" data-os="windows" data-asset="luxdsp-windows-x86_64.msi" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-windows-x86_64.msi">Windows x64 · MSI</a>
-      <a class="md-button" data-os="windows" data-asset="luxdsp-windows-arm64.msi" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-windows-arm64.msi">Windows ARM64 · MSI</a>
-      <a class="md-button" data-os="macos" data-asset="luxdsp-macos-arm64.dmg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-macos-arm64.dmg">macOS Apple Silicon · DMG</a>
-      <a class="md-button" data-os="macos" data-asset="luxdsp-macos-x86_64.dmg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-macos-x86_64.dmg">macOS Intel · DMG</a>
-      <a class="md-button" data-os="linux" data-asset="luxdsp-amd64.deb" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-amd64.deb">Linux x86_64 · deb</a>
-      <a class="md-button" data-os="linux" data-asset="luxdsp-x86_64.rpm" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-x86_64.rpm">Linux x86_64 · rpm</a>
-      <a class="md-button" data-os="linux" data-asset="luxdsp-arm64.deb" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-arm64.deb">Linux ARM64 · deb</a>
-      <a class="md-button" data-os="linux" data-asset="luxdsp-aarch64.rpm" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-aarch64.rpm">Linux ARM64 · rpm</a>
-      <a class="md-button" data-os="freebsd" data-asset="luxdsp-freebsd-x86_64.pkg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-freebsd-x86_64.pkg">FreeBSD x86_64 · pkg</a>
-      <a class="md-button" data-os="any" href="install/luxdsp/docker/">Docker</a>
-    </div>
-    <a class="lux-all-releases" href="https://github.com/LuxHPA/luxdsp/releases">All releases</a>
-  </section>
-  <section class="lux-download" data-repo="luxplayer">
-    <h3>LuxPlayer</h3>
-    <p class="lux-release" data-release>Latest release</p>
-    <div class="lux-buttons">
-      <a class="md-button" data-os="windows" data-asset="luxplayer-windows-x64.zip" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip">Windows x64 · zip</a>
-      <a class="md-button" data-os="linux" data-asset="luxplayer-amd64.deb" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-amd64.deb">Linux x64 · deb</a>
-      <a class="md-button" data-os="linux" data-asset="luxplayer-x86_64.rpm" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-x86_64.rpm">Linux x64 · rpm</a>
-      <a class="md-button" data-os="linux" data-asset="luxplayer-linux-x64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-x64.tar.gz">Linux x64 · tar.gz</a>
-      <a class="md-button" data-os="linux" data-asset="luxplayer-arm64.deb" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-arm64.deb">Linux ARM64 · deb</a>
-      <a class="md-button" data-os="linux" data-asset="luxplayer-aarch64.rpm" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-aarch64.rpm">Linux ARM64 · rpm</a>
-      <a class="md-button" data-os="linux" data-asset="luxplayer-linux-arm64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-arm64.tar.gz">Linux ARM64 · tar.gz</a>
-      <a class="md-button" data-os="macos" data-asset="luxplayer-macos-arm64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz">macOS Apple Silicon · tar.gz</a>
-      <a class="md-button" data-os="freebsd" data-asset="luxplayer-freebsd-x64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.tar.gz">FreeBSD x64 · tar.gz</a>
-    </div>
-    <a class="lux-all-releases" href="https://github.com/LuxHPA/luxplayer/releases">All releases</a>
-  </section>
-  <section class="lux-download" data-repo="luxdroid">
-    <h3>LuxDroid</h3>
-    <p class="lux-release" data-release>Latest release</p>
-    <div class="lux-buttons">
-      <a class="md-button" data-os="android" data-asset="luxdroid.apk" href="https://github.com/LuxHPA/luxdroid/releases/latest/download/luxdroid.apk">Android · APK</a>
-    </div>
-    <a class="lux-all-releases" href="https://github.com/LuxHPA/luxdroid/releases">All releases</a>
-  </section>
-</div>
-
-<h2 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>Install LuxDSP</strong> on a computer of your home network: <a href="install/">installation</a>.</li>
-<li><strong>Start LuxDSP for the first time</strong>: choose the music server and check the DSP engine in <a href="install/first-start/">first start</a>.</li>
-<li><strong>Start a player</strong>: <a href="install/luxplayer/install/">LuxPlayer</a> on a computer or a streamer, <a href="install/luxdroid/">LuxDroid</a> on an Android phone. The player appears in <strong>Players</strong>.</li>
-<li><strong>Choose output and profile</strong> for the player: <a href="luxdsp/output/">Output</a> sets the conversion, <a href="luxdsp/players/#assign-a-dsp-profile">Players</a> assigns a DSP profile.</li>
-</ol>
-<hr />
-<p><a href="developers/">For developers</a>: the repositories of the suite, with their build instructions, the man pages of the two programs and the protocol specifications. LuxHPA is free software, released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0 or later</a>.</p>
-
-              </article>
-            </div>
           
           
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
@@ -2188,11 +2073,14 @@
       <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.code.copy","navigation.footer","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
+  
       <script src="./assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
         <script src="./javascripts/downloads.js"></script>
       
     
+  <script src="./javascripts/home.js"></script>
+
   </body>
 </html>
