@@ -51,11 +51,11 @@ While a command of the car turns the player on, the car shows it loading. A prob
 | *No source*, with **Open LuxDroid** | No LuxDSP is set: fill in [Settings → Source](settings.md#source). |
 | *Waiting for the access to the DAC*, with **Open LuxDroid** | Tap **Request access** on the **Phone player** row of [Settings](settings.md#phone-player) and accept the request of Android. |
 | **LuxDSP not reachable** | LuxDSP does not answer at the address of [Settings → Source](settings.md#source): see the [Requirements](#requirements). Also in place of the track playing, when the link to LuxDSP is lost for 20 seconds, or at once when a command of the car fails meanwhile; once LuxDSP is back, the car shows the player as it is. |
-| **LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)**, or **update LuxDSP** | As in [Home](home.md#messages). |
-| **No music server connected**, **The music server rejected the credentials**, **Music server unreachable** | The connection of LuxDSP to the music server; as in [Home](home.md#messages). |
+| **LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)**, or **update LuxDSP** | See [Troubleshooting → LuxDSP](troubleshooting.md#luxdsp). |
+| **No music server connected**, **The music server rejected the credentials**, **Music server unreachable** | The connection of LuxDSP to the music server; see [Troubleshooting → Music server](troubleshooting.md#music-server). |
 | *Waiting for the output* | The phone has no output that plays. |
 | *Stopped* | The player of the phone did not start on the command of the car: a new command tries again. |
-| **The phone does not appear on** followed by the name of the music server | The music server does not list the player of the phone; as in [Home](home.md#messages). |
+| **The phone does not appear on** followed by the name of the music server | The player of the phone is connected to LuxDSP and waits for the music server to list it, under the name of [Settings → Advanced](settings.md#advanced). |
 
 **Sign in to LuxDSP**, the local network and **LuxDSP not reachable** show also with the player of the phone off. With the player off and nothing else wrong, the car shows it stopped, with no message: play starts it.
 

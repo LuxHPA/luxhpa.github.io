@@ -27,7 +27,9 @@ nav = [
       { "Install and first run" = "install/luxplayer/install.md" },
       { "Start at boot" = "install/luxplayer/start-at-boot.md" },
     ] },
-    { "LuxDroid" = "install/luxdroid.md" },
+    { "LuxDroid" = [
+      { "Install and first run" = "install/luxdroid.md" },
+    ] },
   ] },
   { "LuxDSP" = [
     { "Players" = "luxdsp/players.md" },
@@ -50,6 +52,7 @@ nav = [
     { "Output drivers" = "luxdroid/output-drivers.md" },
     { "Notification and remote controls" = "luxdroid/notification.md" },
     { "Android Auto" = "luxdroid/android-auto.md" },
+    { "Troubleshooting" = "luxdroid/troubleshooting.md" },
   ] },
   { "LuxPlayer" = [
     { "Devices and outputs" = "luxplayer/devices-and-outputs.md" },

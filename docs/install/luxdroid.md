@@ -4,6 +4,22 @@ LuxDroid is the player and the remote of LuxHPA for Android phones. It comes as 
 
 ## Install
 
+### With Obtainium
+
+Obtainium installs LuxDroid from its releases on GitHub and keeps it updated.
+
+1. Install Obtainium from its [releases](https://github.com/ImranR98/Obtainium/releases), [F-Droid](https://f-droid.org/packages/dev.imranr.obtainium.fdroid/) or [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/dev.imranr.obtainium).
+2. In Obtainium, tap the add button, enter `https://github.com/LuxHPA/luxdroid` in **App source URL**, and tap **Add**.
+3. Tap **Install**.
+4. The first time, Android asks to let Obtainium install unknown apps. Choose **Settings**, turn on **Allow from this source**, and go back.
+5. Choose **Install**.
+
+Obtainium checks for new releases in the background; the interval is in **Settings → Updates** of Obtainium. On Android 12 and later, with LuxDroid installed by Obtainium, it installs the update by itself; otherwise it notifies the update, and **Update** installs it. Android replaces the app and keeps its settings.
+
+A LuxDroid installed from the APK stays: add it to Obtainium the same way, and its first update through Obtainium asks for a confirmation.
+
+### From the APK
+
 1. On the phone, download [`luxdroid.apk`](https://github.com/LuxHPA/luxdroid/releases/latest/download/luxdroid.apk).
 2. Open the downloaded file, from the notification of the download or from the Files app.
 3. Android asks to let the app you opened it with, such as the browser or Files, install unknown apps. Choose **Settings**, turn on **Allow from this source**, and go back.
@@ -43,4 +59,4 @@ LuxDroid asks for the permissions it lacks:
 
 A permission refused at first can be granted later in the Android settings of the app, under **Permissions**. **Start when the DAC is plugged in** is in [Settings → Behavior](../luxdroid/settings.md#behavior).
 
-When the player plays, it appears in [Players](../luxdsp/players.md) of the admin of LuxDSP and in the music server. The use of the app starts in [Home](../luxdroid/home.md).
+When the player plays, it appears in [Players](../luxdsp/players.md) of the admin of LuxDSP and in the music server. The use of the app starts in [Home](../luxdroid/home.md); when it does not play, see [Troubleshooting](../luxdroid/troubleshooting.md).
