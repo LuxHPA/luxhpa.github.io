@@ -1695,17 +1695,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#messages" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Messages
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#output" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2027,17 +2016,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#messages" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Messages
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#output" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2176,59 +2154,6 @@
 <li>The playback controls are play, pause, next, previous, seek within the track and the queue, as the music server offers them, plus <strong>Shuffle</strong>, <strong>Repeat</strong> and, for a track that can be one, <strong>Favorite</strong>. Stop pauses.</li>
 </ul>
 <p>The player of the phone starts on the first command of the car, as play, an item of the lists or a search, also when it was turned off in <a href="../settings/#phone-player">Settings → Phone player</a>, and plays once the music server lists it.</p>
-<h2 id="messages">Messages<a class="headerlink" href="#messages" title="Permanent link">&para;</a></h2>
-<p>While a command of the car turns the player on, the car shows it loading. A problem that does not pass by itself shows as a message, which stays until the cause is gone, another command of the car, or the phone connects to the car again. With <strong>Open LuxDroid</strong>, the remedy is in the app: with the car parked, tap it and go on on the phone.</p>
-<table>
-<thead>
-<tr>
-<th>The car shows</th>
-<th>What to do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Sign in to LuxDSP</strong>, with <strong>Open LuxDroid</strong></td>
-<td>LuxDroid was never signed in through the proxy, or its sign-in has expired or was revoked. Sign in; see <a href="../settings/#sign-in">Sign-in</a>.</td>
-</tr>
-<tr>
-<td><em>LuxDroid needs access to the local network</em>, with <strong>Open LuxDroid</strong></td>
-<td>LuxDSP is on the local network, and from Android 17 LuxDroid needs its permission. <strong>Open LuxDroid</strong> opens the app, where the message in <a href="../home/">Home</a> asks for it. The message clears once it is granted.</td>
-</tr>
-<tr>
-<td><em>No source</em>, with <strong>Open LuxDroid</strong></td>
-<td>No LuxDSP is set: fill in <a href="../settings/#source">Settings → Source</a>.</td>
-</tr>
-<tr>
-<td><em>Waiting for the access to the DAC</em>, with <strong>Open LuxDroid</strong></td>
-<td>Tap <strong>Request access</strong> on the <strong>Phone player</strong> row of <a href="../settings/#phone-player">Settings</a> and accept the request of Android.</td>
-</tr>
-<tr>
-<td><strong>LuxDSP not reachable</strong></td>
-<td>LuxDSP does not answer at the address of <a href="../settings/#source">Settings → Source</a>: see the <a href="#requirements">Requirements</a>. Also in place of the track playing, when the link to LuxDSP is lost for 20 seconds, or at once when a command of the car fails meanwhile; once LuxDSP is back, the car shows the player as it is.</td>
-</tr>
-<tr>
-<td><strong>LuxDSP refused this phone: update LuxDroid (protocol N, LuxDSP M)</strong>, or <strong>update LuxDSP</strong></td>
-<td>See <a href="../troubleshooting/#luxdsp">Troubleshooting → LuxDSP</a>.</td>
-</tr>
-<tr>
-<td><strong>No music server connected</strong>, <strong>The music server rejected the credentials</strong>, <strong>Music server unreachable</strong></td>
-<td>The connection of LuxDSP to the music server; see <a href="../troubleshooting/#music-server">Troubleshooting → Music server</a>.</td>
-</tr>
-<tr>
-<td><em>Waiting for the output</em></td>
-<td>The phone has no output that plays.</td>
-</tr>
-<tr>
-<td><em>Stopped</em></td>
-<td>The player of the phone did not start on the command of the car: a new command tries again.</td>
-</tr>
-<tr>
-<td><strong>The phone does not appear on</strong> followed by the name of the music server</td>
-<td>The player of the phone is connected to LuxDSP and waits for the music server to list it, under the name of <a href="../settings/#advanced">Settings → Advanced</a>.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Sign in to LuxDSP</strong>, the local network and <strong>LuxDSP not reachable</strong> show also with the player of the phone off. With the player off and nothing else wrong, the car shows it stopped, with no message: play starts it.</p>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 <p>While the phone is connected to the car, the player plays on the output of Android with the <strong>AudioTrack</strong> driver, through the mixer of Android, which sends it to the car. When the phone disconnects, the player goes back to the output and driver of <a href="../settings/#output">Settings → Output</a>, which stays as it was saved. A player that is off stays off in both cases.</p>
 <p>The level is the media volume of Android, as on <a href="../settings/#on-the-output-of-android">the output of Android</a>.</p>
