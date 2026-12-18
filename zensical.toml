@@ -42,6 +42,7 @@ nav = [
     { "Settings" = "luxdsp/settings.md" },
     { "Diagnostics" = "luxdsp/diagnostics.md" },
     { "Tray icon" = "luxdsp/tray-icon.md" },
+    { "Troubleshooting" = "luxdsp/troubleshooting.md" },
   ] },
   { "LuxDroid" = [
     { "Overview" = "luxdroid/home.md" },
