@@ -4,7 +4,7 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
 
 ## Install
 
-=== "Linux deb, rpm"
+=== "Linux"
 
     | Processor | Debian, Ubuntu | Fedora |
     |---|---|---|
@@ -17,22 +17,6 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
     ```
 
     The package installs the player in `/opt/luxplayer` with the command `luxplayer` in `/usr/bin`, the man page (`man luxplayer`), the manual in `/usr/share/doc/luxplayer`, and the systemd service described in [Start at boot](start-at-boot.md#linux-systemd), which stays off until you configure it. It creates the system user `luxplayer` in the group `audio`.
-
-=== "Linux archive"
-
-    | Processor | Archive |
-    |---|---|
-    | x86_64 | [`luxplayer-linux-x64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-x64.tar.gz) |
-    | ARM64 | [`luxplayer-linux-arm64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-arm64.tar.gz) |
-
-    The player uses the ALSA library: `libasound2` (`libasound2t64` on Debian 13 and Ubuntu 24.04 and later), `alsa-lib` on Fedora. The archive unpacks to a folder `luxplayer/`; in `/opt` it matches the service files it carries:
-
-    ```sh
-    sudo tar -xzf luxplayer-linux-x64.tar.gz -C /opt
-    sudo install -D -m 0644 /opt/luxplayer/doc/luxplayer.1 /usr/local/share/man/man1/luxplayer.1
-    ```
-
-    The player is `/opt/luxplayer/luxplayer`.
 
 === "macOS"
 
@@ -68,7 +52,7 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
 
     On Windows LuxPlayer runs from the command line, in the window that starts it.
 
-The archives of Linux, macOS and Windows also hold the manual, `doc/luxplayer.pdf`, and the licenses.
+The archives of macOS and Windows also hold the manual, `doc/luxplayer.pdf`, and the licenses.
 
 ## Find the device
 
@@ -76,7 +60,7 @@ The archives of Linux, macOS and Windows also hold the manual, `doc/luxplayer.pd
 luxplayer -l
 ```
 
-From the archives, the command is the path of the player, such as `/opt/luxplayer/luxplayer -l` on Linux or `.\luxplayer.exe -l` on Windows. `-l` lists the output devices, numbered, with name and backend. The number, the name or the ID of a device selects it with `-o`. The details are in [Devices and outputs](devices-and-outputs.md).
+From the archives, the command is the path of the player, such as `/usr/local/luxplayer/luxplayer -l` on macOS or `.\luxplayer.exe -l` on Windows. `-l` lists the output devices, numbered, with name and backend. The number, the name or the ID of a device selects it with `-o`. The details are in [Devices and outputs](devices-and-outputs.md).
 
 ## Bit-perfect output
 

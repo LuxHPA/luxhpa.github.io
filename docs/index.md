@@ -95,10 +95,8 @@ hide:
           <a data-os="windows" data-asset="luxplayer-windows-x64.zip" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip">x64 · zip</a>
           <a data-os="linux" data-asset="luxplayer-amd64.deb" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-amd64.deb">x64 · deb</a>
           <a data-os="linux" data-asset="luxplayer-x86_64.rpm" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-x86_64.rpm">x64 · rpm</a>
-          <a data-os="linux" data-asset="luxplayer-linux-x64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-x64.tar.gz">x64 · tar.gz</a>
           <a data-os="linux" data-asset="luxplayer-arm64.deb" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-arm64.deb">ARM64 · deb</a>
           <a data-os="linux" data-asset="luxplayer-aarch64.rpm" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-aarch64.rpm">ARM64 · rpm</a>
-          <a data-os="linux" data-asset="luxplayer-linux-arm64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-linux-arm64.tar.gz">ARM64 · tar.gz</a>
           <a data-os="macos" data-asset="luxplayer-macos-arm64.tar.gz" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz">Apple Silicon · tar.gz</a>
           <a data-os="freebsd" data-asset="luxplayer-freebsd-x64.pkg" href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg">x64 · pkg</a>
         </div>

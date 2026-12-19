@@ -1,12 +1,12 @@
 # Start at boot
 
-On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The archives carry the service file of their system in `service/`, and the deb, rpm and FreeBSD packages install the systemd unit or the rc.d script. Each service runs one player; the options are the same as on the command line (see [Install and first run](install.md#run-the-player)). On Windows LuxPlayer runs from the command line.
+On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The deb, rpm and FreeBSD packages install the systemd unit or the rc.d script, and the macOS archive carries its service file in `service/`. Each service runs one player; the options are the same as on the command line (see [Install and first run](install.md#run-the-player)). On Windows LuxPlayer runs from the command line.
 
 ## Linux (systemd)
 
 The unit `luxplayer.service` runs `/opt/luxplayer/luxplayer` as the user `luxplayer`, in the group `audio` of the sound devices, with the options of the variable `LUXPLAYER_OPTIONS` in `/etc/luxplayer/luxplayer.env`. It starts after the network, starts the player again 5 seconds after it stops, and allows the real-time priority of `-p`.
 
-**With the deb or rpm package** the unit and `/etc/luxplayer/luxplayer.env` are installed and the service is off. Write the options, then enable and start it:
+The deb and rpm packages install the unit and `/etc/luxplayer/luxplayer.env`, with the service off. Write the options, then enable and start it:
 
 1. Edit `/etc/luxplayer/luxplayer.env`:
 
@@ -21,18 +21,6 @@ The unit `luxplayer.service` runs `/opt/luxplayer/luxplayer` as the user `luxpla
     ```sh
     sudo systemctl enable --now luxplayer
     ```
-
-**With the archive** in `/opt/luxplayer`, create the user and install the two files first:
-
-```sh
-sudo useradd --system --user-group --groups audio --home-dir /nonexistent --no-create-home \
-  --shell /usr/sbin/nologin --comment "LuxPlayer" luxplayer
-sudo install -D -m 0644 /opt/luxplayer/service/luxplayer.env.example /etc/luxplayer/luxplayer.env
-sudo cp /opt/luxplayer/service/luxplayer.service /etc/systemd/system/
-sudo systemctl daemon-reload
-```
-
-then follow the two steps above.
 
 After a change to the options, `sudo systemctl restart luxplayer` applies them. The log of the player is in the journal:
 
