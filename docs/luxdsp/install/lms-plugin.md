@@ -11,8 +11,10 @@ The LuxDSP plugin installs LuxDSP next to Lyrion Music Server (LMS) 9.0 or later
     https://github.com/LuxHPA/luxdsp/releases/latest/download/repo.xml
     ```
 
-3. **LuxDSP** appears among the 3rd party plugins. Select it and apply.
+3. **LuxDSP** appears among the 3rd party plugins. Select it and apply. LMS warns that the plugin comes from a repository outside its own list, as it does for every plugin of an additional repository: confirm.
 4. Restart LMS when it asks: "Please restart Lyrion Music Server for the changes to take effect."
+
+    On Windows, LMS 9.1 stops and stays stopped after this restart. Start it again from **Services** (*Lyrion Music Server*) or from **Manage Lyrion Music Server Service** in the Start menu.
 
 The plugin settings open from the **Settings** link of LuxDSP in **Manage Plugins**.
 
@@ -27,6 +29,12 @@ The plugin settings open from the **Settings** link of LuxDSP in **Manage Plugin
 - **Open the LuxDSP interface** opens the LuxDSP admin on port 8790 of the LMS computer. Continue with [First start](../first-start.md).
 
 LuxDSP runs as a process of LMS. When it stops on its own, the plugin starts it again within 30 seconds; **Stop** keeps it stopped until **Start** or the next start of LMS.
+
+## Conversion rules
+
+The rules of the plugin make LMS send LuxDSP the files as they are, and LuxDSP decodes them: FLAC, WAV, AIFF, ALAC and AAC in MP4, AAC, Ogg Vorbis, Opus, FLAC in Ogg, WavPack, Monkey's Audio, Musepack, MP3, DSF and DFF. LMS decodes first an MP4 whose index follows the audio data, and turns a DSD WavPack into DSF.
+
+The rules are those of LuxPlayer in **Settings → Advanced → File Types** of LMS. **Restore**, in **Conversion rules**, turns them all back on after a change in that page; the other rules of LMS stay as they are.
 
 ## System libraries
 
@@ -65,8 +73,8 @@ The **Information** page of LMS shows these folders.
 
 ## Network
 
-The plugin starts LuxDSP on all the interfaces of the computer, on port 8790, so the players and the browsers of the network reach it. `LUXDSP_BIND` in the environment of LMS gives another address: see [Configuration](../configuration.md).
+The plugin starts LuxDSP on all the interfaces of the computer, on port 8790, so the players and the browsers of the network reach it. On Windows the plugin adds the inbound firewall rule *LuxDSP* for the program, as the LMS installer does for LMS. `LUXDSP_BIND` in the environment of LMS gives another address: see [Configuration](../configuration.md).
 
 ## LMS in Docker
 
-With LMS in a Docker container, the plugin carries only the conversion rules: its settings read "The conversion rules for LuxPlayer are active." LuxDSP runs in its own container: see [Docker](docker.md).
+With LMS in a Docker container, the plugin carries only the conversion rules: its settings read "The conversion rules for LuxPlayer are active.", with **Restore**. LuxDSP runs in its own container: see [Docker](docker.md).
