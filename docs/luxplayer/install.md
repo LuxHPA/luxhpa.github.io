@@ -20,6 +20,18 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
 
 === "macOS"
 
+    #### With Homebrew
+
+    ```sh
+    brew tap luxhpa/tap
+    brew trust --tap luxhpa/tap
+    brew install luxplayer
+    ```
+
+    Homebrew installs the command `luxplayer`, the man page (`man luxplayer`) and the manual, `$(brew --prefix)/share/doc/luxplayer/luxplayer.pdf`, and the service described in [Start at boot](start-at-boot.md#macos-launchd). `brew upgrade luxplayer` installs a new release; `brew uninstall luxplayer` removes it.
+
+    #### With the archive
+
     [`luxplayer-macos-arm64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz) is for Apple Silicon. Download it in Terminal, which keeps it free of the quarantine macOS gives to downloads of the browser, and unpack it in `/usr/local`, where the service file it carries expects it:
 
     ```sh

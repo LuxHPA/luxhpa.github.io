@@ -1,6 +1,6 @@
 # Start at boot
 
-On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The deb, rpm and FreeBSD packages install the systemd unit or the rc.d script, and the macOS archive carries its service file in `service/`. Each service runs one player; the options are the same as on the command line (see [Install and first run](install.md#run-the-player)). On Windows LuxPlayer runs from the command line.
+On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The deb, rpm and FreeBSD packages install the systemd unit or the rc.d script, Homebrew installs a service of `brew services`, and the macOS archive carries its service file in `service/`. Each service runs one player; the options are the same as on the command line (see [Install and first run](install.md#run-the-player)). On Windows LuxPlayer runs from the command line.
 
 ## Linux (systemd)
 
@@ -30,7 +30,25 @@ journalctl -u luxplayer -f
 
 ## macOS (launchd)
 
-`io.github.luxhpa.luxplayer.plist` is a LaunchAgent: launchd starts the player when you log in and starts it again 5 seconds after it stops. It runs `/usr/local/luxplayer/luxplayer`.
+**With Homebrew** the service of `brew services` is a LaunchAgent: launchd starts the player when you log in and starts it again when it stops, with the options of the variable `LUXPLAYER_OPTIONS` in `$(brew --prefix)/etc/luxplayer/luxplayer.env`. The service is off. Write the options, then start it:
+
+1. Edit `$(brew --prefix)/etc/luxplayer/luxplayer.env`:
+
+    ```sh
+    LUXPLAYER_OPTIONS=-w 192.168.1.10 -I studio -o 2
+    ```
+
+    The options are separated by spaces, and a value holds no spaces.
+
+2. Start the service, now and at every login:
+
+    ```sh
+    brew services start luxplayer
+    ```
+
+After a change to the options, `brew services restart luxplayer` applies them; `brew services stop luxplayer` stops the player and keeps it from starting at login. The log is in `$(brew --prefix)/var/log/luxplayer.log`.
+
+**With the archive**, `io.github.luxhpa.luxplayer.plist` is a LaunchAgent: launchd starts the player when you log in and starts it again 5 seconds after it stops. It runs `/usr/local/luxplayer/luxplayer`.
 
 1. Copy it to your LaunchAgents folder:
 
