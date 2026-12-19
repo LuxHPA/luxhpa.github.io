@@ -32,7 +32,14 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
 
     #### With the archive
 
-    [`luxplayer-macos-arm64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz) is for Apple Silicon. Download it in Terminal, which keeps it free of the quarantine macOS gives to downloads of the browser, and unpack it in `/usr/local`, where the service file it carries expects it:
+    | Processor | Archive |
+    |---|---|
+    | Apple Silicon | [`luxplayer-macos-arm64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz) |
+    | Intel | [`luxplayer-macos-x64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-x64.tar.gz) |
+
+    Download the archive in Terminal, which keeps it free of the quarantine macOS gives to downloads of the browser, and unpack it in `/usr/local`, where the service file it carries expects it:
+
+    On an Intel Mac the archive is `luxplayer-macos-x64.tar.gz`, in the download and in the unpacking:
 
     ```sh
     curl -LO https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz
@@ -60,7 +67,12 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
 
 === "Windows"
 
-    [`luxplayer-windows-x64.zip`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip) holds a folder `luxplayer` with `luxplayer.exe`, its output library `luxoutput.dll`, and the manual and the licenses in `doc\`. Unpack it in a folder of your choice and run the player from PowerShell or the Command Prompt in that folder. The Windows build plays on WASAPI and ASIO.
+    | Processor | Archive |
+    |---|---|
+    | x64 | [`luxplayer-windows-x64.zip`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip) |
+    | ARM64 | [`luxplayer-windows-arm64.zip`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-arm64.zip) |
+
+    The archive holds a folder `luxplayer` with `luxplayer.exe`, its output library `luxoutput.dll`, and the manual and the licenses in `doc\`. Unpack it in a folder of your choice and run the player from PowerShell or the Command Prompt in that folder. The Windows build plays on WASAPI and ASIO.
 
     On Windows LuxPlayer runs from the command line, in the window that starts it.
 
