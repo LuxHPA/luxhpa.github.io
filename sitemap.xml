@@ -7,48 +7,6 @@
         <loc>https://luxhpa.github.io/developers/</loc>
       </url>
       <url>
-        <loc>https://luxhpa.github.io/install/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/first-start/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdroid/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/configuration/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/docker/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/freebsd/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/linux/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/lms-plugin/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/macos/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/remote-access/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/vulkan/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxdsp/windows/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxplayer/install/</loc>
-      </url>
-      <url>
-        <loc>https://luxhpa.github.io/install/luxplayer/start-at-boot/</loc>
-      </url>
-      <url>
         <loc>https://luxhpa.github.io/luxdroid/android-auto/</loc>
       </url>
       <url>
@@ -56,6 +14,9 @@
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdroid/home/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdroid/install/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdroid/library/</loc>
@@ -76,6 +37,9 @@
         <loc>https://luxhpa.github.io/luxdroid/troubleshooting/</loc>
       </url>
       <url>
+        <loc>https://luxhpa.github.io/luxdsp/configuration/</loc>
+      </url>
+      <url>
         <loc>https://luxhpa.github.io/luxdsp/diagnostics/</loc>
       </url>
       <url>
@@ -85,13 +49,40 @@
         <loc>https://luxhpa.github.io/luxdsp/fir-impulses/</loc>
       </url>
       <url>
+        <loc>https://luxhpa.github.io/luxdsp/first-start/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/install/docker/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/install/freebsd/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/install/linux/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/install/lms-plugin/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/install/macos/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/install/windows/</loc>
+      </url>
+      <url>
         <loc>https://luxhpa.github.io/luxdsp/output/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/overview/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdsp/players/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdsp/profiles/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxdsp/remote-access/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxdsp/response-graph/</loc>
@@ -109,13 +100,22 @@
         <loc>https://luxhpa.github.io/luxdsp/troubleshooting/</loc>
       </url>
       <url>
+        <loc>https://luxhpa.github.io/luxdsp/vulkan/</loc>
+      </url>
+      <url>
         <loc>https://luxhpa.github.io/luxplayer/devices-and-outputs/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxplayer/install/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxplayer/other-options/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxplayer/sample-rates-and-dsd/</loc>
+      </url>
+      <url>
+        <loc>https://luxhpa.github.io/luxplayer/start-at-boot/</loc>
       </url>
       <url>
         <loc>https://luxhpa.github.io/luxplayer/volume/</loc>
