@@ -68,7 +68,7 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
 
     On Windows LuxPlayer runs from the command line, in the window that starts it.
 
-Each archive also holds the manual, `doc/luxplayer.pdf`, and the licenses.
+The archives of Linux, macOS and Windows also hold the manual, `doc/luxplayer.pdf`, and the licenses.
 
 ## Find the device
 
