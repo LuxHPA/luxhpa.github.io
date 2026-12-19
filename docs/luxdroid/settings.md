@@ -165,6 +165,10 @@ The three release settings act only on the LuxDroid USB driver. A released DAC g
 
 **Support the developer** opens the [Buy Me a Coffee](https://buymeacoffee.com/simonefil) page of the developer in the browser.
 
+## Privacy policy
+
+**Privacy policy** opens the [privacy policy](privacy.md) of LuxDroid in the browser.
+
 ## Diagnostics
 
 The play test, the specifications of the output and the export of the dump. The log of the app, the player and the output library is in LuxDSP, under [Diagnostics](../luxdsp/diagnostics.md), with the level set there.

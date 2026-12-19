@@ -55,6 +55,7 @@ nav = [
       { "Notification and remote controls" = "luxdroid/notification.md" },
       { "Android Auto" = "luxdroid/android-auto.md" },
       { "Troubleshooting" = "luxdroid/troubleshooting.md" },
+      { "Privacy policy" = "luxdroid/privacy.md" },
     ] },
   ] },
   { "LuxPlayer" = [
