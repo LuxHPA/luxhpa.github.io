@@ -16,9 +16,21 @@
   font-display: swap;
 }
 
-/* The theme's content area stays empty on the home: the page is drawn after the tabs, at full width */
-.md-main {
+/* The theme's content area stays empty on the home: the page is drawn after the tabs, at full width. Below the
+   tabs breakpoint the primary sidebar is the navigation drawer, so it stays */
+.md-main .md-content,
+.md-main .md-sidebar--secondary {
   display: none;
+}
+
+.md-main__inner {
+  margin-top: 0;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-main {
+    display: none;
+  }
 }
 
 .lux-home {
