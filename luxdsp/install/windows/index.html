@@ -2495,7 +2495,7 @@
 </ol>
 <p><strong>Settings → Apps → Startup</strong> then lists LuxDSP, with a switch that turns its start on and off.</p>
 <h2 id="data-and-log">Data and log<a class="headerlink" href="#data-and-log" title="Permanent link">&para;</a></h2>
-<p>LuxDSP keeps its data in <code>%LOCALAPPDATA%\LuxDSP</code> of the user who opens it: the database <code>luxdsp.sqlite3</code>, the other files of the server, and the log <code>luxdsp.log</code>, which moves to <code>luxdsp.log.1</code> at 5 MB. The log is also in <a href="../../diagnostics/">Diagnostics</a>.</p>
+<p>LuxDSP keeps its data in <code>%LOCALAPPDATA%\LuxDSP</code> of the user who opens it: the database <code>luxdsp.sqlite3</code>, the other files of the server, and the log <code>luxdsp.log</code>, which at 5 MB becomes <code>luxdsp.log.1</code>, replacing the previous one: the log takes at most 10 MB. The log is also in <a href="../../diagnostics/">Diagnostics</a>.</p>
 <p>The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from <code>LUXDSP_*</code> environment variables of the user: see <a href="../../configuration/#windows-and-macos">Configuration</a>.</p>
 <h2 id="update-and-uninstall">Update and uninstall<a class="headerlink" href="#update-and-uninstall" title="Permanent link">&para;</a></h2>
 <p>To update, quit LuxDSP, download the new MSI and open it: it replaces the installed version. The data in <code>%LOCALAPPDATA%\LuxDSP</code> stays.</p>

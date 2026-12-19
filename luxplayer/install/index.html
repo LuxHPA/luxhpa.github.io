@@ -1925,6 +1925,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Install">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-homebrew" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With Homebrew
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With the archive
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2259,6 +2287,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Install">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-homebrew" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With Homebrew
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With the archive
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2433,19 +2489,26 @@
 <p>The package installs the player in <code>/opt/luxplayer</code> with the command <code>luxplayer</code> in <code>/usr/bin</code>, the man page (<code>man luxplayer</code>), the manual in <code>/usr/share/doc/luxplayer</code>, and the systemd service described in <a href="../start-at-boot/#linux-systemd">Start at boot</a>, which stays off until you configure it. It creates the system user <code>luxplayer</code> in the group <code>audio</code>.</p>
 </div>
 <div class="tabbed-block">
+<h4 id="with-homebrew">With Homebrew<a class="headerlink" href="#with-homebrew" title="Permanent link">&para;</a></h4>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>brew<span class="w"> </span>tap<span class="w"> </span>luxhpa/tap
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>brew<span class="w"> </span>trust<span class="w"> </span>--tap<span class="w"> </span>luxhpa/tap
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>brew<span class="w"> </span>install<span class="w"> </span>luxplayer
+</code></pre></div>
+<p>Homebrew installs the command <code>luxplayer</code>, the man page (<code>man luxplayer</code>) and the manual, <code>$(brew --prefix)/share/doc/luxplayer/luxplayer.pdf</code>, and the service described in <a href="../start-at-boot/#macos-launchd">Start at boot</a>. <code>brew upgrade luxplayer</code> installs a new release; <code>brew uninstall luxplayer</code> removes it.</p>
+<h4 id="with-the-archive">With the archive<a class="headerlink" href="#with-the-archive" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz"><code>luxplayer-macos-arm64.tar.gz</code></a> is for Apple Silicon. Download it in Terminal, which keeps it free of the quarantine macOS gives to downloads of the browser, and unpack it in <code>/usr/local</code>, where the service file it carries expects it:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/usr/local/share/man/man1
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>tar<span class="w"> </span>-xzf<span class="w"> </span>luxplayer-macos-arm64.tar.gz<span class="w"> </span>-C<span class="w"> </span>/usr/local
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>cp<span class="w"> </span>/usr/local/luxplayer/doc/luxplayer.1<span class="w"> </span>/usr/local/share/man/man1/
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/usr/local/share/man/man1
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>tar<span class="w"> </span>-xzf<span class="w"> </span>luxplayer-macos-arm64.tar.gz<span class="w"> </span>-C<span class="w"> </span>/usr/local
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sudo<span class="w"> </span>cp<span class="w"> </span>/usr/local/luxplayer/doc/luxplayer.1<span class="w"> </span>/usr/local/share/man/man1/
 </code></pre></div>
 <p>An archive downloaded with the browser runs after removing that quarantine: <code>sudo xattr -dr com.apple.quarantine /usr/local/luxplayer</code>.</p>
 <p>The player is <code>/usr/local/luxplayer/luxplayer</code>.</p>
 </div>
 <div class="tabbed-block">
 <p><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg"><code>luxplayer-freebsd-x64.pkg</code></a> is for FreeBSD 15 on x86_64. <code>pkg</code> also installs the libraries LuxPlayer needs:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>fetch<span class="w"> </span>https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pkg<span class="w"> </span>install<span class="w"> </span>./luxplayer-freebsd-x64.pkg
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fetch<span class="w"> </span>https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pkg<span class="w"> </span>install<span class="w"> </span>./luxplayer-freebsd-x64.pkg
 </code></pre></div>
 <p>The package installs the player and its libraries in <code>/usr/local/luxplayer</code>, the command <code>luxplayer</code> in <code>/usr/local/bin</code>, the rc.d script <code>luxplayer</code> in <code>/usr/local/etc/rc.d</code>, the man page (<code>man luxplayer</code>) in <code>/usr/local/share/man/man1</code>, and the manual and the licenses in <code>/usr/local/share/doc/luxplayer</code>. It creates the user <code>luxplayer</code>, which runs the service described in <a href="../start-at-boot/#freebsd-rcd">Start at boot</a>; the service stays off until you configure it.</p>
 <p>To update, install the new package the same way, then <code>service luxplayer restart</code>. To remove it, <code>pkg delete luxplayer</code>: it stops the service and keeps the user <code>luxplayer</code>.</p>
@@ -2458,7 +2521,7 @@
 </div>
 <p>The archives of macOS and Windows also hold the manual, <code>doc/luxplayer.pdf</code>, and the licenses.</p>
 <h2 id="find-the-device">Find the device<a class="headerlink" href="#find-the-device" title="Permanent link">&para;</a></h2>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>luxplayer<span class="w"> </span>-l
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>luxplayer<span class="w"> </span>-l
 </code></pre></div>
 <p>From the archives, the command is the path of the player, such as <code>/usr/local/luxplayer/luxplayer -l</code> on macOS or <code>.\luxplayer.exe -l</code> on Windows. <code>-l</code> lists the output devices, numbered, with name and backend. The number, the name or the ID of a device selects it with <code>-o</code>. The details are in <a href="../devices-and-outputs/">Devices and outputs</a>.</p>
 <h2 id="bit-perfect-output">Bit-perfect output<a class="headerlink" href="#bit-perfect-output" title="Permanent link">&para;</a></h2>
@@ -2467,12 +2530,12 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Choose a PCM that opens the hardware directly, such as <code>hw:CARD=DAC,DEV=0</code>, and take it in exclusive access with <code>-a :::::1</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>livingroom<span class="w"> </span>-o<span class="w"> </span>hw:CARD<span class="o">=</span>DAC,DEV<span class="o">=</span><span class="m">0</span><span class="w"> </span>-a<span class="w"> </span>:::::1<span class="w"> </span>-g<span class="w"> </span>fixed
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>livingroom<span class="w"> </span>-o<span class="w"> </span>hw:CARD<span class="o">=</span>DAC,DEV<span class="o">=</span><span class="m">0</span><span class="w"> </span>-a<span class="w"> </span>:::::1<span class="w"> </span>-g<span class="w"> </span>fixed
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <p><code>-a 1</code> takes the device in exclusive access (hog mode): the player holds it alone.</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/usr/local/luxplayer/luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>studio<span class="w"> </span>-o<span class="w"> </span><span class="m">2</span><span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-g<span class="w"> </span>fixed
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/usr/local/luxplayer/luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>studio<span class="w"> </span>-o<span class="w"> </span><span class="m">2</span><span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-g<span class="w"> </span>fixed
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2480,24 +2543,24 @@
 <ol>
 <li>
 <p>Find <code>N</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>cat<span class="w"> </span>/dev/sndstat
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cat<span class="w"> </span>/dev/sndstat
 </code></pre></div>
 <p>Each card is a line <code>pcmN: &lt;name&gt; …</code>: <code>N</code> is the number after <code>pcm</code> on the line of the DAC, for example <code>1</code> in <code>pcm1:</code>. The device of the DAC is <code>/dev/dspN</code>, the ID <code>luxplayer -l</code> shows next to it.</p>
 </li>
 <li>
 <p>With the player stopped, set the two values (the card takes them only while nothing plays on it):</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sysctl<span class="w"> </span>dev.pcm.1.bitperfect<span class="o">=</span><span class="m">1</span><span class="w"> </span>dev.pcm.1.play.vchans<span class="o">=</span><span class="m">0</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sysctl<span class="w"> </span>dev.pcm.1.bitperfect<span class="o">=</span><span class="m">1</span><span class="w"> </span>dev.pcm.1.play.vchans<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </li>
 <li>
 <p>To set them at every boot, add them to <code>/etc/sysctl.conf</code>; they apply to the DAC connected at boot:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>dev.pcm.1.bitperfect<span class="o">=</span><span class="m">1</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>dev.pcm.1.play.vchans<span class="o">=</span><span class="m">0</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>dev.pcm.1.bitperfect<span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>dev.pcm.1.play.vchans<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </li>
 <li>
 <p>Start the player on the DAC with exclusive access, <code>-a ::1</code>, and <code>-o</code> with the number <code>luxplayer -l</code> gives to <code>/dev/dsp1</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>office<span class="w"> </span>-o<span class="w"> </span><span class="m">1</span><span class="w"> </span>-a<span class="w"> </span>::1<span class="w"> </span>-g<span class="w"> </span>fixed
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>office<span class="w"> </span>-o<span class="w"> </span><span class="m">1</span><span class="w"> </span>-a<span class="w"> </span>::1<span class="w"> </span>-g<span class="w"> </span>fixed
 </code></pre></div>
 <p>Without the two settings the player does not play the device and reports "OSS: exclusive access and DoP require sysctl dev.pcm.1.bitperfect=1 and dev.pcm.1.play.vchans=0".</p>
 </li>
@@ -2506,7 +2569,7 @@
 </div>
 <div class="tabbed-block">
 <p>With WASAPI, <code>-a :1</code> takes the device in exclusive access; without it the sound goes through the Windows mixer.</p>
-<div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">.\</span><span class="n">luxplayer</span><span class="p">.</span><span class="n">exe</span> <span class="n">-w</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">10</span> <span class="n">-I</span> <span class="n">desk</span> <span class="n">-o</span> <span class="n">wasapi</span><span class="p">:</span><span class="n">3</span> <span class="n">-a</span> <span class="p">:</span><span class="n">1</span> <span class="n">-g</span> <span class="n">fixed</span>
+<div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">.\</span><span class="n">luxplayer</span><span class="p">.</span><span class="n">exe</span> <span class="n">-w</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">10</span> <span class="n">-I</span> <span class="n">desk</span> <span class="n">-o</span> <span class="n">wasapi</span><span class="p">:</span><span class="n">3</span> <span class="n">-a</span> <span class="p">:</span><span class="n">1</span> <span class="n">-g</span> <span class="n">fixed</span>
 </code></pre></div>
 <p>With ASIO the player plays through the ASIO driver of the DAC; its <code>-a</code> sets only the latency.</p>
 </div>
@@ -2514,7 +2577,7 @@
 </div>
 <p>While the player plays, <strong>Details</strong> of <strong>Device</strong> in <a href="../../luxdsp/signal-path/">Signal path</a> shows the access, exclusive or shared. The output parameters of each system are in <a href="../devices-and-outputs/#output-parameters">Devices and outputs</a>.</p>
 <h2 id="run-the-player">Run the player<a class="headerlink" href="#run-the-player" title="Permanent link">&para;</a></h2>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span>&lt;host&gt;<span class="w"> </span>-I<span class="w"> </span>&lt;id&gt;<span class="w"> </span>-o<span class="w"> </span>&lt;device&gt;
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span>&lt;host&gt;<span class="w"> </span>-I<span class="w"> </span>&lt;id&gt;<span class="w"> </span>-o<span class="w"> </span>&lt;device&gt;
 </code></pre></div>
 <ul>
 <li><strong><code>-w &lt;host&gt;</code></strong> is the address of LuxDSP, its name or IP address. The player connects to port 8790; <code>-w &lt;host&gt;:&lt;port&gt;</code> gives another one.</li>
@@ -2526,19 +2589,19 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">macOS</label><label for="__tabbed_3_3">FreeBSD</label><label for="__tabbed_3_4">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>livingroom<span class="w"> </span>-n<span class="w"> </span><span class="s2">"Living room"</span><span class="w"> </span>-o<span class="w"> </span>hw:CARD<span class="o">=</span>DAC,DEV<span class="o">=</span><span class="m">0</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>livingroom<span class="w"> </span>-n<span class="w"> </span><span class="s2">"Living room"</span><span class="w"> </span>-o<span class="w"> </span>hw:CARD<span class="o">=</span>DAC,DEV<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>/usr/local/luxplayer/luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>studio<span class="w"> </span>-n<span class="w"> </span>Studio<span class="w"> </span>-o<span class="w"> </span><span class="m">2</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>/usr/local/luxplayer/luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>studio<span class="w"> </span>-n<span class="w"> </span>Studio<span class="w"> </span>-o<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>office<span class="w"> </span>-n<span class="w"> </span>Office<span class="w"> </span>-o<span class="w"> </span><span class="m">1</span>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>office<span class="w"> </span>-n<span class="w"> </span>Office<span class="w"> </span>-o<span class="w"> </span><span class="m">1</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">.\</span><span class="n">luxplayer</span><span class="p">.</span><span class="n">exe</span> <span class="n">-w</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">10</span> <span class="n">-I</span> <span class="n">desk</span> <span class="n">-n</span> <span class="n">Desk</span> <span class="n">-o</span> <span class="n">wasapi</span><span class="p">:</span><span class="n">3</span>
+<div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">.\</span><span class="n">luxplayer</span><span class="p">.</span><span class="n">exe</span> <span class="n">-w</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">10</span> <span class="n">-I</span> <span class="n">desk</span> <span class="n">-n</span> <span class="n">Desk</span> <span class="n">-o</span> <span class="n">wasapi</span><span class="p">:</span><span class="n">3</span>
 </code></pre></div>
 </div>
 </div>

@@ -754,6 +754,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Install">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-the-disk-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With the disk image
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-homebrew" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With Homebrew
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2293,6 +2321,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Install">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-the-disk-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With the disk image
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-homebrew" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With Homebrew
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2465,6 +2521,7 @@
 <h1 id="macos">macOS<a class="headerlink" href="#macos" title="Permanent link">&para;</a></h1>
 <p>On macOS LuxDSP is an app that lives in the menu bar: it starts when you open it, shows its icon at the top of the screen, and stops when you quit it from there. It stays out of the Dock and of the app switcher.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<h3 id="with-the-disk-image">With the disk image<a class="headerlink" href="#with-the-disk-image" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Download the disk image for the processor of the Mac:<ul>
 <li><a href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-macos-arm64.dmg"><code>luxdsp-macos-arm64.dmg</code></a> for Apple Silicon;</li>
@@ -2474,9 +2531,15 @@
 <li>Open the disk image and drag <strong>LuxDSP</strong> onto <strong>Applications</strong>.</li>
 <li>Eject the disk image.</li>
 </ol>
+<h3 id="with-homebrew">With Homebrew<a class="headerlink" href="#with-homebrew" title="Permanent link">&para;</a></h3>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>brew<span class="w"> </span>tap<span class="w"> </span>luxhpa/tap
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>brew<span class="w"> </span>trust<span class="w"> </span>--tap<span class="w"> </span>luxhpa/tap
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>brew<span class="w"> </span>install<span class="w"> </span>--cask<span class="w"> </span>luxdsp
+</code></pre></div>
+<p>Homebrew puts <strong>LuxDSP</strong> in Applications without the quarantine of the download, so it opens at once, without the steps of the first opening. <code>brew upgrade --cask luxdsp</code> installs a new release; <code>brew uninstall --cask luxdsp</code> removes the app, and <code>brew uninstall --cask --zap luxdsp</code> also removes its data.</p>
 <p>The app holds the server, sox_ng2 and the web interface; the manual and the licenses are in <code>LuxDSP.app/Contents/Resources/doc</code>.</p>
 <h2 id="first-opening">First opening<a class="headerlink" href="#first-opening" title="Permanent link">&para;</a></h2>
-<p>The app carries no Apple signature, so macOS blocks its first opening:</p>
+<p>The app carries no Apple signature, so macOS blocks the first opening of the app of the disk image:</p>
 <ol>
 <li>Open <strong>LuxDSP</strong> from Applications. macOS says that it cannot verify the app; choose <strong>Done</strong>.</li>
 <li>Open <strong>System Settings → Privacy &amp; Security</strong>. In <strong>Security</strong>, the line about LuxDSP has <strong>Open Anyway</strong>: choose it.</li>
@@ -2490,10 +2553,10 @@
 <h3 id="open-at-login">Open at login<a class="headerlink" href="#open-at-login" title="Permanent link">&para;</a></h3>
 <p>To start LuxDSP at every login, open <strong>System Settings → General → Login Items &amp; Extensions</strong>, choose <strong>+</strong> under <strong>Open at Login</strong> and select <strong>LuxDSP</strong> in Applications.</p>
 <h2 id="data-and-log">Data and log<a class="headerlink" href="#data-and-log" title="Permanent link">&para;</a></h2>
-<p>LuxDSP keeps its data in <code>~/Library/Application Support/LuxDSP</code>: the database <code>luxdsp.sqlite3</code>, the other files of the server, and the log <code>luxdsp.log</code>, which moves to <code>luxdsp.log.1</code> at 5 MB. The log is also in <a href="../../diagnostics/">Diagnostics</a>.</p>
+<p>LuxDSP keeps its data in <code>~/Library/Application Support/LuxDSP</code>: the database <code>luxdsp.sqlite3</code>, the other files of the server, and the log <code>luxdsp.log</code>, which at 5 MB becomes <code>luxdsp.log.1</code>, replacing the previous one: the log takes at most 10 MB. The log is also in <a href="../../diagnostics/">Diagnostics</a>.</p>
 <p>The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from <code>LUXDSP_*</code> environment variables: see <a href="../../configuration/#windows-and-macos">Configuration</a>.</p>
 <h2 id="update-and-remove">Update and remove<a class="headerlink" href="#update-and-remove" title="Permanent link">&para;</a></h2>
-<p>To update, quit LuxDSP, download the new disk image and drag <strong>LuxDSP</strong> onto <strong>Applications</strong> again, replacing the old app. The new app may ask for <strong>Open Anyway</strong> once more. The data stays.</p>
+<p>With the disk image, to update, quit LuxDSP, download the new disk image and drag <strong>LuxDSP</strong> onto <strong>Applications</strong> again, replacing the old app. The new app may ask for <strong>Open Anyway</strong> once more. The data stays.</p>
 <p>To remove LuxDSP, quit it and move the app from Applications to the Trash. The data in <code>~/Library/Application Support/LuxDSP</code> stays, and you delete the folder to remove it.</p>
 
 

@@ -2479,7 +2479,7 @@
 </tr>
 </tbody>
 </table>
-<p>The log, <code>luxdsp.log</code> in <code>/var/db/luxdsp</code>, moves to <code>luxdsp.log.1</code> at 5 MB; <a href="../../diagnostics/">Diagnostics</a> shows it in the admin.</p>
+<p>The log, <code>luxdsp.log</code> in <code>/var/db/luxdsp</code>, at 5 MB becomes <code>luxdsp.log.1</code>, replacing the previous one, so the log takes at most 10 MB; <a href="../../diagnostics/">Diagnostics</a> shows it in the admin.</p>
 <h2 id="gpu">GPU<a class="headerlink" href="#gpu" title="Permanent link">&para;</a></h2>
 <p>The DSP engine runs on a GPU through Vulkan when the system has a Vulkan driver: see <a href="../../vulkan/#freebsd">Vulkan dependencies</a>.</p>
 

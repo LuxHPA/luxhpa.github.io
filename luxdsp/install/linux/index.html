@@ -2489,7 +2489,7 @@
 <div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>luxdsp<span class="w">      </span><span class="c1"># state of the service</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>luxdsp<span class="w"> </span>-f<span class="w">      </span><span class="c1"># output of the service, live</span>
 </code></pre></div>
-<p>The log also goes to <code>/var/lib/luxdsp/luxdsp.log</code>, which moves to <code>luxdsp.log.1</code> at 5 MB. <a href="../../diagnostics/">Diagnostics</a> shows it in the admin.</p>
+<p>The log also goes to <code>/var/lib/luxdsp/luxdsp.log</code>, which at 5 MB becomes <code>luxdsp.log.1</code>, replacing the previous one: the log takes at most 10 MB. <a href="../../diagnostics/">Diagnostics</a> shows it in the admin.</p>
 <h2 id="firewall">Firewall<a class="headerlink" href="#firewall" title="Permanent link">&para;</a></h2>
 <p>With a firewall active on the computer, open port 8790 to the network:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">firewalld (Fedora)</label><label for="__tabbed_2_2">ufw (Ubuntu)</label></div>
