@@ -23,22 +23,24 @@ With `-o -` (stdout) the device query is replaced by `-r`: stdout plays at the r
 `-D [delay][:format]` declares that the output device takes DSD.
 
 - `delay` is a pause in ms when the stream switches between PCM and DSD: `-D 300`.
-- `format` is how DSD reaches the device. DoP carries DSD inside PCM samples; the other formats are native DSD in words of 8, 16 or 32 bits.
+- `format` is how DSD reaches the device. DoP carries DSD inside PCM samples; `native` is native DSD in the word the device declares; the other formats are native DSD in a word of 8, 16 or 32 bits chosen by hand.
+
+With `native` the player reads the native DSD words the device declares, the ones `Device formats` lists in the player information, and takes the one that reaches the highest DSD rate; between words with the same highest rate, the one with more rates, then the widest. A device that declares no native DSD gets no DSD, and the log says why.
 
 | Output | Formats |
 |---|---|
-| ALSA | `dop` (default), `dop24`, `dop24_3`, `u8`, `u16le`, `u16be`, `u32le`, `u32be` |
+| ALSA | `dop` (default), `dop24`, `dop24_3`, `native`, `u8`, `u16le`, `u16be`, `u32le`, `u32be` |
 | CoreAudio | `dop` |
 | OSS | `dop` |
 | WASAPI | `dop` (32-bit, default), `dop24`; both with exclusive access (`-a :1`) |
-| ASIO | `dop` (default), `u8` (native DSD) |
+| ASIO | `dop` (default), `native` |
 | stdout | `dop` (default, in the 24 or 32-bit container of `-a`), `u8`, `u16le`, `u32le` (32-bit container), aligned to the high end of the container |
 
 Examples:
 
 ```sh
-# Linux: native DSD in 32-bit big-endian words, 300 ms on PCM/DSD switches
-luxplayer -w 192.168.1.10 -I livingroom -o hw:CARD=DAC,DEV=0 -g fixed -D 300:u32be
+# Linux: native DSD in the word the device declares, 300 ms on PCM/DSD switches
+luxplayer -w 192.168.1.10 -I livingroom -o hw:CARD=DAC,DEV=0 -g fixed -D 300:native
 
 # Windows: DoP over WASAPI in exclusive access
 luxplayer.exe -w 192.168.1.10 -I desk -o wasapi:3 -a :1 -g fixed -D :dop
