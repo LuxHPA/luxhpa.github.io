@@ -29,7 +29,7 @@ The server keeps its last 2,000 lines in memory, each message up to 16 KiB; the 
 
 **Level the server records** sets how much the server writes to its log. Choose the level and **Apply**: it takes effect at once, is saved, and holds after a restart of the server. The .NET libraries the server uses record only their errors at any level.
 
-The level can also come from the `LUXDSP_LOG_LEVEL` variable, set at installation (see [Configuration](../install/luxdsp/configuration.md#log-level)). While the variable sets it, the field reads *Set when the server started*; **Apply** replaces it until the server restarts, and at the next start the variable applies again.
+The level can also come from the `LUXDSP_LOG_LEVEL` variable, set at installation (see [Configuration](configuration.md#log-level)). While the variable sets it, the field reads *Set when the server started*; **Apply** replaces it until the server restarts, and at the next start the variable applies again.
 
 With the `LUXDSP_LOG_FILE` variable the server also writes its log, and the lines of the players, to that file. Past 5 MiB the file moves to the same name with `.1` appended and a new file starts, so the log takes at most 10 MiB on disk.
 

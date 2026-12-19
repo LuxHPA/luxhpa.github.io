@@ -4,7 +4,7 @@ On Windows LuxDSP is an app: it starts when you open it, sits in the notificatio
 
 ## Prerequisite: Visual C++ Redistributable
 
-The DSP engine, sox_ng2, uses `vcomp140.dll`, the OpenMP runtime of the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Install the redistributable for the architecture of the computer, X64 or ARM64, before LuxDSP. Without it sox_ng2 stops at its start; LuxDSP runs, the tray icon reads *Running, DSP engine unavailable*, and [Settings → DSP engine](../../luxdsp/settings.md#dsp-engine) shows **SoX CPU** as *Unavailable*. Installing the redistributable and restarting LuxDSP brings the engine up.
+The DSP engine, sox_ng2, uses `vcomp140.dll`, the OpenMP runtime of the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Install the redistributable for the architecture of the computer, X64 or ARM64, before LuxDSP. Without it sox_ng2 stops at its start; LuxDSP runs, the tray icon reads *Running, DSP engine unavailable*, and [Settings → DSP engine](../settings.md#dsp-engine) shows **SoX CPU** as *Unavailable*. Installing the redistributable and restarting LuxDSP brings the engine up.
 
 ## Install
 
@@ -22,7 +22,7 @@ The installer puts:
 
 ## Start and quit
 
-Open **LuxDSP** from the Start menu. The server starts on all the interfaces of the computer, on port 8790, and the LuxDSP icon appears in the notification area. A left click on the icon opens the admin in the browser; a right click opens its menu, with the state of the server, **Open LuxDSP**, the version and **Quit**. The menu is described in [Tray icon](../../luxdsp/tray-icon.md).
+Open **LuxDSP** from the Start menu. The server starts on all the interfaces of the computer, on port 8790, and the LuxDSP icon appears in the notification area. A left click on the icon opens the admin in the browser; a right click opens its menu, with the state of the server, **Open LuxDSP**, the version and **Quit**. The menu is described in [Tray icon](../tray-icon.md).
 
 **Quit** stops the server and closes the app. Opening LuxDSP while it already runs opens the admin.
 
@@ -40,9 +40,9 @@ LuxDSP starts when you open it. To start it at every sign-in, put a shortcut to 
 
 ## Data and log
 
-LuxDSP keeps its data in `%LOCALAPPDATA%\LuxDSP` of the user who opens it: the database `luxdsp.sqlite3`, the other files of the server, and the log `luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. The log is also in [Diagnostics](../../luxdsp/diagnostics.md).
+LuxDSP keeps its data in `%LOCALAPPDATA%\LuxDSP` of the user who opens it: the database `luxdsp.sqlite3`, the other files of the server, and the log `luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. The log is also in [Diagnostics](../diagnostics.md).
 
-The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from `LUXDSP_*` environment variables of the user: see [Configuration](configuration.md#windows-and-macos).
+The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from `LUXDSP_*` environment variables of the user: see [Configuration](../configuration.md#windows-and-macos).
 
 ## Update and uninstall
 

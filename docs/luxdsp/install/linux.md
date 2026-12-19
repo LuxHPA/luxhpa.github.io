@@ -38,7 +38,7 @@ The package installs:
 
 It creates the system user `luxdsp`, which runs the service, then enables and starts the service. LuxDSP listens on all the interfaces of the computer, on port 8790: open `http://<computer>:8790` in a browser and continue with [First start](../first-start.md).
 
-The configuration lives in `/etc/luxdsp/luxdsp.env`, one `NAME=value` per line, as described in [Configuration](configuration.md). After a change, restart the service:
+The configuration lives in `/etc/luxdsp/luxdsp.env`, one `NAME=value` per line, as described in [Configuration](../configuration.md). After a change, restart the service:
 
 ```sh
 sudo systemctl restart luxdsp
@@ -53,7 +53,7 @@ systemctl status luxdsp      # state of the service
 journalctl -u luxdsp -f      # output of the service, live
 ```
 
-The log also goes to `/var/lib/luxdsp/luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. [Diagnostics](../../luxdsp/diagnostics.md) shows it in the admin.
+The log also goes to `/var/lib/luxdsp/luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. [Diagnostics](../diagnostics.md) shows it in the admin.
 
 ## Firewall
 
@@ -74,4 +74,4 @@ With a firewall active on the computer, open port 8790 to the network:
 
 ## GPU
 
-The DSP engine runs on a GPU through Vulkan when the computer has a Vulkan driver: see [Vulkan dependencies](vulkan.md).
+The DSP engine runs on a GPU through Vulkan when the computer has a Vulkan driver: see [Vulkan dependencies](../vulkan.md).

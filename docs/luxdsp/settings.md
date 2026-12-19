@@ -1,6 +1,6 @@
 # Settings
 
-**Settings** connects LuxDSP to the music server, sets how the server processes audio and shows the state of the DSP engine. The address and port of the server and the reverse proxy of the remote access are set at installation, in [Configuration](../install/luxdsp/configuration.md).
+**Settings** connects LuxDSP to the music server, sets how the server processes audio and shows the state of the DSP engine. The address and port of the server and the reverse proxy of the remote access are set at installation, in [Configuration](configuration.md).
 
 ![The Settings page with the source connected and its control on](../assets/screenshots/luxdsp-settings.png)
 
@@ -57,7 +57,7 @@ Once the control is saved, **Control** shows its state:
 
 ### Processing on
 
-**Processing on** chooses where and in which arithmetic SoX computes the chain. The list always holds five entries; the server checks at startup which ones it can run, and the others read "… (unavailable)". The Vulkan entries need the Vulkan components described in [Vulkan](../install/luxdsp/vulkan.md).
+**Processing on** chooses where and in which arithmetic SoX computes the chain. The list always holds five entries; the server checks at startup which ones it can run, and the others read "… (unavailable)". The Vulkan entries need the Vulkan components described in [Vulkan](vulkan.md).
 
 - **CPU**: the chain runs on the CPU in 64-bit floating point, the arithmetic of SoX.
 - **CPU reference (double-double)**: the chain runs on the CPU in double-double arithmetic, a pair of 64-bit numbers that carries about 106 bits. The rate conversion designs its filters in double-double too.
@@ -75,7 +75,7 @@ The entry decides the rate conversion qualities offered in [Output](output.md#sa
 
 ## Players
 
-**Players** shows the timing of the players, set at installation (see [Configuration](../install/luxdsp/configuration.md)):
+**Players** shows the timing of the players, set at installation (see [Configuration](configuration.md)):
 
 - **Heartbeat**: the time between two heartbeats the server sends to a player.
 - **Player disconnected after**: the silence after which the server closes the connections of a player; it keeps its session 60 s for the player to resume (see [Connection and reconnection](../luxplayer/other-options.md#connection-and-reconnection)).
@@ -83,7 +83,7 @@ The entry decides the rate conversion qualities offered in [Output](output.md#sa
 
 ## Remote access
 
-**Remote access** shows **Password** and **Two-step verification**, set from the home network only; **Remote sign-in**, open or closed, with **Reopen** after too many wrong passwords or codes; and **Signed-in devices**, with **Revoke** on each and **Revoke all**. See [Remote access](../install/luxdsp/remote-access.md).
+**Remote access** shows **Password** and **Two-step verification**, set from the home network only; **Remote sign-in**, open or closed, with **Reopen** after too many wrong passwords or codes; and **Signed-in devices**, with **Revoke** on each and **Revoke all**. See [Remote access](remote-access.md).
 
 ## DSP engine
 

@@ -112,4 +112,4 @@ luxplayer.exe -w 192.168.1.10 -I desk -o wasapi:3 -a :1
 luxplayer.exe -w 192.168.1.10 -I desk -o "asio:My ASIO Driver"
 ```
 
-`-w` and `-I` connect the player to LuxDSP: see [Install and first run](../install/luxplayer/install.md).
+`-w` and `-I` connect the player to LuxDSP: see [Install and first run](install.md).

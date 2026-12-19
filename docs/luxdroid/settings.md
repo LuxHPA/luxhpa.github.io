@@ -2,7 +2,7 @@
 
 The **Settings** tab holds the settings of the phone. A page applies its fields with **Save**. When the saved values change what the player runs with (the source, the output, the volume, the buffers, the name, the USB or built-in DAC options), the player stops and starts again with them; a player you turned off with **Phone player** stays off.
 
-The pages **LuxDSP** and **Output** are also the two pages of the first start; see [Installing LuxDroid](../install/luxdroid.md).
+The pages **LuxDSP** and **Output** are also the two pages of the first start; see [Installing LuxDroid](install.md).
 
 ![The Settings tab with the rows of This phone](../assets/screenshots/luxdroid-settings.webp)
 
@@ -31,7 +31,7 @@ The LuxDSP the phone plays from.
 The app uses the address as it is, for the music, the player and the [DSP tab](dsp.md):
 
 - The address of LuxDSP on the home network, such as `http://192.168.1.10:8790`, connects directly, without a sign-in. It works only on the home network.
-- The address of the reverse proxy of LuxDSP, such as `https://luxdsp.example.org`, goes through the proxy everywhere, at home too, and needs the sign-in. See [Remote access](../install/luxdsp/remote-access.md).
+- The address of the reverse proxy of LuxDSP, such as `https://luxdsp.example.org`, goes through the proxy everywhere, at home too, and needs the sign-in. See [Remote access](../luxdsp/remote-access.md).
 
 ### Sign-in
 
@@ -41,7 +41,7 @@ Through the proxy, LuxDroid opens **Sign in to LuxDSP** and asks for **Password*
 |---|---|
 | **Wrong password or code** | LuxDSP checks the two together and does not tell which is wrong, and a code works once. Type the password again with the next code of the authenticator. |
 | **Too many attempts: try again in a few minutes** | Wait a few minutes. |
-| **Remote sign-in is closed: set the password and the two-step verification, or reopen it, from home** | From the home network, in [Settings → Remote access](../luxdsp/settings.md#remote-access) of LuxDSP: set both, or, after too many wrong attempts, tap **Reopen**. See [Remote access](../install/luxdsp/remote-access.md). |
+| **Remote sign-in is closed: set the password and the two-step verification, or reopen it, from home** | From the home network, in [Settings → Remote access](../luxdsp/settings.md#remote-access) of LuxDSP: set both, or, after too many wrong attempts, tap **Reopen**. See [Remote access](../luxdsp/remote-access.md). |
 
 ## Output
 

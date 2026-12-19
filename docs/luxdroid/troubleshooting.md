@@ -8,7 +8,7 @@ While LuxDroid cannot browse or play, Home shows the player of the phone with th
 |---|---|
 | **LuxDSP not reachable** | Check that LuxDSP runs and that the address in [Settings → Source](settings.md#source) matches it; with an address of the home network, check that the phone is on that network. **Retry** tries again at once, **Settings** opens [Settings → Source](settings.md#source). |
 | **Sign in to LuxDSP** | Tap the message and sign in; see [Sign-in](settings.md#sign-in). |
-| **LuxDSP refused this phone: update LuxDroid** | Install the latest LuxDroid; see [Installing LuxDroid](../install/luxdroid.md#install). |
+| **LuxDSP refused this phone: update LuxDroid** | Install the latest LuxDroid; see [Installing LuxDroid](install.md#install). |
 | **LuxDSP refused this phone: update LuxDSP** | Update LuxDSP to the latest version. |
 
 The refusals also show in [Recently rejected players](../luxdsp/players.md#recently-rejected-players) of the LuxDSP administration.

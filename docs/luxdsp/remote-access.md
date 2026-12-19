@@ -124,7 +124,7 @@ Where the proxy runs decides the address:
 - **The computer of LuxDSP**: the address of LuxDSP in the configuration of the proxy, which the proxy connects from too. With `127.0.0.1:8790` it is `127.0.0.1`: every program of that computer then counts as the proxy, so a LuxPlayer on the same computer connects with the network address of LuxDSP, such as `-w 192.168.1.10`.
 - **A Docker container on a bridge network**: the address of the container on that network, such as `172.18.0.2`, or the whole network, such as `172.18.0.0/16`. `docker network inspect` shows both.
 
-Then, from the home network, open [Settings → Remote access](../../luxdsp/settings.md#remote-access) in the admin and set the password and the two-step verification:
+Then, from the home network, open [Settings → Remote access](settings.md#remote-access) in the admin and set the password and the two-step verification:
 
 1. The pencil on the **Password** row asks for the password in **New password** and again in **Repeat the password**; **Save** keeps it.
 2. The pencil on the **Two-step verification** row shows a QR code and the secret.
@@ -135,7 +135,7 @@ Then, from the home network, open [Settings → Remote access](../../luxdsp/sett
 
 ## Signing in
 
-In a browser, the admin opens on **Sign in to LuxDSP**, with **Password** and **Authenticator code**. LuxDroid asks for the same two; see [LuxDroid → Sign-in](../../luxdroid/settings.md#sign-in). LuxDSP checks the two together: a wrong password, a wrong or missing code, or both, get the same message, *The password or the code is not correct, or the code was already used.*
+In a browser, the admin opens on **Sign in to LuxDSP**, with **Password** and **Authenticator code**. LuxDroid asks for the same two; see [LuxDroid → Sign-in](../luxdroid/settings.md#sign-in). LuxDSP checks the two together: a wrong password, a wrong or missing code, or both, get the same message, *The password or the code is not correct, or the code was already used.*
 
 After the sign-in, a device stays signed in as long as it reaches LuxDSP at least once every 30 days. After 5 failed sign-ins in 15 minutes, an address waits 5 minutes before it can try again; an IPv6 address waits with its whole /64 network.
 
@@ -143,10 +143,10 @@ After 10 wrong passwords, or 10 wrong codes, from all addresses together, **Remo
 
 ## Devices
 
-**Signed-in devices** in [Settings → Remote access](../../luxdsp/settings.md#remote-access) lists the devices signed in remotely, each with its name, the time and the address of its last use. LuxDroid takes the name of the model of the phone; a browser, its name and the one of its system, such as *Safari · macOS*. **Revoke** signs one out, **Revoke all** signs them all out; a revoked device has to sign in again, and its open connections close.
+**Signed-in devices** in [Settings → Remote access](settings.md#remote-access) lists the devices signed in remotely, each with its name, the time and the address of its last use. LuxDroid takes the name of the model of the phone; a browser, its name and the one of its system, such as *Safari · macOS*. **Revoke** signs one out, **Revoke all** signs them all out; a revoked device has to sign in again, and its open connections close.
 
 A new password signs out every device.
 
 ## Refused requests
 
-LuxDSP answers 403 to the requests it refuses, and writes the reason in its log at the *Warning* level, such as *public address without the proxy* or *proxy headers from a peer that is not a trusted proxy*. To see them, set the level of the server to *Warning* or lower in [Diagnostics](../../luxdsp/diagnostics.md). Both reasons mostly mean that `LUXDSP_TRUSTED_PROXIES` does not hold the address the proxy connects from.
+LuxDSP answers 403 to the requests it refuses, and writes the reason in its log at the *Warning* level, such as *public address without the proxy* or *proxy headers from a peer that is not a trusted proxy*. To see them, set the level of the server to *Warning* or lower in [Diagnostics](diagnostics.md). Both reasons mostly mean that `LUXDSP_TRUSTED_PROXIES` does not hold the address the proxy connects from.

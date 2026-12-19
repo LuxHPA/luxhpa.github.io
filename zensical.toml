@@ -9,29 +9,20 @@ extra_css = ["stylesheets/lux.css"]
 extra_javascript = ["javascripts/downloads.js"]
 nav = [
   { "Home" = "index.md" },
-  { "Installation" = [
-    { "Overview" = "install/index.md" },
-    { "LuxDSP" = [
-      { "LMS plugin" = "install/luxdsp/lms-plugin.md" },
-      { "Windows" = "install/luxdsp/windows.md" },
-      { "macOS" = "install/luxdsp/macos.md" },
-      { "Linux (deb, rpm)" = "install/luxdsp/linux.md" },
-      { "FreeBSD" = "install/luxdsp/freebsd.md" },
-      { "Docker" = "install/luxdsp/docker.md" },
-      { "Vulkan dependencies" = "install/luxdsp/vulkan.md" },
-      { "Configuration reference" = "install/luxdsp/configuration.md" },
-      { "Remote access" = "install/luxdsp/remote-access.md" },
-    ] },
-    { "First start" = "install/first-start.md" },
-    { "LuxPlayer" = [
-      { "Install and first run" = "install/luxplayer/install.md" },
-      { "Start at boot" = "install/luxplayer/start-at-boot.md" },
-    ] },
-    { "LuxDroid" = [
-      { "Install and first run" = "install/luxdroid.md" },
-    ] },
-  ] },
   { "LuxDSP" = [
+    { "Overview" = "luxdsp/overview.md" },
+    { "Install" = [
+      { "LMS plugin" = "luxdsp/install/lms-plugin.md" },
+      { "Windows" = "luxdsp/install/windows.md" },
+      { "macOS" = "luxdsp/install/macos.md" },
+      { "Linux (deb, rpm)" = "luxdsp/install/linux.md" },
+      { "FreeBSD" = "luxdsp/install/freebsd.md" },
+      { "Docker" = "luxdsp/install/docker.md" },
+    ] },
+    { "First start" = "luxdsp/first-start.md" },
+    { "Vulkan dependencies" = "luxdsp/vulkan.md" },
+    { "Configuration reference" = "luxdsp/configuration.md" },
+    { "Remote access" = "luxdsp/remote-access.md" },
     { "Players" = "luxdsp/players.md" },
     { "Output" = "luxdsp/output.md" },
     { "Signal path" = "luxdsp/signal-path.md" },
@@ -45,6 +36,7 @@ nav = [
     { "Troubleshooting" = "luxdsp/troubleshooting.md" },
   ] },
   { "LuxDroid" = [
+    { "Install and first run" = "luxdroid/install.md" },
     { "Overview" = "luxdroid/home.md" },
     { "Library" = "luxdroid/library.md" },
     { "Player" = "luxdroid/player.md" },
@@ -56,6 +48,8 @@ nav = [
     { "Troubleshooting" = "luxdroid/troubleshooting.md" },
   ] },
   { "LuxPlayer" = [
+    { "Install and first run" = "luxplayer/install.md" },
+    { "Start at boot" = "luxplayer/start-at-boot.md" },
     { "Devices and outputs" = "luxplayer/devices-and-outputs.md" },
     { "Sample rates and DSD" = "luxplayer/sample-rates-and-dsd.md" },
     { "Volume" = "luxplayer/volume.md" },

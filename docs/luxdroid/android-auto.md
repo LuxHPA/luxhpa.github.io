@@ -4,7 +4,7 @@ LuxDroid appears in Android Auto as a music app: the screen of the car browses t
 
 ## Requirements
 
-- **Remote access to LuxDSP.** In the car the phone is on the mobile network, so the address in [Settings → Source](settings.md#source) is the one of the reverse proxy, and LuxDroid is signed in. See [Remote access](../install/luxdsp/remote-access.md).
+- **Remote access to LuxDSP.** In the car the phone is on the mobile network, so the address in [Settings → Source](settings.md#source) is the one of the reverse proxy, and LuxDroid is signed in. See [Remote access](../luxdsp/remote-access.md).
 - **Unknown sources in Android Auto.** LuxDroid does not come from the Play Store, and Android Auto shows such an app only with **Unknown sources** on.
 - **Opus, recommended.** On the mobile network, choose **Opus** in the [Output](../luxdsp/output.md#opus) dialog of the player of the phone.
 

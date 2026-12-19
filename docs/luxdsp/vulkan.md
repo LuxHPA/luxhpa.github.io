@@ -1,6 +1,6 @@
 # Vulkan dependencies
 
-The DSP engine of LuxDSP is sox_ng2. It runs every chain on the CPU, and the three Vulkan entries of [Processing on](../../luxdsp/settings.md#processing-on) move the FFT convolutions and the rate conversion to a GPU through Vulkan. For them sox_ng2 needs two things on the computer of LuxDSP:
+The DSP engine of LuxDSP is sox_ng2. It runs every chain on the CPU, and the three Vulkan entries of [Processing on](settings.md#processing-on) move the FFT convolutions and the rate conversion to a GPU through Vulkan. For them sox_ng2 needs two things on the computer of LuxDSP:
 
 - the **Vulkan loader**, the library that finds the Vulkan drivers: `libvulkan.so.1` on Linux and FreeBSD, `libvulkan.1.dylib` on macOS, `vulkan-1.dll` on Windows;
 - a **Vulkan driver** for the GPU.
@@ -43,7 +43,7 @@ On macOS sox_ng2 also looks for the loader in `/opt/homebrew/lib` and `/usr/loca
 
 ## Windows
 
-The driver of the graphics card, from AMD, Intel, NVIDIA or Qualcomm, installs the loader `vulkan-1.dll` with the Vulkan driver. sox_ng2 on Windows also needs `vcomp140.dll`, for the CPU too: see [Visual C++ Redistributable](windows.md#prerequisite-visual-c-redistributable).
+The driver of the graphics card, from AMD, Intel, NVIDIA or Qualcomm, installs the loader `vulkan-1.dll` with the Vulkan driver. sox_ng2 on Windows also needs `vcomp140.dll`, for the CPU too: see [Visual C++ Redistributable](install/windows.md#prerequisite-visual-c-redistributable).
 
 ## Docker
 
@@ -61,6 +61,6 @@ Among the GPUs fit for the profile, sox_ng2 takes a discrete one before an integ
 
 ## Check the result
 
-LuxDSP checks the engine at startup. [Settings → DSP engine](../../luxdsp/settings.md#dsp-engine) shows under **SoX Vulkan** the **State**, the **GPU** found, its **Vulkan API** version, whether it has **FP64**, and for each profile *Available* or *Unavailable* with the reason. The profiles marked *Available* are the Vulkan entries of **Processing on** that LuxDSP can run.
+LuxDSP checks the engine at startup. [Settings → DSP engine](settings.md#dsp-engine) shows under **SoX Vulkan** the **State**, the **GPU** found, its **Vulkan API** version, whether it has **FP64**, and for each profile *Available* or *Unavailable* with the reason. The profiles marked *Available* are the Vulkan entries of **Processing on** that LuxDSP can run.
 
 After installing a loader or a driver, **Check** runs the checks again; "Different result: restart LuxDSP to adopt it" means the server sees the change and takes it at its next start.

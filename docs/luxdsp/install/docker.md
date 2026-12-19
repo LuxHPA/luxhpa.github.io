@@ -16,7 +16,7 @@ services:
       - /path/to/luxdsp:/data:rw
 ```
 
-- **`network_mode: host`**: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on port 8790 of the host. The image listens on all the interfaces. LuxDSP sees the address each connection comes from, which tells the home network from the [remote access](remote-access.md): on a bridge network, Docker forwards IPv6 to a published port of a container with IPv4 only from the address of its bridge, such as `172.17.0.1`, which counts as the home network.
+- **`network_mode: host`**: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on port 8790 of the host. The image listens on all the interfaces. LuxDSP sees the address each connection comes from, which tells the home network from the [remote access](../remote-access.md): on a bridge network, Docker forwards IPv6 to a published port of a container with IPv4 only from the address of its bridge, such as `172.17.0.1`, which counts as the home network.
 - **`user`**: the user and group the server runs as. They own the data folder.
 - **`volumes`**: the folder of the host that holds the database, the files and the log of LuxDSP, mounted on `/data`. Create it before the first start, owned by the user of `user`:
 
@@ -37,7 +37,7 @@ Open `http://<host>:8790` in a browser and continue with [First start](../first-
 
 ## Configuration
 
-The variables of [Configuration](configuration.md) go in an `environment` section of the service, for example the reverse proxy of the remote access and the log level:
+The variables of [Configuration](../configuration.md) go in an `environment` section of the service, for example the reverse proxy of the remote access and the log level:
 
 ```yaml
     environment:
@@ -62,4 +62,4 @@ With LMS also in a container, install the [LMS plugin](lms-plugin.md) in it: ins
 
 ## GPU
 
-The image carries the Vulkan loader and no GPU driver. The Vulkan engine finds a device when the container receives the GPU of the host and its Vulkan driver; otherwise LuxDSP processes on the CPU. See [Vulkan dependencies](vulkan.md).
+The image carries the Vulkan loader and no GPU driver. The Vulkan engine finds a device when the container receives the GPU of the host and its Vulkan driver; otherwise LuxDSP processes on the CPU. See [Vulkan dependencies](../vulkan.md).

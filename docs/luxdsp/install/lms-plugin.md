@@ -23,7 +23,7 @@ The plugin settings open from the **Settings** link of LuxDSP in **Manage Plugin
 **LuxDSP** shows *Not installed* at first. On a system outside the releases of LuxDSP it reads "LuxDSP is not available for this system." **Install** downloads the LuxDSP release for the system LMS runs on, checks it against the `SHA256SUMS` file of the release and installs it. The line shows the step in progress: *Looking for the latest version…*, *Downloading…*, *Installing…*. Once installed, LuxDSP starts.
 
 - **Start with LMS**: with **Start LuxDSP with LMS** on, LuxDSP starts every time LMS starts. On at first.
-- **Status**: *Running* or *Stopped*, with **Stop** or **Start**. While LuxDSP runs, the line adds what its health check answers: *audio ready*, *audio not ready, see the LuxDSP interface* (the DSP engine has a problem: see [DSP engine](../../luxdsp/settings.md#dsp-engine)) or *not responding*.
+- **Status**: *Running* or *Stopped*, with **Stop** or **Start**. While LuxDSP runs, the line adds what its health check answers: *audio ready*, *audio not ready, see the LuxDSP interface* (the DSP engine has a problem: see [DSP engine](../settings.md#dsp-engine)) or *not responding*.
 - **Open the LuxDSP interface** opens the LuxDSP admin on port 8790 of the LMS computer. Continue with [First start](../first-start.md).
 
 LuxDSP runs as a process of LMS. When it stops on its own, the plugin starts it again within 30 seconds; **Stop** keeps it stopped until **Start** or the next start of LMS.
@@ -43,7 +43,7 @@ LuxDSP uses some libraries of the system, which the plugin does not install. Ins
 | macOS | Nothing to install. |
 | Windows | The Visual C++ Redistributable: see [Windows](windows.md#prerequisite-visual-c-redistributable). |
 
-On Linux, without ICU or OpenSSL LuxDSP stops as soon as it starts; without ALSA (`libasound2`, `alsa-lib`) it runs, and the status reads *audio not ready*. The DSP engine on a GPU also needs the Vulkan libraries: see [Vulkan dependencies](vulkan.md).
+On Linux, without ICU or OpenSSL LuxDSP stops as soon as it starts; without ALSA (`libasound2`, `alsa-lib`) it runs, and the status reads *audio not ready*. The DSP engine on a GPU also needs the Vulkan libraries: see [Vulkan dependencies](../vulkan.md).
 
 ## Updates
 
@@ -65,7 +65,7 @@ The **Information** page of LMS shows these folders.
 
 ## Network
 
-The plugin starts LuxDSP on all the interfaces of the computer, on port 8790, so the players and the browsers of the network reach it. `LUXDSP_BIND` in the environment of LMS gives another address: see [Configuration](configuration.md).
+The plugin starts LuxDSP on all the interfaces of the computer, on port 8790, so the players and the browsers of the network reach it. `LUXDSP_BIND` in the environment of LMS gives another address: see [Configuration](../configuration.md).
 
 ## LMS in Docker
 

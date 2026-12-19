@@ -15,7 +15,7 @@ An invalid value stops the start, and the log names the variable and the reason,
 | `LUXDSP_DATA_DIR` | The folder of the database and of the files of the server, created at start | `data` in the working folder |
 | `LUXDSP_SOX_PATH` | The sox_ng2 executable | `sox_ng2` next to `luxdsp` |
 | `LUXDSP_LOG_FILE` | A file the log also goes to. At 5 MB it moves to the same name with `.1` added, and a new file starts. | Unset: the log goes to the standard output |
-| `LUXDSP_LOG_LEVEL` | The log filter, described below | Unset: the level of [Diagnostics](../../luxdsp/diagnostics.md) applies, `info` until one is chosen |
+| `LUXDSP_LOG_LEVEL` | The log filter, described below | Unset: the level of [Diagnostics](diagnostics.md) applies, `info` until one is chosen |
 | `LUXDSP_EXIT_ON_STDIN_CLOSE` | `true` stops the server when its standard input closes; the Windows and macOS app sets it for the server it starts | `false` |
 | `DOTNET_BUNDLE_EXTRACT_BASE_DIR` | The folder where the `luxdsp` executable unpacks its native libraries at its first start, for a user without a writable home | Chosen by .NET |
 
@@ -30,11 +30,11 @@ The switches take `true`, `yes` or `1`, and `false`, `no` or `0`.
 - a level, which applies to every part of the server: `off`, `error`, `warn`, `info` or `debug`, from the least to the most detailed;
 - `target=level`, which applies to a part: `luxdsp` is the server, `microsoft` and `system` are the .NET libraries, which stay at errors unless a directive names them.
 
-For example `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, [Diagnostics](../../luxdsp/diagnostics.md) reads *Set when the server started*.
+For example `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, [Diagnostics](diagnostics.md) reads *Set when the server started*.
 
 ## Remote access password
 
-From the home network LuxDSP opens without a password. The password of the remote sign-in, through the reverse proxy, is set with the two-step verification in [Settings → Remote access](../../luxdsp/settings.md#remote-access), from the home network: see [Remote access](remote-access.md).
+From the home network LuxDSP opens without a password. The password of the remote sign-in, through the reverse proxy, is set with the two-step verification in [Settings → Remote access](settings.md#remote-access), from the home network: see [Remote access](remote-access.md).
 
 ## Values of each installation
 
@@ -42,12 +42,12 @@ Each installation sets some variables for the server. A variable you set in the 
 
 | Installation | Listens on | Data | Log file | Where you set variables |
 |---|---|---|---|---|
-| [LMS plugin](lms-plugin.md) | `0.0.0.0`, port 8790 | `LuxDSP` in the LMS preferences folder | `luxdsp.log` in the LMS log folder | The environment of LMS |
-| [Windows](windows.md) | `0.0.0.0`, port 8790 | `%LOCALAPPDATA%\LuxDSP` | `luxdsp.log` in the data folder | The environment variables of the user |
-| [macOS](macos.md) | `0.0.0.0`, port 8790 | `~/Library/Application Support/LuxDSP` | `luxdsp.log` in the data folder | `launchctl setenv` |
-| [Linux deb, rpm](linux.md) | `0.0.0.0`, port 8790 | `/var/lib/luxdsp` | `/var/lib/luxdsp/luxdsp.log` | `/etc/luxdsp/luxdsp.env` |
-| [FreeBSD](freebsd.md) | `0.0.0.0`, port 8790 | `/var/db/luxdsp` | `/var/db/luxdsp/luxdsp.log` | `/usr/local/etc/luxdsp.env` |
-| [Docker](docker.md) | `0.0.0.0`, port 8790 of the host | `/data`, the volume | the container output | The `environment` of the compose file |
+| [LMS plugin](install/lms-plugin.md) | `0.0.0.0`, port 8790 | `LuxDSP` in the LMS preferences folder | `luxdsp.log` in the LMS log folder | The environment of LMS |
+| [Windows](install/windows.md) | `0.0.0.0`, port 8790 | `%LOCALAPPDATA%\LuxDSP` | `luxdsp.log` in the data folder | The environment variables of the user |
+| [macOS](install/macos.md) | `0.0.0.0`, port 8790 | `~/Library/Application Support/LuxDSP` | `luxdsp.log` in the data folder | `launchctl setenv` |
+| [Linux deb, rpm](install/linux.md) | `0.0.0.0`, port 8790 | `/var/lib/luxdsp` | `/var/lib/luxdsp/luxdsp.log` | `/etc/luxdsp/luxdsp.env` |
+| [FreeBSD](install/freebsd.md) | `0.0.0.0`, port 8790 | `/var/db/luxdsp` | `/var/db/luxdsp/luxdsp.log` | `/usr/local/etc/luxdsp.env` |
+| [Docker](install/docker.md) | `0.0.0.0`, port 8790 of the host | `/data`, the volume | the container output | The `environment` of the compose file |
 
 ### Windows and macOS
 

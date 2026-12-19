@@ -31,7 +31,7 @@ The package installs:
 
 It creates the user `luxdsp`, which runs the service. LuxDSP listens on all the interfaces of the computer, on port 8790: open `http://<computer>:8790` in a browser and continue with [First start](../first-start.md).
 
-The configuration lives in `/usr/local/etc/luxdsp.env`, one `NAME=value` per line, as described in [Configuration](configuration.md). After a change, restart the service:
+The configuration lives in `/usr/local/etc/luxdsp.env`, one `NAME=value` per line, as described in [Configuration](../configuration.md). After a change, restart the service:
 
 ```sh
 service luxdsp restart
@@ -51,8 +51,8 @@ To update, install the new package the same way, then run `service luxdsp restar
 | `luxdsp_data` | The folder of the data, created at start | `/var/db/luxdsp` |
 | `luxdsp_env_file` | The environment of LuxDSP | `/usr/local/etc/luxdsp.env` |
 
-The log, `luxdsp.log` in `/var/db/luxdsp`, moves to `luxdsp.log.1` at 5 MB; [Diagnostics](../../luxdsp/diagnostics.md) shows it in the admin.
+The log, `luxdsp.log` in `/var/db/luxdsp`, moves to `luxdsp.log.1` at 5 MB; [Diagnostics](../diagnostics.md) shows it in the admin.
 
 ## GPU
 
-The DSP engine runs on a GPU through Vulkan when the system has a Vulkan driver: see [Vulkan dependencies](vulkan.md#freebsd).
+The DSP engine runs on a GPU through Vulkan when the system has a Vulkan driver: see [Vulkan dependencies](../vulkan.md#freebsd).

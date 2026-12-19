@@ -76,7 +76,7 @@ hide:
       <section class="lux-download" data-repo="luxdsp">
         <div class="name"><h3>LuxDSP</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxdsp/releases">All releases</a></div>
         <div class="lux-buttons">
-          <a data-os="any" href="install/luxdsp/lms-plugin/">LMS plugin</a>
+          <a data-os="any" href="luxdsp/install/lms-plugin/">LMS plugin</a>
           <a data-os="windows" data-asset="luxdsp-windows-x86_64.msi" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-windows-x86_64.msi">x64 · MSI</a>
           <a data-os="windows" data-asset="luxdsp-windows-arm64.msi" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-windows-arm64.msi">ARM64 · MSI</a>
           <a data-os="macos" data-asset="luxdsp-macos-arm64.dmg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-macos-arm64.dmg">Apple Silicon · DMG</a>
@@ -86,7 +86,7 @@ hide:
           <a data-os="linux" data-asset="luxdsp-arm64.deb" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-arm64.deb">ARM64 · deb</a>
           <a data-os="linux" data-asset="luxdsp-aarch64.rpm" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-aarch64.rpm">ARM64 · rpm</a>
           <a data-os="freebsd" data-asset="luxdsp-freebsd-x86_64.pkg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-freebsd-x86_64.pkg">x86_64 · pkg</a>
-          <a data-os="any" href="install/luxdsp/docker/">Docker</a>
+          <a data-os="any" href="luxdsp/install/docker/">Docker</a>
         </div>
       </section>
       <section class="lux-download" data-repo="luxplayer">

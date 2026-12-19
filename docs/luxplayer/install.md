@@ -76,7 +76,7 @@ Each archive also holds the manual, `doc/luxplayer.pdf`, and the licenses.
 luxplayer -l
 ```
 
-From the archives, the command is the path of the player, such as `/opt/luxplayer/luxplayer -l` on Linux or `.\luxplayer.exe -l` on Windows. `-l` lists the output devices, numbered, with name and backend. The number, the name or the ID of a device selects it with `-o`. The details are in [Devices and outputs](../../luxplayer/devices-and-outputs.md).
+From the archives, the command is the path of the player, such as `/opt/luxplayer/luxplayer -l` on Linux or `.\luxplayer.exe -l` on Windows. `-l` lists the output devices, numbered, with name and backend. The number, the name or the ID of a device selects it with `-o`. The details are in [Devices and outputs](devices-and-outputs.md).
 
 ## Run the player
 
@@ -114,8 +114,8 @@ luxplayer -w <host> -I <id> -o <device>
     .\luxplayer.exe -w 192.168.1.10 -I desk -n Desk -o wasapi:3
     ```
 
-The player appears in [Players](../../luxdsp/players.md) of the admin, where it takes its output and DSP profile, and in the music server, which drives the playback. It runs until Ctrl+C, and reconnects on its own when LuxDSP restarts.
+The player appears in [Players](../luxdsp/players.md) of the admin, where it takes its output and DSP profile, and in the music server, which drives the playback. It runs until Ctrl+C, and reconnects on its own when LuxDSP restarts.
 
-The other options are in the LuxPlayer guide: [Devices and outputs](../../luxplayer/devices-and-outputs.md), [Sample rates and DSD](../../luxplayer/sample-rates-and-dsd.md), [Volume](../../luxplayer/volume.md) and [Other options and behavior](../../luxplayer/other-options.md). `luxplayer -h` prints the options of the platform.
+The other options are in the LuxPlayer guide: [Devices and outputs](devices-and-outputs.md), [Sample rates and DSD](sample-rates-and-dsd.md), [Volume](volume.md) and [Other options and behavior](other-options.md). `luxplayer -h` prints the options of the platform.
 
 To start the player with the computer, see [Start at boot](start-at-boot.md).
