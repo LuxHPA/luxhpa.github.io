@@ -15,7 +15,7 @@ To set it up:
 
 1. `luxplayer -l` lists the output devices: note the number of the DAC.
 2. Start the player with the command of its platform, with that number after `-o`.
-3. In LuxDSP, open the [player information](../luxdsp/players.md#player-information): **DSD output** among the **Start options** reads Native or DoP, and **Player accepts** lists the DSD rates.
+3. In LuxDSP, open the [player information](../luxdsp/players.md#player-information): **DSD output** among the **Start options** reads Native with its word, such as Native U32BE, or DoP, and **Player accepts** lists the DSD rates.
 4. In **Output**, choose the DSD output (see [DSD output](../luxdsp/output.md#dsd-output)).
 
 === "Linux (ALSA)"
