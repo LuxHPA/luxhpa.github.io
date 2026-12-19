@@ -56,7 +56,7 @@ To set it up:
     luxplayer -w 192.168.1.10 -I study -o 2 -g fixed -D :dop
     ```
 
-    OSS carries DSD as DoP only, on a device that plays bit-perfect: `sysctl dev.pcm.N.bitperfect=1` and `sysctl dev.pcm.N.play.vchans=0`, with N the unit of the device.
+    OSS carries DSD as DoP only, on a device that plays bit-perfect: `dev.pcm.N.bitperfect=1` and `dev.pcm.N.play.vchans=0`, set as in [Bit-perfect output](install.md#bit-perfect-output), FreeBSD.
 
 With `-g fixed` the volume of the music server no longer changes the level, for PCM too: to keep it, use the volume control of the device, `-g hardware` or `-V`.
 

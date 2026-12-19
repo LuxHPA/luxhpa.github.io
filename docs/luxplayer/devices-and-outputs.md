@@ -61,7 +61,7 @@ On Linux a name that is not a number goes to ALSA as it is, so `-o` takes every 
     | `f` | Sample format: `16`, `24_3` (packed in 3 bytes), `32` | tries 32, 24_3, 16 |
     | `e` | `1` exclusive access | `0` |
 
-    Exclusive access requires the sysctl settings `dev.pcm.N.bitperfect=1` and `dev.pcm.N.play.vchans=0` for the card `N`.
+    Exclusive access needs two sysctl settings of the card: see [Bit-perfect output](install.md#bit-perfect-output), FreeBSD.
 
 === "Windows (WASAPI)"
 

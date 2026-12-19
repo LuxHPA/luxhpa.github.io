@@ -1,6 +1,6 @@
 # Start at boot
 
-On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The archives carry the service file of their system in `service/`, and the deb and rpm packages install the systemd one. Each service runs one player; the options are the same as on the command line (see [Install and first run](install.md#run-the-player)). On Windows LuxPlayer runs from the command line.
+On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The archives carry the service file of their system in `service/`, and the deb, rpm and FreeBSD packages install the systemd unit or the rc.d script. Each service runs one player; the options are the same as on the command line (see [Install and first run](install.md#run-the-player)). On Windows LuxPlayer runs from the command line.
 
 ## Linux (systemd)
 
@@ -86,22 +86,13 @@ The log is in `~/Library/Logs/luxplayer.log`, which the Console app also shows.
 
 ## FreeBSD (rc.d)
 
-The script `luxplayer` runs the player of the archive, installed with its two packages as in [Install and first run](install.md#install), in the background as the user of `luxplayer_user`, sends its output to syslog, and starts it again 5 seconds after it stops.
+The package installs the script `luxplayer` and the user `luxplayer` (see [Install and first run](install.md#install)). The script runs the player in the background as the user of `luxplayer_user`, sends its output to syslog, and starts it again 5 seconds after it stops. The service is off: write the options, then enable and start it:
 
-1. Create the user and install the script:
-
-    ```sh
-    pw useradd luxplayer -d /nonexistent -s /usr/sbin/nologin -c LuxPlayer
-    install -m 0555 /usr/local/luxplayer/service/luxplayer /usr/local/etc/rc.d/luxplayer
-    ```
-
-2. Write the options and enable the service:
-
-    ```sh
-    sysrc luxplayer_flags="-w 192.168.1.10 -I office -o 1"
-    sysrc luxplayer_enable=YES
-    service luxplayer start
-    ```
+```sh
+sysrc luxplayer_flags="-w 192.168.1.10 -I office -o 1"
+sysrc luxplayer_enable=YES
+service luxplayer start
+```
 
 The script reads these variables of `/etc/rc.conf`:
 
