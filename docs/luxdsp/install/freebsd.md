@@ -51,7 +51,7 @@ To update, install the new package the same way, then run `service luxdsp restar
 | `luxdsp_data` | The folder of the data, created at start | `/var/db/luxdsp` |
 | `luxdsp_env_file` | The environment of LuxDSP | `/usr/local/etc/luxdsp.env` |
 
-The log, `luxdsp.log` in `/var/db/luxdsp`, moves to `luxdsp.log.1` at 5 MB; [Diagnostics](../diagnostics.md) shows it in the admin.
+The log, `luxdsp.log` in `/var/db/luxdsp`, at 5 MB becomes `luxdsp.log.1`, replacing the previous one, so the log takes at most 10 MB; [Diagnostics](../diagnostics.md) shows it in the admin.
 
 ## GPU
 

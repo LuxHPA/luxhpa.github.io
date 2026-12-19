@@ -40,7 +40,7 @@ LuxDSP starts when you open it. To start it at every sign-in, put a shortcut to 
 
 ## Data and log
 
-LuxDSP keeps its data in `%LOCALAPPDATA%\LuxDSP` of the user who opens it: the database `luxdsp.sqlite3`, the other files of the server, and the log `luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. The log is also in [Diagnostics](../diagnostics.md).
+LuxDSP keeps its data in `%LOCALAPPDATA%\LuxDSP` of the user who opens it: the database `luxdsp.sqlite3`, the other files of the server, and the log `luxdsp.log`, which at 5 MB becomes `luxdsp.log.1`, replacing the previous one: the log takes at most 10 MB. The log is also in [Diagnostics](../diagnostics.md).
 
 The settings LuxDSP reads at startup, such as the reverse proxy of the remote access, come from `LUXDSP_*` environment variables of the user: see [Configuration](../configuration.md#windows-and-macos).
 

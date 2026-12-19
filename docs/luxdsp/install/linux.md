@@ -53,7 +53,7 @@ systemctl status luxdsp      # state of the service
 journalctl -u luxdsp -f      # output of the service, live
 ```
 
-The log also goes to `/var/lib/luxdsp/luxdsp.log`, which moves to `luxdsp.log.1` at 5 MB. [Diagnostics](../diagnostics.md) shows it in the admin.
+The log also goes to `/var/lib/luxdsp/luxdsp.log`, which at 5 MB becomes `luxdsp.log.1`, replacing the previous one: the log takes at most 10 MB. [Diagnostics](../diagnostics.md) shows it in the admin.
 
 ## Firewall
 
