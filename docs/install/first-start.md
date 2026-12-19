@@ -34,7 +34,7 @@ The rows are described in [Settings → DSP engine](../luxdsp/settings.md#dsp-en
 
 The players connect to the address of LuxDSP, the same as the admin, on port 8790 by default. Start a player with the address of the computer of LuxDSP:
 
-- [LuxPlayer](luxplayer/install.md) on a computer or a streamer: `luxplayer -w <address of LuxDSP> -I <player ID> -o <device>`;
+- [LuxPlayer](luxplayer/install.md) on a computer or a streamer: `luxplayer -w <address of LuxDSP> -I <player ID> -o <device>`, with `<device>` the number `luxplayer -l` shows; to play DSD, add `-D :native` (or `-D :dop`) and `-g fixed`, see [Play DSD](../luxplayer/sample-rates-and-dsd.md#play-dsd);
 - [LuxDroid](luxdroid.md) on an Android phone, with the address of LuxDSP in its first start.
 
 **Connected players** reads *Waiting for a player…* until one connects, then lists the players by name. A player can also be connected later. **Finish** closes the first start and opens [Players](../luxdsp/players.md), where you choose the output and the DSP profile of each player.

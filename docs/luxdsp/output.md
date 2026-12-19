@@ -98,6 +98,8 @@ The Shibata A and B filters use the shaper coefficients of the SSRC package by N
 
 ## DSD output
 
+No DSD choice in the dialog means the player declares no DSD: start it with `-D` and `-g fixed`, or with the volume control of the device. See [Play DSD](../luxplayer/sample-rates-and-dsd.md#play-dsd).
+
 ### DSD rate
 
 - **Same as the source**: the rate of the DSD track; when the player lacks it, the highest lower DSD rate it takes. Offered in **DSD sources** only.
