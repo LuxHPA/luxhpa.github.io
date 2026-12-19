@@ -1,6 +1,6 @@
 # luxhpa.github.io
 
-The source of the LuxHPA site, [luxhpa.github.io](https://luxhpa.github.io): download, installation and user guide
+The source of the Lux High Precision Audio site, [luxhpa.github.io](https://luxhpa.github.io): download, installation and user guide
 of LuxDSP, LuxPlayer and LuxDroid.
 
 [Zensical](https://zensical.org) builds it from `zensical.toml` and `docs/` into `site/`:

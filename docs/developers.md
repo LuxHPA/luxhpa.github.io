@@ -1,6 +1,6 @@
 # For developers
 
-Each component of LuxHPA lives in its own repository under [github.com/LuxHPA](https://github.com/LuxHPA). The repositories build side by side: clone them in the same folder. Each one holds its build instructions in `README.md`. The two programs have a man page, also in the release packages; luxprotocol and luxroonbroker hold the specifications of the protocols they implement.
+Each component of Lux High Precision Audio lives in its own repository under [github.com/LuxHPA](https://github.com/LuxHPA). The repositories build side by side: clone them in the same folder. Each one holds its build instructions in `README.md`. The two programs have a man page, also in the release packages; luxprotocol and luxroonbroker hold the specifications of the protocols they implement.
 
 | Repository | Content | Documentation |
 |---|---|---|

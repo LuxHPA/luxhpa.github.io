@@ -7,10 +7,11 @@ hide:
   - path
 ---
 
-<div class="lux-home" id="home">
+<div class="lux-home md-grid" id="home">
   <svg class="lux-frame" id="frame" xmlns="http://www.w3.org/2000/svg"></svg>
   <section class="hero">
-    <h1 class="taper" data-taper>High Precision Audio</h1>
+    <h1 class="title">Lux</h1>
+    <p class="tagline">High Precision Audio</p>
     <p class="lede">A DSP server for Lyrion Music Server and Roon, and bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android.</em></p>
     <p class="licence">Free software, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a></p>
   </section>

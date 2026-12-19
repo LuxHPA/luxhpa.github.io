@@ -60,7 +60,7 @@ To remove one, choose **Delete** at the end of its row and confirm. The player i
 
 ## Recently rejected players
 
-A player that speaks a different version of the LuxHPA protocol is refused at connection. **Recently rejected players** lists these players so you know what to update. Each row shows the name of the player, or its identifier, and the line "Version … · protocol …, LuxDSP protocol …": the version of the player program, its protocol version (*none* when it sends none) and the protocol version of LuxDSP. The last item says what to update:
+A player that speaks a different version of the Lux protocol is refused at connection. **Recently rejected players** lists these players so you know what to update. Each row shows the name of the player, or its identifier, and the line "Version … · protocol …, LuxDSP protocol …": the version of the player program, its protocol version (*none* when it sends none) and the protocol version of LuxDSP. The last item says what to update:
 
 - **Update LuxPlayer**: a computer player speaks an older protocol, or sends no version.
 - **Update LuxDroid**: an Android phone speaks an older protocol, or sends no version.

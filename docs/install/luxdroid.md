@@ -1,6 +1,6 @@
 # LuxDroid
 
-LuxDroid is the player and the remote of LuxHPA for Android phones. It comes as an APK file, `io.github.luxhpa.luxdroid`, from the releases of LuxHPA.
+LuxDroid is the player and the remote of Lux High Precision Audio for Android phones. It comes as an APK file, `io.github.luxhpa.luxdroid`, from the releases of Lux.
 
 ## Install
 

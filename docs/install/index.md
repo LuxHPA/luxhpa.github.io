@@ -1,6 +1,6 @@
 # Installation
 
-A LuxHPA setup has three parts: the music server you already use, Lyrion Music Server (LMS) or Roon; one LuxDSP; one player for each DAC.
+A Lux High Precision Audio setup has three parts: the music server you already use, Lyrion Music Server (LMS) or Roon; one LuxDSP; one player for each DAC.
 
 - **LuxDSP** runs on a computer of your home network that stays on while you listen. It can share the computer of the music server, or run on another one that reaches it.
 - **A player** runs where the DAC is connected: LuxPlayer on a computer or a streamer, LuxDroid on an Android phone. One LuxDSP serves all the players of the network.

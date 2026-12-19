@@ -48,7 +48,7 @@ The rate conversion uses **Very high (175 dB)** with linear phase, or **Extreme 
 
 **Bit rate** sets the target of the encoder, which varies its bit rate with the music: 96, 128, 160, 192, 256 or 320 kbps. Default 192 kbps. A change of bit rate applies at once, as the other changes.
 
-The player decodes Opus to 48 kHz PCM, so it declares Opus only when its output plays 48 kHz. Of the LuxHPA players, only [LuxDroid](../luxdroid/home.md) decodes Opus. A saved Opus conversion on a player that no longer declares Opus shows as unavailable, and the player does not play until you choose another conversion.
+The player decodes Opus to 48 kHz PCM, so it declares Opus only when its output plays 48 kHz. Of the Lux players, only [LuxDroid](../luxdroid/home.md) decodes Opus. A saved Opus conversion on a player that no longer declares Opus shows as unavailable, and the player does not play until you choose another conversion.
 
 The [signal path](signal-path.md) shows the encoder as **Opus encoder**, with *Opus · 48 kHz · 192 kbps · VBR*; the [card of the player](players.md#the-player-card) shows the output as *Opus 48 kHz · 192 kbps*.
 

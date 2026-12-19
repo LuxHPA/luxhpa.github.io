@@ -5,7 +5,7 @@ The LuxDSP plugin installs LuxDSP next to Lyrion Music Server (LMS) 9.0 or later
 ## Add the plugin to LMS
 
 1. In the LMS web interface open **Settings → Manage Plugins**.
-2. In **Additional Repositories**, at the bottom of the page, enter the address of the LuxHPA repository and apply:
+2. In **Additional Repositories**, at the bottom of the page, enter the address of the Lux repository and apply:
 
     ```text
     https://github.com/LuxHPA/luxdsp/releases/latest/download/repo.xml
