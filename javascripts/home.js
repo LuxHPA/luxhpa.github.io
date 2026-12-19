@@ -1,21 +1,8 @@
-// Home page: the tapered title and the L frame drawn behind the content. Loaded by overrides/home.html only.
-
-// TaperTitle: one span per letter, weight from 720 to 160; spaces count as letters.
-(function () {
-  document.querySelectorAll("[data-taper]").forEach(function (el) {
-    var text = el.textContent, n = text.length, html = "", i = 0;
-    text.split(" ").forEach(function (word, w, words) {
-      html += '<span class="w">';
-      for (var c = 0; c < word.length; c++, i++) html += '<span style="font-weight:' + Math.round(720 - 560 * i / (n - 1)) + '">' + word[c] + "</span>";
-      html += "</span>";
-      if (w < words.length - 1) { html += '<span class="sp" style="font-weight:' + Math.round(720 - 560 * i / (n - 1)) + '"> </span>'; i++; }
-    });
-    el.innerHTML = html;
-  });
-})();
+// Home page: the L frame drawn behind the content. Loaded by overrides/home.html only.
 
 // The L frame of the page: stem, waveform carried by the stem, ribbon into the LuxDSP ChipBlock, light out of it,
-// columns of the systems, foot with the chip. Redrawn on resize, so the stem follows the document.
+// columns of the systems, foot with the chip. It is drawn inside the centred column of the theme: on desktop the
+// stem starts where the header content starts. Redrawn on resize, so the stem follows the document.
 (function () {
   var ACCENT = "#61a4a1", LINE = "#6b727a", T1 = "#eef0f2";
   var home = document.getElementById("home"), svg = document.getElementById("frame");
@@ -36,7 +23,8 @@
   function draw() {
     var phone = window.innerWidth < 600;
     var W = home.clientWidth, H = home.scrollHeight;
-    var sw = phone ? 40 : 66, x0 = phone ? 0 : 18, k = sw / 44, x1 = x0 + sw, top = 12;
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    var sw = phone ? 40 : 66, x0 = phone ? 0 : rem, k = sw / 44, x1 = x0 + sw, top = 12;
     var ay = H - (phone ? 46 : 58), tx = x0 + 130 * k;
     var cs = phone ? 44 : 46, cx = W - Math.max(sw * 2.6, W * .09);
     svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -54,11 +42,11 @@
 
     // LuxDSP ChipBlock
     var d = rect(document.getElementById("dsp"));
-    var my = d.y + Math.min(d.h / 2, 150);
+    var my = d.y + Math.min(d.h / 2, 120), R = phone ? 46 : 80;
 
     // Waveform carried by the stem, from the hero down to the ribbon that enters the chip
     var y = top + 66 * k + 40, i = 0, bars = "";
-    while (y < my - (phone ? 46 : 104) - 10) {
+    while (y < my - R - 10) {
       var h = Math.abs(Math.sin(i * .71) * Math.sin(i * .173 + 1) * Math.sin(i * .031 + .4));
       var len = Math.max(3, (sw - 16) * Math.pow(h, 1.1));
       bars += '<rect x="' + (x0 + sw / 2 - len / 2) + '" y="' + y + '" width="' + len + '" height="2.2" rx="1.1"/>';
@@ -67,14 +55,14 @@
     s += '<g fill="#101316" opacity=".5">' + bars + '</g>';
 
     // Ribbon from the stem into the chip: it bends out of the L, carries the waveform and thins into a thread
-    var gx = d.x, L = gx - x1, R = phone ? 46 : 104, env = function (u) { return .8 + (R - .8) * Math.pow(1 - u, 3); };
+    var gx = d.x, L = gx - x1, env = function (u) { return .8 + (R - .8) * Math.pow(1 - u, 3); };
     var up = [], dn = [];
     for (var q = 0; q <= 48; q++) { var u = q / 48, e = env(u), xx = (x1 - 1 + (L + 1) * u).toFixed(1); up.push(xx + ' ' + (my - e).toFixed(1)); dn.unshift(xx + ' ' + (my + e).toFixed(1)); }
     s += '<path fill="url(#rib)" d="M' + up.join('L') + 'L' + dn.join('L') + 'Z"/>';
     var rb = "";
     for (var bx = x1 + 6, bi = 0; bx < gx - 10; bx += 5.2, bi++) {
       var uu = (bx - x1) / L, ee = env(uu), wv = Math.abs(Math.sin(bi * .71 + 2) * Math.sin(bi * .173 + 1.4));
-      var bh = Math.min(2 * ee - 10, 4 + (phone ? 22 : 40) * wv);
+      var bh = Math.min(2 * ee - 10, 4 + (phone ? 22 : 32) * wv);
       if (bh > 2) rb += '<rect x="' + (bx - 1.1).toFixed(1) + '" y="' + (my - bh / 2).toFixed(1) + '" width="2.2" height="' + bh.toFixed(1) + '" rx="1.1"/>';
     }
     s += '<g fill="#101316" opacity=".5">' + rb + '</g>';
@@ -132,15 +120,6 @@
     svg.innerHTML = s;
   }
 
-  function fit() {
-    var t = document.querySelector(".taper");
-    if (window.innerWidth >= 600) {
-      t.style.fontSize = "100px"; t.style.display = "inline-block";
-      var avail = home.clientWidth - parseFloat(getComputedStyle(home).paddingLeft) - parseFloat(getComputedStyle(home).paddingRight);
-      t.style.fontSize = Math.min(176, 100 * avail / t.getBoundingClientRect().width) + "px"; t.style.display = "";
-    } else t.style.fontSize = "";
-  }
-  function all() { fit(); draw(); }
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { all(); setTimeout(all, 300); });
-  window.addEventListener("resize", all);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { draw(); setTimeout(draw, 300); });
+  window.addEventListener("resize", draw);
 })();
