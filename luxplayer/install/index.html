@@ -2496,7 +2496,26 @@
 </code></pre></div>
 <p>Homebrew installs the command <code>luxplayer</code>, the man page (<code>man luxplayer</code>) and the manual, <code>$(brew --prefix)/share/doc/luxplayer/luxplayer.pdf</code>, and the service described in <a href="../start-at-boot/#macos-launchd">Start at boot</a>. <code>brew upgrade luxplayer</code> installs a new release; <code>brew uninstall luxplayer</code> removes it.</p>
 <h4 id="with-the-archive">With the archive<a class="headerlink" href="#with-the-archive" title="Permanent link">&para;</a></h4>
-<p><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz"><code>luxplayer-macos-arm64.tar.gz</code></a> is for Apple Silicon. Download it in Terminal, which keeps it free of the quarantine macOS gives to downloads of the browser, and unpack it in <code>/usr/local</code>, where the service file it carries expects it:</p>
+<table>
+<thead>
+<tr>
+<th>Processor</th>
+<th>Archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Silicon</td>
+<td><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz"><code>luxplayer-macos-arm64.tar.gz</code></a></td>
+</tr>
+<tr>
+<td>Intel</td>
+<td><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-x64.tar.gz"><code>luxplayer-macos-x64.tar.gz</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Download the archive in Terminal, which keeps it free of the quarantine macOS gives to downloads of the browser, and unpack it in <code>/usr/local</code>, where the service file it carries expects it:</p>
+<p>On an Intel Mac the archive is <code>luxplayer-macos-x64.tar.gz</code>, in the download and in the unpacking:</p>
 <div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/usr/local/share/man/man1
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>tar<span class="w"> </span>-xzf<span class="w"> </span>luxplayer-macos-arm64.tar.gz<span class="w"> </span>-C<span class="w"> </span>/usr/local
@@ -2514,7 +2533,25 @@
 <p>To update, install the new package the same way, then <code>service luxplayer restart</code>. To remove it, <code>pkg delete luxplayer</code>: it stops the service and keeps the user <code>luxplayer</code>.</p>
 </div>
 <div class="tabbed-block">
-<p><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip"><code>luxplayer-windows-x64.zip</code></a> holds a folder <code>luxplayer</code> with <code>luxplayer.exe</code>, its output library <code>luxoutput.dll</code>, and the manual and the licenses in <code>doc\</code>. Unpack it in a folder of your choice and run the player from PowerShell or the Command Prompt in that folder. The Windows build plays on WASAPI and ASIO.</p>
+<table>
+<thead>
+<tr>
+<th>Processor</th>
+<th>Archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x64</td>
+<td><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip"><code>luxplayer-windows-x64.zip</code></a></td>
+</tr>
+<tr>
+<td>ARM64</td>
+<td><a href="https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-arm64.zip"><code>luxplayer-windows-arm64.zip</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>The archive holds a folder <code>luxplayer</code> with <code>luxplayer.exe</code>, its output library <code>luxoutput.dll</code>, and the manual and the licenses in <code>doc\</code>. Unpack it in a folder of your choice and run the player from PowerShell or the Command Prompt in that folder. The Windows build plays on WASAPI and ASIO.</p>
 <p>On Windows LuxPlayer runs from the command line, in the window that starts it.</p>
 </div>
 </div>
