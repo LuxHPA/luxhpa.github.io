@@ -18,7 +18,7 @@ luxplayer -l
 - `-` is stdout.
 - Any other value is a number or a name shown by `-l`, or the full device ID. A number refers to the list of `-l`; a name selects the device with that name, and a name that several devices share asks for the number or the ID.
 
-On Windows the device carries the backend as a prefix: `wasapi:<device>` or `asio:<device>`. A number of `-l` that belongs to the other backend ends with a message that gives the right prefix.
+The device may carry its backend as a prefix, as `-l` shows it: `alsa:`, `coreaudio:`, `oss:`, `wasapi:` or `asio:`, for example `-o asio:8` or `-o alsa:22`. The prefix is optional on every platform: a number or an ID takes the backend of its device, and a name the backend of the devices that have it. On Windows the same DAC often appears on WASAPI and on ASIO with the same name: that name asks for the number or the prefix. A prefix that is not the backend of the numbered device ends with a message that gives the right one.
 
 On Linux a name that is not a number goes to ALSA as it is, so `-o` takes every ALSA PCM name, for example `hw:CARD=DAC,DEV=0`.
 
