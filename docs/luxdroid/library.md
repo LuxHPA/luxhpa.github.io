@@ -14,6 +14,8 @@
 
 The header of an album shows its year, tracks, duration and format with the codec, such as *FLAC 24/96*, or *Mixed formats*.
 
+Under the tracks, **More from** shows the other albums of its artist, those where the artist is the main performer; **See all** opens the artist.
+
 ## Sort
 
 **Sort** in the header of a list chooses its order among those the music server offers for that list: **Name** or **Title**, **Artist**, **Album**, **Year**, **Date added** and **Most played**. With Roon, for example, albums sort by title, artist, year, date added or plays; with LMS by title, artist or year. The phone keeps the order of each list, and a list whose music server sorts it one way only has no **Sort**.
