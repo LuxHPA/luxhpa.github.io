@@ -64,7 +64,7 @@ A card lists what keeps the player from playing, the most important first; the f
 
 **Players not connected** lists the players LuxDSP has registered that are offline, each with the profile assigned to it.
 
-To remove one, choose **Delete** at the end of its row and confirm. The player is removed with its name, its assigned profile and its output configuration; if it connects again, it shows as *To activate*. A connected player cannot be deleted.
+To remove one, choose **Delete** at the end of its row and confirm. The player is removed with its name, its assigned profile and its output configuration; a LuxPlayer that connects again shows as *To activate*, and LuxDroid as a new player. A connected player cannot be deleted.
 
 ## Recently rejected players
 

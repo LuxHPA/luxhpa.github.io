@@ -14,7 +14,7 @@ A new LuxPlayer appears in [Players](players.md) as *To activate*: it is connect
 
 The player opens the device and declares the formats it reads from it. It then appears in the music server, and the conversion turns on with the choices of the device. LuxDSP keeps the configuration and sends it to the player at every connection.
 
-For an active player the same button saves the changes, which the player applies without restarting: at once while it is stopped, and after a confirmation while it plays, since the playback stops. The volume then starts from the minimum until the music server sends its own. When the player refuses a configuration, for example for a volume control that has disappeared, the section shows its code and message and the player keeps the configuration it had.
+For an active player the same button saves the changes. A new name alone goes to the music server: LMS takes it at its next connection, and Roon when the name of the zone is empty. The device settings go to the player, which applies them without restarting: at once while it is stopped, and after a confirmation while it plays, since the playback stops. The volume then starts from the minimum until the music server sends its own. When the player refuses a configuration, for example for a volume control that has disappeared, the section shows its code and message and the player keeps the configuration it had.
 
 The conversion stays off until the device is applied, and while the Device section holds changes not yet saved.
 
@@ -151,7 +151,7 @@ The standard rates are 8000, 11025, 12000, 16000, 22500, 24000, 32000, 44100, 48
 
 ## Device not found
 
-When the saved device is missing as the player starts or as a track starts, for example a DAC switched off or unplugged, the player reports it. LuxDSP removes the player from the music server and shows it as *To configure · device not found*; its dialog opens with a banner that names the device, and the saved values in the fields. The player plays on the saved device alone, the system default device included.
+When the saved device is missing as the player starts or as a track starts, for example a DAC switched off or unplugged, the player reports it. LuxDSP removes the player from the music server and shows it as *To configure · device not found*; its dialog opens with a banner that names the device, and the saved values in the fields. The player opens the saved device alone; a saved system default device that fails to open counts as missing in the same way.
 
 The player looks for the device every 5 seconds. When the device returns, the player opens it and comes back to the music server on its own, with the saved configuration. To play on another device, choose it and save.
 
