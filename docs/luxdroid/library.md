@@ -14,7 +14,7 @@
 
 The header of an album shows its year, tracks, duration and format with the codec, such as *FLAC 24/96*, or *Mixed formats*.
 
-Under the tracks, **More from** shows the other albums of its artist, those where the artist is the main performer; **See all** opens the artist.
+Under the tracks, **More from** shows the other albums of its artist, those where the artist is the main performer; **See all** opens the artist. With Roon, **Similar albums** follows, with albums like it from the library and the streaming services.
 
 ## Sort
 
