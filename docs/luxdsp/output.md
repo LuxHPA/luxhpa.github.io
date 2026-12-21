@@ -1,22 +1,177 @@
 # Output
 
-The **Output** dialog decides what LuxDSP sends to one player: the source as it is, or a conversion to a PCM, DSD or Opus format the player accepts. Open it with **Output** on the card of the player in [Players](players.md).
+The **Output** dialog configures one player. Its **Device** section, at the top, chooses the device the player plays on and how: volume, DSD, rates and buffers. Below it, the conversion decides what LuxDSP sends to the player: the source as it is, or a conversion to a PCM, DSD or Opus format the player accepts. Open it with **Output** on the card of the player in [Players](players.md). [LuxDroid](../luxdroid/home.md) chooses its device on the phone, so its dialog holds the conversion alone.
 
 ![The Output dialog in By source type mode, with the advanced options open](../assets/screenshots/luxdsp-output.png)
 
-## How the dialog works
+## Activate a player
 
-The choices come from the formats the player declares when it connects: its rates, depths and DSD rates, after its start options apply (see [Player information](players.md#player-information)). Every change goes to the server, which checks it against those formats for every source rate it plays (PCM from 44.1 to 768 kHz, DSD from DSD64 to DSD1024) and answers with the choices that remain valid. A list holds only the entries the player can take for every source of that kind.
+A new LuxPlayer appears in [Players](players.md) as *To activate*: it is connected and opens no device until you configure it. In its dialog:
+
+1. Give the player a name: the admin shows it, and the music server receives it.
+2. Choose the device and its settings, described below.
+3. Activate the player with the button of the section.
+
+The player opens the device and declares the formats it reads from it. It then appears in the music server, and the conversion turns on with the choices of the device. LuxDSP keeps the configuration and sends it to the player at every connection.
+
+For an active player the same button saves the changes, which the player applies without restarting: at once while it is stopped, and after a confirmation while it plays, since the playback stops. The volume then starts from the minimum until the music server sends its own. When the player refuses a configuration, for example for a volume control that has disappeared, the section shows its code and message and the player keeps the configuration it had.
+
+The conversion stays off until the device is applied, and while the Device section holds changes not yet saved.
+
+The player lists its devices each time the dialog opens. A player that is not connected shows the Device section read-only, with the saved values.
+
+## Device
+
+The list holds the devices the player finds on its computer, the ones `luxplayer -l` prints (see [Options and behavior](../luxplayer/other-options.md#devices-l-and-l)): first the system default device of each backend, then each device as "name · backend". For ALSA the name is the description the system gives to the PCM.
+
+LuxDSP keeps the device by its ID, which stays the same across restarts: the UID on CoreAudio, the endpoint ID on WASAPI, the driver on ASIO, the PCM name on ALSA, such as `hw:CARD=DAC,DEV=0`. On OSS the ID is `/dev/dspN`, numbered in the order the USB DACs are connected. The system default device is the one the system names at each start: the default WASAPI endpoint on Windows, the PCM `default` on ALSA.
+
+The fields below offer only what the chosen device takes: the player reads the device each time the choice changes.
+
+### Custom ALSA PCMs
+
+A PCM defined in the ALSA configuration appears in the list when its definition carries a hint with a description:
+
+```
+pcm.dac {
+    type hw
+    card DAC
+    device 0
+    hint {
+        show on
+        description "USB DAC, direct"
+    }
+}
+```
+
+The service of LuxPlayer runs as the user `luxplayer`, so the definition goes in `/etc/asound.conf`, which every user reads.
+
+### Exclusive access
+
+Exclusive access hands the device to the player alone, so the system mixes and converts nothing; the field appears when the backend and the device take it. With hardware or fixed volume the samples then reach the DAC unchanged. While the player plays, **Details** of **Device** in [Signal path](signal-path.md) shows the access, exclusive or shared.
+
+=== "Linux"
+
+    Choose a PCM that opens the hardware directly, such as `hw:CARD=DAC,DEV=0`, and turn exclusive access on.
+
+=== "macOS"
+
+    Exclusive access is hog mode: the player holds the device alone.
+
+=== "FreeBSD"
+
+    FreeBSD mixes and converts the sound of every card unless two sysctl settings of the card turn that off: `dev.pcm.N.bitperfect=1` and `dev.pcm.N.play.vchans=0`, where `N` is the unit of the DAC.
+
+    1. Find `N`:
+
+        ```sh
+        cat /dev/sndstat
+        ```
+
+        Each card is a line `pcmN: <name> …`: `N` is the number after `pcm` on the line of the DAC, for example `1` in `pcm1:`. The device of the DAC is `/dev/dspN`.
+
+    2. With the player stopped, set the two values (the card takes them only while nothing plays on it):
+
+        ```sh
+        sysctl dev.pcm.1.bitperfect=1 dev.pcm.1.play.vchans=0
+        ```
+
+    3. To set them at every boot, add them to `/etc/sysctl.conf`; they apply to the DAC connected at boot:
+
+        ```sh
+        dev.pcm.1.bitperfect=1
+        dev.pcm.1.play.vchans=0
+        ```
+
+    4. Choose `/dev/dsp1` in the list and turn exclusive access on.
+
+    Exclusive access and DoP on OSS need both settings: without them the player reports "OSS: exclusive access and DoP require sysctl dev.pcm.1.bitperfect=1 and dev.pcm.1.play.vchans=0". `sysctl dev.pcm.1.bitperfect dev.pcm.1.play.vchans` shows the values in force, `1` and `0`.
+
+=== "Windows"
+
+    With WASAPI, exclusive access takes the device away from the Windows mixer. An ASIO driver always plays to the DAC alone.
+
+## Volume
+
+The volume of the music server reaches the player as a neutral volume from 0 to 100. The volume field chooses who turns it into a level.
+
+- *Software*: the player applies the volume to the samples, on a scale in dB from −60 dB at volume 0 to 0 dB at volume 100; the mute of the music server silences the output. The device plays at the level it holds. DSD takes no attenuation, so with software volume the player plays PCM only.
+- *Hardware*: the volume control of the device sets the level, and the samples reach the device unchanged. It appears when the device has a control.
+    - **ALSA** uses one of the controls of the card, chosen in the next field. The player maps the neutral volume onto the dB range of the control, and at each open it unmutes the other playback controls of the card and sets them to full volume, so the chosen control alone sets the level.
+    - **ASIO** has no volume of its own: the next field chooses the WASAPI endpoint of the same DAC, whose hardware volume the player uses.
+    - **CoreAudio, WASAPI and OSS** use the volume control of the device itself.
+
+    A level the device takes on its own, for example from the volume knob or the keys of a USB DAC, goes back to LuxDSP, when the backend reports it.
+- *Fixed*: unity gain. The player keeps the samples unchanged and leaves the device level as it is, whatever volume the music server sends; the level is set after the player, on the DAC or on the amplifier.
+
+Fixed volume plays at full scale, so saving it, alone or with DSD, asks for an explicit confirmation.
+
+When the music server sets a fixed output level for the player, the player plays at unity gain in every mode.
+
+## DSD
+
+The DSD field chooses how DSD reaches the device. It turns on with hardware or fixed volume, and offers the modes of the backend that the device declares:
+
+| Backend | Modes |
+|---|---|
+| ALSA | DoP: `dop`, `dop24`, `dop24_3`; native DSD: `native`, `u8`, `u16le`, `u16be`, `u32le`, `u32be` |
+| WASAPI | DoP: `dop` (32-bit), `dop24`; both with exclusive access |
+| ASIO | DoP: `dop`; native DSD: `native` |
+| CoreAudio | DoP: `dop`, with exclusive access |
+| OSS | DoP: `dop`, on a device that plays bit-perfect (see [Exclusive access](#exclusive-access), FreeBSD) |
+
+DoP carries DSD inside PCM samples. `native` is native DSD in the word the device declares: the player takes the word that reaches the highest DSD rate; between words with the same highest rate, the one with more rates, then the widest. The other native modes are native DSD in a word of 8, 16 or 32 bits chosen by hand.
+
+DSD plays at full scale: the device, or the amplifier after it, sets the level. The DSD rate and the modulator are chosen in [DSD output](#dsd-output), below.
+
+## Sample rates
+
+The player offers LuxDSP every rate the device takes. The maximum rate limits them to every standard rate up to that one. The list of rates in the advanced options offers exactly the rates it holds, at most 20, and turns the maximum rate off.
+
+The standard rates are 8000, 11025, 12000, 16000, 22500, 24000, 32000, 44100, 48000, 88200, 96000, 176400, 192000, 352800, 384000, 705600, 768000, 1411200 and 1536000 Hz.
+
+## Advanced device options
+
+**Advanced options** of the Device section holds the fields of the backend of the device:
+
+| Field | Backends | Meaning |
+|---|---|---|
+| Output buffer | all | The buffer of the player, in KiB; 4096 KiB by default, at least 16 KiB |
+| Device buffer | ALSA, OSS, WASAPI, ASIO | ALSA: in ms or in frames, 40 ms by default. OSS: in ms, as four fragments, from 1 to 1000, 40 ms by default. WASAPI: the latency in ms on top of one device period, one more device period by default. ASIO: the latency in ms, the largest buffer of the driver by default |
+| Device period | ALSA | A count of periods or a size in frames, 4 periods by default |
+| Sample format | ALSA, OSS, WASAPI | ALSA: 16, 24 in 32, 24 packed in 3 bytes, 32 bits. OSS: 16, 24 packed, 32 bits. WASAPI: 16, 24 packed, 32 bits. By default the player tries the widest first |
+| Access mode | ALSA | Memory-mapped or read/write; by default memory-mapped, then read/write |
+| Open twice | ALSA | Opens the device twice before playing |
+| PCM before native DSD | ALSA | Opens the device as PCM at 44.1 kHz before native DSD |
+| Real-time priority | ALSA on Linux | The priority of the output thread, from 1 to 99, 45 by default |
+| Rate change delay | all | A pause in ms when the rate changes, for DACs that need time to lock onto a new rate: half before the output opens at the new rate, counted from when the previous output closed, and half after |
+| PCM/DSD switch delay | all | A pause in ms when the stream switches between PCM and DSD |
+| Idle close | all | Closes the device after that many seconds without playback, and frees it for other applications; the next track opens it again. Empty, the device stays open |
+| Rates | all | The list of rates, see [Sample rates](#sample-rates) |
+
+## Device not found
+
+When the saved device is missing as the player starts or as a track starts, for example a DAC switched off or unplugged, the player reports it. LuxDSP removes the player from the music server and shows it as *To configure · device not found*; its dialog opens with a banner that names the device, and the saved values in the fields. The player plays on the saved device alone, the system default device included.
+
+The player looks for the device every 5 seconds. When the device returns, the player opens it and comes back to the music server on its own, with the saved configuration. To play on another device, choose it and save.
+
+A device that disappears while the player plays closes the output; the player stays active, and tries the device again at the next track.
+
+A configuration the player refuses as it starts, for example for a volume control that has disappeared or a build without ASIO, shows the player as *To configure* with the message of the player. Choose other values and save.
+
+## How the conversion works
+
+The choices come from the formats the player declares once its device is applied: its rates, depths and DSD rates, after the settings of the Device section apply (see [Player information](players.md#player-information)). Every change goes to the server, which checks it against those formats for every source rate it plays (PCM from 44.1 to 768 kHz, DSD from DSD64 to DSD1024) and answers with the choices that remain valid. A list holds only the entries the player can take for every source of that kind.
 
 What blocks the saving appears under "To fix before saving:", with one line per problem and the field it concerns. **Save** stays off until the list is empty.
 
-When the player restarts with other options, a saved value can fall outside what it now accepts. The dialog then opens with "The saved configuration no longer fits the formats the player declares: the player does not play until you change it." and the value shows as "… (unavailable)" with "The player no longer accepts this value: choose another." Choose another value and save.
+When the device or its settings change, a saved value can fall outside what the player now accepts. The dialog then opens with "The saved configuration no longer fits the formats the player declares: the player does not play until you change it." and the value shows as "… (unavailable)" with "The player no longer accepts this value: choose another." Choose another value and save.
 
 The dialog edits a connected player. While the player is offline, it reads "The player is not connected: the choices depend on the formats it declares when it connects." and the fields are read-only.
 
 A saved change applies at once: while the player plays, LuxDSP replaces the chain of the track in progress.
 
-Whether a DSD output reaches the device as native DSD or as DoP is decided when LuxPlayer starts, by its `-D` option. See [Sample rates and DSD](../luxplayer/sample-rates-and-dsd.md).
+Whether a DSD output reaches the device as native DSD or as DoP is decided in [DSD](#dsd), in the Device section.
 
 ## Bit-perfect
 
@@ -98,7 +253,7 @@ The Shibata A and B filters use the shaper coefficients of the SSRC package by N
 
 ## DSD output
 
-No DSD choice in the dialog means the player declares no DSD: start it with `-D` and `-g fixed`, or with the volume control of the device. See [Play DSD](../luxplayer/sample-rates-and-dsd.md#play-dsd).
+No DSD choice in the dialog means the player declares no DSD: choose a mode in [DSD](#dsd), with hardware or fixed volume.
 
 ### DSD rate
 

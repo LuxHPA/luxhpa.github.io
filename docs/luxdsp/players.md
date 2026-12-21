@@ -6,7 +6,7 @@ The **Players** page shows every player connected to LuxDSP and follows it live:
 
 ## The player card
 
-Each connected player has a card titled with the name the player declares. LuxPlayer takes its name from the `-n` option (see [Other options and behavior](../luxplayer/other-options.md)); a player without a name shows its identifier.
+Each connected player has a card titled with its name. A LuxPlayer receives its name when you activate it in [Output](output.md#activate-a-player); until then the card shows the host name of its computer. LuxDroid declares its own name.
 
 - The mark before the name tells whether the player is connected to the music server.
 - After the name comes the state of the playback: *Stopped*, *Filling the buffer*, *Playing*, *Paused*, *Start scheduled*, *Skipping*, *Ending the track* or *Error*. The addition *waiting for a free stream* means that every processing chain of the server is busy and the track starts when one is released; their number is **Concurrent processing chains** in [Settings](settings.md#processing).
@@ -18,6 +18,14 @@ The three icons at the end of the title row are the actions of the card:
 - **Path** opens the [signal path](signal-path.md) of the track in progress.
 - **Output** opens the [output configuration](output.md) of the player.
 - **Information** opens the [player information](#player-information).
+
+A LuxPlayer waiting for its device shows its state on the card:
+
+- *To activate*: a new player, connected and without a device. **Output** opens the dialog where you activate it.
+- *To configure · device not found*: the saved device is missing, for example a DAC switched off. The player comes back on its own when the device returns; see [Device not found](output.md#device-not-found).
+- *To configure* with the message of the player: the player refused the saved configuration as it started. **Output** opens the dialog where you change it.
+
+These players stay out of the music server, and **Path** and **DSP profile** stay off until the player is active.
 
 While the page has lost its connection to the server, the state reads "—" and the controls stay locked until the connection returns.
 
@@ -47,8 +55,8 @@ A card lists what keeps the player from playing, the most important first; the f
 
 - **Player**: name, identifier, version, operating system, host name, the addresses of its control and audio connections, whether it is connected to the music server and its **Uptime**.
 - **Device**: the output backend and the device the player opened. **Read error** reports the error the player met while reading the capabilities of the device.
-- **Device formats** and **Player accepts**: the first section is what the device takes; the second is what the player offers to LuxDSP once its start options apply. The output choices of LuxDSP come from **Player accepts**. When the device takes DSD and the player offers none, the row of **Native DSD** or **DoP** gives the cause: *Player started without -D · …* (restart the player with `-D`, see [Sample rates and DSD](../luxplayer/sample-rates-and-dsd.md)) or *Software volume* (DSD takes no software attenuation, see [Volume](../luxplayer/volume.md)).
-- **Start options**: the options the player started with, among them **DSD output**, **Rates**, **Access**, **Volume** and **Follows the music server volume**. The last one reads *One way · music server control off* while LuxDSP runs without the control of the music server: the player follows the music server volume and its own changes stay on the device.
+- **Device formats** and **Player accepts**: the first section is what the device takes; the second is what the player offers to LuxDSP once the settings of its device apply. The output choices of LuxDSP come from **Player accepts**. When the device takes DSD and the player offers none, the row of **Native DSD** or **DoP** gives the cause, to fix in the [DSD](output.md#dsd) and [Volume](output.md#volume) fields of **Output**: DSD takes no software attenuation.
+- **Start options**: the device settings the player applies, among them **DSD output**, **Rates**, **Access**, **Volume** and **Follows the music server volume**. The last one reads *One way · music server control off* while LuxDSP runs without the control of the music server: the player follows the music server volume and its own changes stay on the device.
 - **Buffers**: the buffer of the player, the buffer and period of the device as asked and as applied, the largest audio block, the units held in the buffer and the delay of the device.
 - **Current output**: present while a track plays. It shows the format opened on the device, whether the operating system resamples it (**System resampling**), the access and the volume control in use.
 
@@ -56,7 +64,7 @@ A card lists what keeps the player from playing, the most important first; the f
 
 **Players not connected** lists the players LuxDSP has registered that are offline, each with the profile assigned to it.
 
-To remove one, choose **Delete** at the end of its row and confirm. The player is removed with its assigned profile and its output configuration; if it connects again, it starts as a new player. A connected player cannot be deleted.
+To remove one, choose **Delete** at the end of its row and confirm. The player is removed with its name, its assigned profile and its output configuration; if it connects again, it shows as *To activate*. A connected player cannot be deleted.
 
 ## Recently rejected players
 

@@ -19,7 +19,7 @@ An invalid value stops the start, and the log names the variable and the reason,
 | `LUXDSP_EXIT_ON_STDIN_CLOSE` | `true` stops the server when its standard input closes; the Windows and macOS app sets it for the server it starts | `false` |
 | `DOTNET_BUNDLE_EXTRACT_BASE_DIR` | The folder where the `luxdsp` executable unpacks its native libraries at its first start, for a user without a writable home | Chosen by .NET |
 
-`0.0.0.0` listens on all the interfaces of the computer, `127.0.0.1` on the computer alone. The players connect to the same port as the browsers.
+`0.0.0.0` listens on all the interfaces of the computer, `127.0.0.1` on the computer alone. The players connect to the same port as the browsers. A LuxDSP that listens on the network also answers, on UDP port 8790, the LuxPlayers that look for it (see [LuxPlayer options](../luxplayer/other-options.md#connection-w-and-discovery)); a LuxDSP on `127.0.0.1` alone stays silent.
 
 The switches take `true`, `yes` or `1`, and `false`, `no` or `0`.
 

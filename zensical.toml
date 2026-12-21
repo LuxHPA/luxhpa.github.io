@@ -64,10 +64,7 @@ nav = [
       { "Start at boot" = "luxplayer/start-at-boot.md" },
     ] },
     { "Options" = [
-      { "Devices and outputs" = "luxplayer/devices-and-outputs.md" },
-      { "Sample rates and DSD" = "luxplayer/sample-rates-and-dsd.md" },
-      { "Volume" = "luxplayer/volume.md" },
-      { "Other options and behavior" = "luxplayer/other-options.md" },
+      { "Options and behavior" = "luxplayer/other-options.md" },
     ] },
   ] },
   { "For developers" = "developers.md" },

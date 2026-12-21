@@ -18,7 +18,7 @@ The installer puts:
 
 - the program in `C:\Program Files\LuxDSP`: the app `luxdsp-tray.exe`, the server with sox_ng2 and the web interface in `server\`, the manual and the licenses in `doc\`;
 - **LuxDSP** in the Start menu;
-- an inbound rule in Windows Firewall, "LuxDSP TCP 8790", which lets the players and the browsers of the network reach LuxDSP.
+- an inbound rule in Windows Firewall, "LuxDSP TCP 8790", which lets the players and the browsers of the network reach LuxDSP, and an inbound rule for UDP port 8790, which lets LuxPlayer find LuxDSP on the network.
 
 ## Start and quit
 

@@ -43,9 +43,9 @@ hide:
     <div class="grid band">
       <div class="lp">
         <h2>LuxPlayer</h2>
-        <p>Command-line player for computers and streamers. It declares to LuxDSP the rates and DSD formats the DAC takes. With hardware or fixed volume the samples reach the DAC unchanged.</p>
-        <div class="cmd">luxplayer -w 192.168.1.10 -I livingroom -o hw:CARD=DAC,DEV=0</div>
-        <a class="more" href="luxplayer/devices-and-outputs/">LuxPlayer guide</a>
+        <p>Command-line player for computers and streamers. It finds LuxDSP on the network and plays on the DAC chosen in LuxDSP, declaring the rates and DSD formats the DAC takes. With hardware or fixed volume the samples reach the DAC unchanged.</p>
+        <div class="cmd">luxplayer</div>
+        <a class="more" href="luxplayer/install/">LuxPlayer guide</a>
       </div>
     </div>
   </section>
