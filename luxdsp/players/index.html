@@ -2121,87 +2121,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../luxplayer/devices-and-outputs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Devices and outputs
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../luxplayer/sample-rates-and-dsd/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Sample rates and DSD
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../luxplayer/volume/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Volume
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../luxplayer/other-options/" class="md-nav__link">
         
   
@@ -2209,7 +2128,7 @@
   <span class="md-ellipsis">
     
   
-  Other options and behavior
+  Options and behavior
 
     
   </span>
@@ -2479,9 +2398,9 @@
 
 <h1 id="players">Players<a class="headerlink" href="#players" title="Permanent link">&para;</a></h1>
 <p>The <strong>Players</strong> page shows every player connected to LuxDSP and follows it live: what it plays, in which format, with which DSP profile. Below the connected players come the players LuxDSP refused for their protocol version and the players it knows that are offline.</p>
-<p><img alt="The Players page with a player that plays, a stopped one and an offline one" src="../../assets/screenshots/luxdsp-players.png" /></p>
+<p><img alt="The Players page with a player that plays, a stopped one, one whose DAC is missing and an offline one" src="../../assets/screenshots/luxdsp-players.png" /></p>
 <h2 id="the-player-card">The player card<a class="headerlink" href="#the-player-card" title="Permanent link">&para;</a></h2>
-<p>Each connected player has a card titled with the name the player declares. LuxPlayer takes its name from the <code>-n</code> option (see <a href="../../luxplayer/other-options/">Other options and behavior</a>); a player without a name shows its identifier.</p>
+<p>Each connected player has a card titled with its name. A LuxPlayer receives its name when you activate it in <a href="../output/#activate-a-player">Output</a>; until then the card shows the host name of its computer. LuxDroid declares its own name.</p>
 <ul>
 <li>The mark before the name tells whether the player is connected to the music server.</li>
 <li>After the name comes the state of the playback: <em>Stopped</em>, <em>Filling the buffer</em>, <em>Playing</em>, <em>Paused</em>, <em>Start scheduled</em>, <em>Skipping</em>, <em>Ending the track</em> or <em>Error</em>. The addition <em>waiting for a free stream</em> means that every processing chain of the server is busy and the track starts when one is released; their number is <strong>Concurrent processing chains</strong> in <a href="../settings/#processing">Settings</a>.</li>
@@ -2494,6 +2413,13 @@
 <li><strong>Output</strong> opens the <a href="../output/">output configuration</a> of the player.</li>
 <li><strong>Information</strong> opens the <a href="#player-information">player information</a>.</li>
 </ul>
+<p>A LuxPlayer waiting for its device shows its state on the card, with the action that opens its <a href="../output/">Output</a>:</p>
+<ul>
+<li><em>To activate</em>: a new player, connected and without a device. <strong>Activate</strong> opens the dialog where you activate it.</li>
+<li><em>To configure · device not found</em>: the saved device is missing, for example a DAC switched off. The player comes back on its own when the device returns; see <a href="../output/#device-not-found">Device not found</a>.</li>
+<li><em>To configure</em> with the reason, for example <em>To configure · the volume control is missing</em>: the player refused the saved configuration as it started. <strong>Open Output</strong> opens the dialog where you change it.</li>
+</ul>
+<p>These players stay out of the music server, and <strong>Path</strong> and <strong>DSP profile</strong> stay off until the player is active.</p>
 <p>While the page has lost its connection to the server, the state reads "—" and the controls stay locked until the connection returns.</p>
 <h2 id="assign-a-dsp-profile">Assign a DSP profile<a class="headerlink" href="#assign-a-dsp-profile" title="Permanent link">&para;</a></h2>
 <p>Choose a profile in <strong>DSP profile</strong> to apply it to the player, or <strong>No profile</strong> to remove it. The list holds the profiles saved on the <a href="../profiles/">Profiles</a> page. With bit-perfect on, the field is locked: a bit-perfect output carries the source unchanged, so it takes no profile.</p>
@@ -2513,14 +2439,14 @@
 <ul>
 <li><strong>Player</strong>: name, identifier, version, operating system, host name, the addresses of its control and audio connections, whether it is connected to the music server and its <strong>Uptime</strong>.</li>
 <li><strong>Device</strong>: the output backend and the device the player opened. <strong>Read error</strong> reports the error the player met while reading the capabilities of the device.</li>
-<li><strong>Device formats</strong> and <strong>Player accepts</strong>: the first section is what the device takes; the second is what the player offers to LuxDSP once its start options apply. The output choices of LuxDSP come from <strong>Player accepts</strong>. When the device takes DSD and the player offers none, the row of <strong>Native DSD</strong> or <strong>DoP</strong> gives the cause: <em>Player started without -D · …</em> (restart the player with <code>-D</code>, see <a href="../../luxplayer/sample-rates-and-dsd/">Sample rates and DSD</a>) or <em>Software volume</em> (DSD takes no software attenuation, see <a href="../../luxplayer/volume/">Volume</a>).</li>
-<li><strong>Start options</strong>: the options the player started with, among them <strong>DSD output</strong>, <strong>Rates</strong>, <strong>Access</strong>, <strong>Volume</strong> and <strong>Follows the music server volume</strong>. The last one reads <em>One way · music server control off</em> while LuxDSP runs without the control of the music server: the player follows the music server volume and its own changes stay on the device.</li>
+<li><strong>Device formats</strong> and <strong>Player accepts</strong>: the first section is what the device takes; the second is what the player offers to LuxDSP once the settings of its device apply. The output choices of LuxDSP come from <strong>Player accepts</strong>. When the device takes DSD and the player offers none, the row of <strong>Native DSD</strong> or <strong>DoP</strong> gives the cause, to fix in the <a href="../output/#dsd">DSD</a> and <a href="../output/#volume">Volume</a> fields of <strong>Output</strong>: DSD takes no software attenuation.</li>
+<li><strong>Start options</strong>: the device settings the player applies, among them <strong>DSD output</strong>, <strong>Rates</strong>, <strong>Access</strong>, <strong>Volume</strong> and <strong>Follows the music server volume</strong>. The last one reads <em>One way · music server control off</em> while LuxDSP runs without the control of the music server: the player follows the music server volume and its own changes stay on the device.</li>
 <li><strong>Buffers</strong>: the buffer of the player, the buffer and period of the device as asked and as applied, the largest audio block, the units held in the buffer and the delay of the device.</li>
 <li><strong>Current output</strong>: present while a track plays. It shows the format opened on the device, whether the operating system resamples it (<strong>System resampling</strong>), the access and the volume control in use.</li>
 </ul>
 <h2 id="players-not-connected">Players not connected<a class="headerlink" href="#players-not-connected" title="Permanent link">&para;</a></h2>
-<p><strong>Players not connected</strong> lists the players LuxDSP has registered that are offline, each with the profile assigned to it.</p>
-<p>To remove one, choose <strong>Delete</strong> at the end of its row and confirm. The player is removed with its assigned profile and its output configuration; if it connects again, it starts as a new player. A connected player cannot be deleted.</p>
+<p><strong>Players not connected</strong> lists the players LuxDSP has registered that are offline, each with the profile assigned to it, or with its state while it waits for a device. <strong>Output</strong> on the row of a LuxPlayer shows its saved configuration read-only.</p>
+<p>To remove one, choose <strong>Delete</strong> at the end of its row and confirm. The player is removed with its name, its assigned profile and its output configuration; a LuxPlayer that connects again shows as <em>To activate</em>, and LuxDroid as a new player. A connected player cannot be deleted.</p>
 <h2 id="recently-rejected-players">Recently rejected players<a class="headerlink" href="#recently-rejected-players" title="Permanent link">&para;</a></h2>
 <p>A player that speaks a different version of the Lux protocol is refused at connection. <strong>Recently rejected players</strong> lists these players so you know what to update. Each row shows the name of the player, or its identifier, and the line "Version … · protocol …, LuxDSP protocol …": the version of the player program, its protocol version (<em>none</em> when it sends none) and the protocol version of LuxDSP. The last item says what to update:</p>
 <ul>

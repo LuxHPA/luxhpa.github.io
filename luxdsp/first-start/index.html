@@ -2099,87 +2099,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../luxplayer/devices-and-outputs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Devices and outputs
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../luxplayer/sample-rates-and-dsd/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Sample rates and DSD
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../luxplayer/volume/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Volume
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../luxplayer/other-options/" class="md-nav__link">
         
   
@@ -2187,7 +2106,7 @@
   <span class="md-ellipsis">
     
   
-  Other options and behavior
+  Options and behavior
 
     
   </span>
@@ -2456,12 +2375,12 @@
 <p>The rows are described in <a href="../settings/#dsp-engine">Settings → DSP engine</a>.</p>
 <h2 id="3-first-player">3. First player<a class="headerlink" href="#3-first-player" title="Permanent link">&para;</a></h2>
 <p><img alt="The First player step of the first start" src="../../assets/screenshots/setup-player.png" /></p>
-<p>The players connect to the address of LuxDSP, the same as the admin, on port 8790 by default. Start a player with the address of the computer of LuxDSP:</p>
+<p>The players connect to the address of LuxDSP, the same as the admin, on port 8790 by default:</p>
 <ul>
-<li><a href="../../luxplayer/install/">LuxPlayer</a> on a computer or a streamer: <code>luxplayer -w &lt;address of LuxDSP&gt; -I &lt;player ID&gt; -o &lt;device&gt;</code>, with <code>&lt;device&gt;</code> the number <code>luxplayer -l</code> shows; to play DSD, add <code>-D :native</code> (or <code>-D :dop</code>) and <code>-g fixed</code>, see <a href="../../luxplayer/sample-rates-and-dsd/#play-dsd">Play DSD</a>;</li>
+<li><a href="../../luxplayer/install/">LuxPlayer</a> on a computer or a streamer: <code>luxplayer</code> finds LuxDSP on the home network, and <code>luxplayer -w &lt;address of LuxDSP&gt;</code> connects to the address given. Each LuxPlayer appears as <em>To activate</em>, and you activate it in <a href="../players/">Players</a> by choosing its name and device;</li>
 <li><a href="../../luxdroid/install/">LuxDroid</a> on an Android phone, with the address of LuxDSP in its first start.</li>
 </ul>
-<p><strong>Connected players</strong> reads <em>Waiting for a player…</em> until one connects, then lists the players by name. A player can also be connected later. <strong>Finish</strong> closes the first start and opens <a href="../players/">Players</a>, where you choose the output and the DSP profile of each player.</p>
+<p><strong>Connected players</strong> reads <em>Waiting for a player…</em> until one connects, then lists the players that connect. A player can also be connected later. <strong>Finish</strong> closes the first start and opens <a href="../players/">Players</a>, where you activate each LuxPlayer and choose the output and the DSP profile of each player.</p>
 
 
 

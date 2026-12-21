@@ -20,7 +20,7 @@
         <link rel="prev" href="../install/">
       
       
-        <link rel="next" href="../devices-and-outputs/">
+        <link rel="next" href="../other-options/">
       
       
         
@@ -2003,6 +2003,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#update-from-an-earlier-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Update from an earlier release
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2082,87 +2093,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../devices-and-outputs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Devices and outputs
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sample-rates-and-dsd/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Sample rates and DSD
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../volume/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Volume
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../other-options/" class="md-nav__link">
         
   
@@ -2170,7 +2100,7 @@
   <span class="md-ellipsis">
     
   
-  Other options and behavior
+  Options and behavior
 
     
   </span>
@@ -2299,6 +2229,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#update-from-an-earlier-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Update from an earlier release
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2406,88 +2347,63 @@
 
 
 <h1 id="start-at-boot">Start at boot<a class="headerlink" href="#start-at-boot" title="Permanent link">&para;</a></h1>
-<p>On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The deb, rpm and FreeBSD packages install the systemd unit or the rc.d script, Homebrew installs a service of <code>brew services</code>, and the macOS archive carries its service file in <code>service/</code>. Each service runs one player; the options are the same as on the command line (see <a href="../install/#run-the-player">Install and first run</a>). On Windows LuxPlayer runs from the command line.</p>
+<p>On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again when it stops. The deb, rpm and FreeBSD packages install the systemd unit or the rc.d script, Homebrew installs a service of <code>brew services</code>, and the macOS archive carries its service file in <code>service/</code>. Each service runs one player, which finds LuxDSP on the network and takes its device from LuxDSP (see <a href="../install/#activate-the-player-in-luxdsp">Install and first run</a>). The only option a service may need is <code>-w</code>, the address of LuxDSP, when the search does not find it. On Windows LuxPlayer runs from the command line.</p>
 <h2 id="linux-systemd">Linux (systemd)<a class="headerlink" href="#linux-systemd" title="Permanent link">&para;</a></h2>
-<p>The unit <code>luxplayer.service</code> runs <code>/opt/luxplayer/luxplayer</code> as the user <code>luxplayer</code>, in the group <code>audio</code> of the sound devices, with the options of the variable <code>LUXPLAYER_OPTIONS</code> in <code>/etc/luxplayer/luxplayer.env</code>. It starts after the network, starts the player again 5 seconds after it stops, and allows the real-time priority of <code>-p</code>.</p>
-<p>The deb and rpm packages install the unit and <code>/etc/luxplayer/luxplayer.env</code>, with the service off. Write the options, then enable and start it:</p>
-<ol>
-<li>
-<p>Edit <code>/etc/luxplayer/luxplayer.env</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">LUXPLAYER_OPTIONS</span><span class="o">=</span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>livingroom<span class="w"> </span>-o<span class="w"> </span>hw:CARD<span class="o">=</span>DAC,DEV<span class="o">=</span><span class="m">0</span>
+<p>The unit <code>luxplayer.service</code> runs <code>/opt/luxplayer/luxplayer</code> as the user <code>luxplayer</code>, in the group <code>audio</code> of the sound devices. It starts after the network, starts the player again 5 seconds after it stops, and allows the real-time priority set in LuxDSP. The player keeps its ID in <code>/var/lib/luxplayer</code>.</p>
+<p>The deb and rpm packages enable and start the service at installation; an update restarts it when it runs. The service needs options only to give the address of LuxDSP with <code>-w</code>, in this single line of <code>/etc/luxplayer/luxplayer.env</code>:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">LUXPLAYER_OPTIONS</span><span class="o">=</span>-w<span class="w"> </span><span class="m">192</span>.168.1.10
 </code></pre></div>
-<p>The options are separated by spaces, and a value holds no spaces: <code>-n</code> takes a name such as <code>Living-room</code>.</p>
-</li>
-<li>
-<p>Enable and start the service:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>luxplayer
-</code></pre></div>
-</li>
-</ol>
-<p>After a change to the options, <code>sudo systemctl restart luxplayer</code> applies them. The log of the player is in the journal:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>luxplayer<span class="w"> </span>-f
+<p>With the deb package you create the file with this line. The rpm package installs the file with the line commented out: remove the <code>#</code> and set the address.</p>
+<p><code>sudo systemctl restart luxplayer</code> applies a change. The log of the player is in the journal:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>luxplayer<span class="w"> </span>-f
 </code></pre></div>
 <h2 id="macos-launchd">macOS (launchd)<a class="headerlink" href="#macos-launchd" title="Permanent link">&para;</a></h2>
-<p><strong>With Homebrew</strong> the service of <code>brew services</code> is a LaunchAgent: launchd starts the player when you log in and starts it again when it stops, with the options of the variable <code>LUXPLAYER_OPTIONS</code> in <code>$(brew --prefix)/etc/luxplayer/luxplayer.env</code>. The service is off. Write the options, then start it:</p>
-<ol>
-<li>
-<p>Edit <code>$(brew --prefix)/etc/luxplayer/luxplayer.env</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">LUXPLAYER_OPTIONS</span><span class="o">=</span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>studio<span class="w"> </span>-o<span class="w"> </span><span class="m">2</span>
+<p><strong>With Homebrew</strong> the service of <code>brew services</code> is a LaunchAgent: launchd starts the player when you log in and starts it again when it stops. Start it, now and at every login:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>brew<span class="w"> </span>services<span class="w"> </span>start<span class="w"> </span>luxplayer
 </code></pre></div>
-<p>The options are separated by spaces, and a value holds no spaces.</p>
-</li>
-<li>
-<p>Start the service, now and at every login:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>brew<span class="w"> </span>services<span class="w"> </span>start<span class="w"> </span>luxplayer
+<p><code>brew services stop luxplayer</code> stops the player and keeps it from starting at login. The log is in <code>$(brew --prefix)/var/log/luxplayer.log</code>. The options go in the variable <code>LUXPLAYER_OPTIONS</code> of <code>$(brew --prefix)/etc/luxplayer/luxplayer.env</code>, which Homebrew installs with the line commented out:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">LUXPLAYER_OPTIONS</span><span class="o">=</span>-w<span class="w"> </span><span class="m">192</span>.168.1.10
 </code></pre></div>
-</li>
-</ol>
-<p>After a change to the options, <code>brew services restart luxplayer</code> applies them; <code>brew services stop luxplayer</code> stops the player and keeps it from starting at login. The log is in <code>$(brew --prefix)/var/log/luxplayer.log</code>.</p>
+<p><code>brew services restart luxplayer</code> applies a change.</p>
 <p><strong>With the archive</strong>, <code>io.github.luxhpa.luxplayer.plist</code> is a LaunchAgent: launchd starts the player when you log in and starts it again 5 seconds after it stops. It runs <code>/usr/local/luxplayer/luxplayer</code>.</p>
 <ol>
 <li>
 <p>Copy it to your LaunchAgents folder:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/Library/LaunchAgents
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>cp<span class="w"> </span>/usr/local/luxplayer/service/io.github.luxhpa.luxplayer.plist<span class="w"> </span>~/Library/LaunchAgents/
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/Library/LaunchAgents
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cp<span class="w"> </span>/usr/local/luxplayer/service/io.github.luxhpa.luxplayer.plist<span class="w"> </span>~/Library/LaunchAgents/
 </code></pre></div>
 </li>
 <li>
 <p>Edit the copy:</p>
 <ul>
+<li><strong>StandardErrorPath</strong> is the log file. Replace <code>USER</code> with your account name, as <code>whoami</code> prints it: <code>/Users/USER/Library/Logs/luxplayer.log</code>.</li>
 <li>
-<p><strong>ProgramArguments</strong> holds the player and its options, one per <code>&lt;string&gt;</code>. Set the address of LuxDSP after <code>-w</code> and the player ID after <code>-I</code>, and add <code>-o</code> with the device:</p>
-<div class="language-xml highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">&lt;array&gt;</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>/usr/local/luxplayer/luxplayer<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>-w<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>192.168.1.10<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>-I<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>studio<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>-o<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>2<span class="nt">&lt;/string&gt;</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nt">&lt;/array&gt;</span>
+<p><strong>ProgramArguments</strong> holds the player and its options, one per <code>&lt;string&gt;</code>. To give the address of LuxDSP, add <code>-w</code> and the address:</p>
+<div class="language-xml highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">&lt;array&gt;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>/usr/local/luxplayer/luxplayer<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>-w<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">&lt;string&gt;</span>192.168.1.10<span class="nt">&lt;/string&gt;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nt">&lt;/array&gt;</span>
 </code></pre></div>
-</li>
-<li>
-<p><strong>StandardErrorPath</strong> is the log file. Replace <code>USER</code> with your account name, as <code>whoami</code> prints it: <code>/Users/USER/Library/Logs/luxplayer.log</code>.</p>
 </li>
 </ul>
 </li>
 <li>
 <p>Load it:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>launchctl<span class="w"> </span>bootstrap<span class="w"> </span>gui/<span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="w"> </span>~/Library/LaunchAgents/io.github.luxhpa.luxplayer.plist
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>launchctl<span class="w"> </span>bootstrap<span class="w"> </span>gui/<span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="w"> </span>~/Library/LaunchAgents/io.github.luxhpa.luxplayer.plist
 </code></pre></div>
 </li>
 </ol>
 <p>The player starts at once and at every login. After a change to the file, unload it and load it again:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>launchctl<span class="w"> </span>bootout<span class="w"> </span>gui/<span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>/io.github.luxhpa.luxplayer
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>launchctl<span class="w"> </span>bootstrap<span class="w"> </span>gui/<span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="w"> </span>~/Library/LaunchAgents/io.github.luxhpa.luxplayer.plist
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>launchctl<span class="w"> </span>bootout<span class="w"> </span>gui/<span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>/io.github.luxhpa.luxplayer
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>launchctl<span class="w"> </span>bootstrap<span class="w"> </span>gui/<span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="w"> </span>~/Library/LaunchAgents/io.github.luxhpa.luxplayer.plist
 </code></pre></div>
-<p>The log is in <code>~/Library/Logs/luxplayer.log</code>, which the Console app also shows.</p>
+<p>The log is in <code>~/Library/Logs/luxplayer.log</code>, which the Console app also shows. Both services run the player as your user, which keeps its ID in <code>~/Library/Application Support/LuxPlayer</code>.</p>
 <h2 id="freebsd-rcd">FreeBSD (rc.d)<a class="headerlink" href="#freebsd-rcd" title="Permanent link">&para;</a></h2>
-<p>The package installs the script <code>luxplayer</code> and the user <code>luxplayer</code> (see <a href="../install/#install">Install and first run</a>). The script runs the player in the background as the user of <code>luxplayer_user</code>, sends its output to syslog, and starts it again 5 seconds after it stops. The service is off: write the options, then enable and start it:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sysrc<span class="w"> </span><span class="nv">luxplayer_flags</span><span class="o">=</span><span class="s2">"-w 192.168.1.10 -I office -o 1"</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sysrc<span class="w"> </span><span class="nv">luxplayer_enable</span><span class="o">=</span>YES
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>service<span class="w"> </span>luxplayer<span class="w"> </span>start
+<p>The package installs the script <code>luxplayer</code>, the user <code>luxplayer</code> and the folder <code>/var/db/luxplayer</code>, where the player keeps its ID (see <a href="../install/#install">Install and first run</a>). The script runs the player in the background as the user of <code>luxplayer_user</code>, sends its output to syslog, and starts it again 5 seconds after it stops. Enable and start it:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sysrc<span class="w"> </span><span class="nv">luxplayer_enable</span><span class="o">=</span>YES
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>service<span class="w"> </span>luxplayer<span class="w"> </span>start
 </code></pre></div>
 <p>The script reads these variables of <code>/etc/rc.conf</code>:</p>
 <table>
@@ -2506,7 +2422,7 @@
 </tr>
 <tr>
 <td><code>luxplayer_flags</code></td>
-<td>The options of the player</td>
+<td>The options of the player: <code>-w</code> names the LuxDSP server, empty finds it on the network</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2521,7 +2437,10 @@
 </tr>
 </tbody>
 </table>
-<p>After a change, <code>service luxplayer restart</code> applies it. The log goes to syslog with the tag <code>luxplayer</code>, in <code>/var/log/messages</code>.</p>
+<p>For example <code>sysrc luxplayer_flags="-w 192.168.1.10"</code>. After a change, <code>service luxplayer restart</code> applies it. The log goes to syslog with the tag <code>luxplayer</code>, in <code>/var/log/messages</code>.</p>
+<h2 id="update-from-an-earlier-release">Update from an earlier release<a class="headerlink" href="#update-from-an-earlier-release" title="Permanent link">&para;</a></h2>
+<p>The device, the volume, DSD, the rates, the buffers and the name of a player now live in LuxDSP. The options files of an existing installation stay as they are, and the player starts with them: it ignores every option it does not know, such as <code>-I</code>, <code>-o</code> or <code>-g</code>, and lists them in one warning in its log. Remove them from <code>luxplayer.env</code>, <code>luxplayer_flags</code> or the LaunchAgent, keeping only <code>-w</code>. The stdout output of the tests, <code>-o -</code>, is now <code>--stdout</code>.</p>
+<p>The updated player creates a new ID, so it appears in LuxDSP as <em>To activate</em>: activate it with its device, then set its conversion and DSP profile again. The entry of the earlier ID stays among the <a href="../../luxdsp/players/#players-not-connected">players not connected</a>, where you can delete it.</p>
 
 
 
@@ -2576,13 +2495,13 @@
         
         
           
-          <a href="../devices-and-outputs/" class="md-footer__link md-footer__link--next" aria-label="Next: Devices and outputs">
+          <a href="../other-options/" class="md-footer__link md-footer__link--next" aria-label="Next: Options and behavior">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Devices and outputs
+                Options and behavior
               </div>
             </div>
             <div class="md-footer__button md-icon">

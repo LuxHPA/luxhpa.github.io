@@ -1983,10 +1983,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#find-the-device" class="md-nav__link">
+  <a href="#first-run" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Find the device
+        First run
       </span>
     </span>
   </a>
@@ -1994,21 +1994,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bit-perfect-output" class="md-nav__link">
+  <a href="#activate-the-player-in-luxdsp" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Bit-perfect output
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#run-the-player" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Run the player
+        Activate the player in LuxDSP
       </span>
     </span>
   </a>
@@ -2121,87 +2110,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../devices-and-outputs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Devices and outputs
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../sample-rates-and-dsd/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Sample rates and DSD
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../volume/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Volume
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../other-options/" class="md-nav__link">
         
   
@@ -2209,7 +2117,7 @@
   <span class="md-ellipsis">
     
   
-  Other options and behavior
+  Options and behavior
 
     
   </span>
@@ -2345,10 +2253,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#find-the-device" class="md-nav__link">
+  <a href="#first-run" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Find the device
+        First run
       </span>
     </span>
   </a>
@@ -2356,21 +2264,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bit-perfect-output" class="md-nav__link">
+  <a href="#activate-the-player-in-luxdsp" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Bit-perfect output
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#run-the-player" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Run the player
+        Activate the player in LuxDSP
       </span>
     </span>
   </a>
@@ -2484,7 +2381,7 @@
 
 
 <h1 id="install-and-first-run">Install and first run<a class="headerlink" href="#install-and-first-run" title="Permanent link">&para;</a></h1>
-<p>LuxPlayer is a command-line program: it connects to LuxDSP and plays on one output device. It runs on Linux, macOS, FreeBSD and Windows; one LuxPlayer runs for each DAC.</p>
+<p>LuxPlayer is a command-line program: it connects to LuxDSP and plays on one output device, which you choose in LuxDSP. It runs on Linux, macOS, FreeBSD and Windows; one LuxPlayer runs for each DAC.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">FreeBSD</label><label for="__tabbed_1_4">Windows</label></div>
 <div class="tabbed-content">
@@ -2513,7 +2410,7 @@
 <div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./luxplayer-amd64.deb<span class="w">     </span><span class="c1"># Debian, Ubuntu</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>./luxplayer-x86_64.rpm<span class="w">    </span><span class="c1"># Fedora</span>
 </code></pre></div>
-<p>The package installs the player in <code>/opt/luxplayer</code> with the command <code>luxplayer</code> in <code>/usr/bin</code>, the man page (<code>man luxplayer</code>), the manual in <code>/usr/share/doc/luxplayer</code>, and the systemd service described in <a href="../start-at-boot/#linux-systemd">Start at boot</a>, which stays off until you configure it. It creates the system user <code>luxplayer</code> in the group <code>audio</code>.</p>
+<p>The package installs the player in <code>/opt/luxplayer</code> with the command <code>luxplayer</code> in <code>/usr/bin</code>, the man page (<code>man luxplayer</code>), the manual in <code>/usr/share/doc/luxplayer</code>, and the systemd service described in <a href="../start-at-boot/#linux-systemd">Start at boot</a>. It creates the system user <code>luxplayer</code> in the group <code>audio</code>, then enables and starts the service: the player looks for LuxDSP on the network at once.</p>
 </div>
 <div class="tabbed-block">
 <h4 id="with-homebrew">With Homebrew<a class="headerlink" href="#with-homebrew" title="Permanent link">&para;</a></h4>
@@ -2556,8 +2453,8 @@
 <div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>fetch<span class="w"> </span>https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pkg<span class="w"> </span>install<span class="w"> </span>./luxplayer-freebsd-x64.pkg
 </code></pre></div>
-<p>The package installs the player and its libraries in <code>/usr/local/luxplayer</code>, the command <code>luxplayer</code> in <code>/usr/local/bin</code>, the rc.d script <code>luxplayer</code> in <code>/usr/local/etc/rc.d</code>, the man page (<code>man luxplayer</code>) in <code>/usr/local/share/man/man1</code>, and the manual and the licenses in <code>/usr/local/share/doc/luxplayer</code>. It creates the user <code>luxplayer</code>, which runs the service described in <a href="../start-at-boot/#freebsd-rcd">Start at boot</a>; the service stays off until you configure it.</p>
-<p>To update, install the new package the same way, then <code>service luxplayer restart</code>. To remove it, <code>pkg delete luxplayer</code>: it stops the service and keeps the user <code>luxplayer</code>.</p>
+<p>The package installs the player and its libraries in <code>/usr/local/luxplayer</code>, the command <code>luxplayer</code> in <code>/usr/local/bin</code>, the rc.d script <code>luxplayer</code> in <code>/usr/local/etc/rc.d</code>, the man page (<code>man luxplayer</code>) in <code>/usr/local/share/man/man1</code>, and the manual and the licenses in <code>/usr/local/share/doc/luxplayer</code>. It creates the user <code>luxplayer</code>, which runs the service described in <a href="../start-at-boot/#freebsd-rcd">Start at boot</a>, and the folder <code>/var/db/luxplayer</code> of the player ID.</p>
+<p>To update, install the new package the same way, then <code>service luxplayer restart</code>. To remove it, <code>pkg delete luxplayer</code>: it stops the service and keeps the user <code>luxplayer</code> and <code>/var/db/luxplayer</code>, so a new installation is the same player.</p>
 </div>
 <div class="tabbed-block">
 <table>
@@ -2584,95 +2481,22 @@
 </div>
 </div>
 <p>The archives of macOS and Windows also hold the manual, <code>doc/luxplayer.pdf</code>, and the licenses.</p>
-<h2 id="find-the-device">Find the device<a class="headerlink" href="#find-the-device" title="Permanent link">&para;</a></h2>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>luxplayer<span class="w"> </span>-l
+<h2 id="first-run">First run<a class="headerlink" href="#first-run" title="Permanent link">&para;</a></h2>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>luxplayer
 </code></pre></div>
-<p>From the archives, the command is the path of the player, such as <code>/usr/local/luxplayer/luxplayer -l</code> on macOS or <code>.\luxplayer.exe -l</code> on Windows. <code>-l</code> lists the output devices, numbered, with name and backend. The number, the name or the ID of a device selects it with <code>-o</code>. The details are in <a href="../devices-and-outputs/">Devices and outputs</a>.</p>
-<h2 id="bit-perfect-output">Bit-perfect output<a class="headerlink" href="#bit-perfect-output" title="Permanent link">&para;</a></h2>
-<p>The samples reach the DAC unchanged with <code>-g hardware</code> or <code>-g fixed</code>; the default, <code>-g software</code>, scales them (see <a href="../volume/">Volume</a>). The system also has to hand the device to the player alone:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">macOS</label><label for="__tabbed_2_3">FreeBSD</label><label for="__tabbed_2_4">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>Choose a PCM that opens the hardware directly, such as <code>hw:CARD=DAC,DEV=0</code>, and take it in exclusive access with <code>-a :::::1</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>livingroom<span class="w"> </span>-o<span class="w"> </span>hw:CARD<span class="o">=</span>DAC,DEV<span class="o">=</span><span class="m">0</span><span class="w"> </span>-a<span class="w"> </span>:::::1<span class="w"> </span>-g<span class="w"> </span>fixed
+<p>From the archives, the command is the path of the player, such as <code>/usr/local/luxplayer/luxplayer</code> on macOS or <code>.\luxplayer.exe</code> on Windows. The player looks for LuxDSP on the home network and connects to it; with several LuxDSP servers on the network, or one the search does not reach, <code>-w</code> gives its address:</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<p><code>-a 1</code> takes the device in exclusive access (hog mode): the player holds it alone.</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/usr/local/luxplayer/luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>studio<span class="w"> </span>-o<span class="w"> </span><span class="m">2</span><span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-g<span class="w"> </span>fixed
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<p>FreeBSD mixes and converts the sound of every card unless two sysctl settings of the card turn that off: <code>dev.pcm.N.bitperfect=1</code> and <code>dev.pcm.N.play.vchans=0</code>, where <code>N</code> is the unit of the DAC.</p>
+<p>At its first start the player creates its ID, which it keeps on disk: LuxDSP knows the player by it. See <a href="../other-options/#player-id">Options and behavior</a>.</p>
+<h2 id="activate-the-player-in-luxdsp">Activate the player in LuxDSP<a class="headerlink" href="#activate-the-player-in-luxdsp" title="Permanent link">&para;</a></h2>
+<p>The new player appears in <a href="../../luxdsp/players/">Players</a> of the admin as <em>To activate</em>, under the host name of its computer. It opens no device until you activate it:</p>
 <ol>
-<li>
-<p>Find <code>N</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cat<span class="w"> </span>/dev/sndstat
-</code></pre></div>
-<p>Each card is a line <code>pcmN: &lt;name&gt; …</code>: <code>N</code> is the number after <code>pcm</code> on the line of the DAC, for example <code>1</code> in <code>pcm1:</code>. The device of the DAC is <code>/dev/dspN</code>, the ID <code>luxplayer -l</code> shows next to it.</p>
-</li>
-<li>
-<p>With the player stopped, set the two values (the card takes them only while nothing plays on it):</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sysctl<span class="w"> </span>dev.pcm.1.bitperfect<span class="o">=</span><span class="m">1</span><span class="w"> </span>dev.pcm.1.play.vchans<span class="o">=</span><span class="m">0</span>
-</code></pre></div>
-</li>
-<li>
-<p>To set them at every boot, add them to <code>/etc/sysctl.conf</code>; they apply to the DAC connected at boot:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>dev.pcm.1.bitperfect<span class="o">=</span><span class="m">1</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>dev.pcm.1.play.vchans<span class="o">=</span><span class="m">0</span>
-</code></pre></div>
-</li>
-<li>
-<p>Start the player on the DAC with exclusive access, <code>-a ::1</code>, and <code>-o</code> with the number <code>luxplayer -l</code> gives to <code>/dev/dsp1</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>office<span class="w"> </span>-o<span class="w"> </span><span class="m">1</span><span class="w"> </span>-a<span class="w"> </span>::1<span class="w"> </span>-g<span class="w"> </span>fixed
-</code></pre></div>
-<p>Without the two settings the player does not play the device and reports "OSS: exclusive access and DoP require sysctl dev.pcm.1.bitperfect=1 and dev.pcm.1.play.vchans=0".</p>
-</li>
+<li>Click <strong>Activate</strong> on its card.</li>
+<li>In the <strong>Device</strong> section, give the player a <strong>Name</strong> and choose the <strong>Device</strong>, then the volume, DSD and rates the device offers (see <a href="../../luxdsp/output/#device">Output</a>).</li>
+<li>Click <strong>Activate</strong>.</li>
 </ol>
-<p><code>sysctl dev.pcm.1.bitperfect dev.pcm.1.play.vchans</code> shows the values in force, <code>1</code> and <code>0</code>.</p>
-</div>
-<div class="tabbed-block">
-<p>With WASAPI, <code>-a :1</code> takes the device in exclusive access; without it the sound goes through the Windows mixer.</p>
-<div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">.\</span><span class="n">luxplayer</span><span class="p">.</span><span class="n">exe</span> <span class="n">-w</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">10</span> <span class="n">-I</span> <span class="n">desk</span> <span class="n">-o</span> <span class="n">wasapi</span><span class="p">:</span><span class="n">3</span> <span class="n">-a</span> <span class="p">:</span><span class="n">1</span> <span class="n">-g</span> <span class="n">fixed</span>
-</code></pre></div>
-<p>With ASIO the player plays through the ASIO driver of the DAC; its <code>-a</code> sets only the latency.</p>
-</div>
-</div>
-</div>
-<p>While the player plays, <strong>Details</strong> of <strong>Device</strong> in <a href="../../luxdsp/signal-path/">Signal path</a> shows the access, exclusive or shared. The output parameters of each system are in <a href="../devices-and-outputs/#output-parameters">Devices and outputs</a>.</p>
-<h2 id="run-the-player">Run the player<a class="headerlink" href="#run-the-player" title="Permanent link">&para;</a></h2>
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span>&lt;host&gt;<span class="w"> </span>-I<span class="w"> </span>&lt;id&gt;<span class="w"> </span>-o<span class="w"> </span>&lt;device&gt;
-</code></pre></div>
-<ul>
-<li><strong><code>-w &lt;host&gt;</code></strong> is the address of LuxDSP, its name or IP address. The player connects to port 8790; <code>-w &lt;host&gt;:&lt;port&gt;</code> gives another one.</li>
-<li><strong><code>-I &lt;id&gt;</code></strong> is the ID of the player: 1 to 128 characters among letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. LuxDSP keeps the output and the DSP profile of each player under its ID, so the same ID finds the same settings at every start.</li>
-<li><strong><code>-o &lt;device&gt;</code></strong> is the output device, from <code>-l</code>. Without it the player plays on the default device of the system.</li>
-</ul>
-<p><code>-n &lt;name&gt;</code> gives the player the name it shows in the admin and in the music server; without it the name is the ID.</p>
-<p>To play DSD, start it with <code>-D :native</code> (or <code>-D :dop</code>) and <code>-g fixed</code>: see <a href="../sample-rates-and-dsd/#play-dsd">Play DSD</a>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">macOS</label><label for="__tabbed_3_3">FreeBSD</label><label for="__tabbed_3_4">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>livingroom<span class="w"> </span>-n<span class="w"> </span><span class="s2">"Living room"</span><span class="w"> </span>-o<span class="w"> </span>hw:CARD<span class="o">=</span>DAC,DEV<span class="o">=</span><span class="m">0</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>/usr/local/luxplayer/luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>studio<span class="w"> </span>-n<span class="w"> </span>Studio<span class="w"> </span>-o<span class="w"> </span><span class="m">2</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>luxplayer<span class="w"> </span>-w<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span>-I<span class="w"> </span>office<span class="w"> </span>-n<span class="w"> </span>Office<span class="w"> </span>-o<span class="w"> </span><span class="m">1</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">.\</span><span class="n">luxplayer</span><span class="p">.</span><span class="n">exe</span> <span class="n">-w</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">10</span> <span class="n">-I</span> <span class="n">desk</span> <span class="n">-n</span> <span class="n">Desk</span> <span class="n">-o</span> <span class="n">wasapi</span><span class="p">:</span><span class="n">3</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-<p>The player appears in <a href="../../luxdsp/players/">Players</a> of the admin, where it takes its output and DSP profile, and in the music server, which drives the playback. It runs until Ctrl+C, and reconnects on its own when LuxDSP restarts.</p>
-<p>The other options are in the LuxPlayer guide: <a href="../devices-and-outputs/">Devices and outputs</a>, <a href="../sample-rates-and-dsd/">Sample rates and DSD</a>, <a href="../volume/">Volume</a> and <a href="../other-options/">Other options and behavior</a>. <code>luxplayer -h</code> prints the options of the platform.</p>
-<p>To start the player with the computer, see <a href="../start-at-boot/">Start at boot</a>.</p>
+<p>The player opens the device and appears in the music server under the name you gave, and the <strong>Conversion</strong> section of the <a href="../../luxdsp/output/">Output</a> dialog turns on. LuxDSP keeps the configuration and sends it to the player at every connection, so the player starts on the same device after a restart.</p>
+<p>The player runs until Ctrl+C, and reconnects on its own when LuxDSP restarts. To start it with the computer, see <a href="../start-at-boot/">Start at boot</a>.</p>
 
 
 

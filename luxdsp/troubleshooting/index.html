@@ -2018,87 +2018,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../luxplayer/devices-and-outputs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Devices and outputs
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../luxplayer/sample-rates-and-dsd/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Sample rates and DSD
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../luxplayer/volume/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Volume
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../luxplayer/other-options/" class="md-nav__link">
         
   
@@ -2106,7 +2025,7 @@
   <span class="md-ellipsis">
     
   
-  Other options and behavior
+  Options and behavior
 
     
   </span>
@@ -2306,12 +2225,32 @@
 </thead>
 <tbody>
 <tr>
+<td><em>To activate</em></td>
+<td>A new LuxPlayer waits for its device: <strong>Activate</strong> opens <a href="../output/#activate-a-player">Output</a>, where you choose it.</td>
+</tr>
+<tr>
+<td><em>To configure · device not found</em></td>
+<td>Switch the DAC on or connect it: the player finds it again within 5 seconds and comes back on its own. To play on another device, choose it in <strong>Open Output</strong>; see <a href="../output/#device-not-found">Device not found</a>.</td>
+</tr>
+<tr>
+<td><em>To configure · the player does not have this output</em></td>
+<td>The LuxPlayer program lacks the backend of the saved device, for example a build without ASIO. Choose another device in <strong>Open Output</strong>.</td>
+</tr>
+<tr>
+<td><em>To configure · the volume control is missing</em></td>
+<td>The control saved in <strong>Volume control</strong> is gone. Choose another control, or another volume, in <strong>Open Output</strong>.</td>
+</tr>
+<tr>
+<td>"The player cannot open this device.", under <strong>Device</strong> in <a href="../output/#device">Output</a></td>
+<td>Another application holds the device alone, or the device does not work. Close that application, or check the device, and choose it again.</td>
+</tr>
+<tr>
 <td>"The configured output does not fit the formats the player declares: the player does not play." followed by the reasons</td>
-<td>Open <strong>Output</strong> and choose values the player accepts. This happens when the player restarts with other options, for example other rates or without DSD.</td>
+<td>Open <strong>Output</strong> and choose values the player accepts. This happens when the device or its settings change, for example other rates or no DSD.</td>
 </tr>
 <tr>
 <td>"Bit-perfect: the player does not accept the source (…)"</td>
-<td>The player declares no format that holds the source as it is. Turn <strong>Bit-perfect</strong> off in <a href="../output/#bit-perfect">Output</a>, or start the player with the rates of the source.</td>
+<td>The player declares no format that holds the source as it is. Turn <strong>Bit-perfect</strong> off in <a href="../output/#bit-perfect">Output</a>, or offer the rates of the source in the <a href="../output/#sample-rates">Sample rates</a> of the device.</td>
 </tr>
 <tr>
 <td>"Bit-perfect excludes the DSP profile: remove the profile from the player or turn bit-perfect off."</td>
