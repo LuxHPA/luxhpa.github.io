@@ -6,7 +6,13 @@ On Linux, macOS and FreeBSD the system can start LuxPlayer and start it again wh
 
 The unit `luxplayer.service` runs `/opt/luxplayer/luxplayer` as the user `luxplayer`, in the group `audio` of the sound devices. It starts after the network, starts the player again 5 seconds after it stops, and allows the real-time priority set in LuxDSP. The player keeps its ID in `/var/lib/luxplayer`.
 
-The deb and rpm packages enable and start the service at installation; an update restarts it when it runs. The options go in the variable `LUXPLAYER_OPTIONS` of `/etc/luxplayer/luxplayer.env`, which the package installs with the line commented out:
+The deb and rpm packages enable and start the service at installation; an update restarts it when it runs. The service needs options only to give the address of LuxDSP with `-w`. They go in the variable `LUXPLAYER_OPTIONS` of `/etc/luxplayer/luxplayer.env`, which you create from the example of the package:
+
+```sh
+sudo cp /usr/share/doc/luxplayer/luxplayer.env.example /etc/luxplayer/luxplayer.env
+```
+
+Then set the line, without the `#`:
 
 ```sh
 LUXPLAYER_OPTIONS=-w 192.168.1.10
