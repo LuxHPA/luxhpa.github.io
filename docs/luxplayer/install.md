@@ -96,10 +96,10 @@ At its first start the player creates its ID, which it keeps on disk: LuxDSP kno
 
 The new player appears in [Players](../luxdsp/players.md) of the admin as *To activate*, under the host name of its computer. It opens no device until you activate it:
 
-1. Open **Output** on its card.
-2. In the **Device** section, give the player a name and choose the device, then the volume, DSD and rates the device offers (see [Output](../luxdsp/output.md#device)).
-3. Activate it with the button of the section.
+1. Click **Activate** on its card.
+2. In the **Device** section, give the player a **Name** and choose the **Device**, then the volume, DSD and rates the device offers (see [Output](../luxdsp/output.md#device)).
+3. Click **Activate**.
 
-The player opens the device and appears in the music server under the name you gave, and the conversion of the [Output](../luxdsp/output.md) dialog turns on. LuxDSP keeps the configuration and sends it to the player at every connection, so the player starts on the same device after a restart.
+The player opens the device and appears in the music server under the name you gave, and the **Conversion** section of the [Output](../luxdsp/output.md) dialog turns on. LuxDSP keeps the configuration and sends it to the player at every connection, so the player starts on the same device after a restart.
 
 The player runs until Ctrl+C, and reconnects on its own when LuxDSP restarts. To start it with the computer, see [Start at boot](start-at-boot.md).

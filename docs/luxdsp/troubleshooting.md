@@ -4,6 +4,11 @@ A [player card](players.md#the-player-card) lists what keeps the player from pla
 
 | Message | What to do |
 |---|---|
+| *To activate* | A new LuxPlayer waits for its device: **Activate** opens [Output](output.md#activate-a-player), where you choose it. |
+| *To configure · device not found* | Switch the DAC on or connect it: the player finds it again within 5 seconds and comes back on its own. To play on another device, choose it in **Open Output**; see [Device not found](output.md#device-not-found). |
+| *To configure · the player does not have this output* | The LuxPlayer program lacks the backend of the saved device, for example a build without ASIO. Choose another device in **Open Output**. |
+| *To configure · the volume control is missing* | The control saved in **Volume control** is gone. Choose another control, or another volume, in **Open Output**. |
+| "The player cannot open this device.", under **Device** in [Output](output.md#device) | Another application holds the device alone, or the device does not work. Close that application, or check the device, and choose it again. |
 | "The configured output does not fit the formats the player declares: the player does not play." followed by the reasons | Open **Output** and choose values the player accepts. This happens when the device or its settings change, for example other rates or no DSD. |
 | "Bit-perfect: the player does not accept the source (…)" | The player declares no format that holds the source as it is. Turn **Bit-perfect** off in [Output](output.md#bit-perfect), or offer the rates of the source in the [Sample rates](output.md#sample-rates) of the device. |
 | "Bit-perfect excludes the DSP profile: remove the profile from the player or turn bit-perfect off." | Choose **No profile**, or turn **Bit-perfect** off. |

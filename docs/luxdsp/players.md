@@ -2,7 +2,7 @@
 
 The **Players** page shows every player connected to LuxDSP and follows it live: what it plays, in which format, with which DSP profile. Below the connected players come the players LuxDSP refused for their protocol version and the players it knows that are offline.
 
-![The Players page with a player that plays, a stopped one and an offline one](../assets/screenshots/luxdsp-players.png)
+![The Players page with a player that plays, a stopped one, one whose DAC is missing and an offline one](../assets/screenshots/luxdsp-players.png)
 
 ## The player card
 
@@ -19,11 +19,11 @@ The three icons at the end of the title row are the actions of the card:
 - **Output** opens the [output configuration](output.md) of the player.
 - **Information** opens the [player information](#player-information).
 
-A LuxPlayer waiting for its device shows its state on the card:
+A LuxPlayer waiting for its device shows its state on the card, with the action that opens its [Output](output.md):
 
-- *To activate*: a new player, connected and without a device. **Output** opens the dialog where you activate it.
+- *To activate*: a new player, connected and without a device. **Activate** opens the dialog where you activate it.
 - *To configure · device not found*: the saved device is missing, for example a DAC switched off. The player comes back on its own when the device returns; see [Device not found](output.md#device-not-found).
-- *To configure* with the message of the player: the player refused the saved configuration as it started. **Output** opens the dialog where you change it.
+- *To configure* with the reason, for example *To configure · the volume control is missing*: the player refused the saved configuration as it started. **Open Output** opens the dialog where you change it.
 
 These players stay out of the music server, and **Path** and **DSP profile** stay off until the player is active.
 
@@ -62,7 +62,7 @@ A card lists what keeps the player from playing, the most important first; the f
 
 ## Players not connected
 
-**Players not connected** lists the players LuxDSP has registered that are offline, each with the profile assigned to it.
+**Players not connected** lists the players LuxDSP has registered that are offline, each with the profile assigned to it, or with its state while it waits for a device. **Output** on the row of a LuxPlayer shows its saved configuration read-only.
 
 To remove one, choose **Delete** at the end of its row and confirm. The player is removed with its name, its assigned profile and its output configuration; a LuxPlayer that connects again shows as *To activate*, and LuxDroid as a new player. A connected player cannot be deleted.
 
