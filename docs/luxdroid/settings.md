@@ -8,7 +8,7 @@ The pages **LuxDSP** and **Output** are also the two pages of the first start; s
 
 ## Phone player
 
-The switch turns the player of the phone on and off; turned off, it stays off until you turn it on or the app starts again. While the player waits for the access to a USB DAC, **Request access** takes the place of the switch: tap it and accept the request of Android.
+The switch turns the player of the phone on and off; turned off, it stays off until you turn it on or the app starts again, or, with a [Controlled player](#controlled-player) chosen, until you turn it on. While the player waits for the access to a USB DAC, **Request access** takes the place of the switch: tap it and accept the request of Android.
 
 | State | Meaning |
 |---|---|
@@ -20,6 +20,10 @@ The switch turns the player of the phone on and off; turned off, it stays off un
 | *Stopped* | The player is off. |
 | *LuxDSP not reachable* | The player runs and does not reach LuxDSP at the address of **Source**. |
 | *Playing*, *Paused*, *Idle* | The player is connected; the music server plays, is paused, or is stopped. |
+
+### Controlled player
+
+With **Phone player** off, the field **Controlled player** appears under it: open it and choose, from the LuxDSP players the music server lists, the player the app controls in place of the phone. Home, the music tabs, the player, the queue, the volume and the signal path then follow that player while the app is open. The choice stays when the app starts again, and the player of the phone stays off. Turning **Phone player** on clears it, and the app controls the phone again. Without a choice, the app works as with the player of the phone off. While the player chosen does not appear on the music server, Home says so with its name.
 
 ## Source
 

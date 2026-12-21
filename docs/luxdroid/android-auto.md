@@ -38,7 +38,7 @@ The car shows the library in four tabs:
 - A voice request plays the first match of what the car understood: a track, an album or an artist. When the car understood none of them, it plays the first match of the search. A request with nothing to search, such as "play music", goes on with the queue.
 - The playback controls are play, pause, next, previous, seek within the track and the queue, as the music server offers them, plus **Shuffle**, **Repeat** and, for a track that can be one, **Favorite**. Stop pauses.
 
-The player of the phone starts on the first command of the car, as play, an item of the lists or a search, also when it was turned off in [Settings → Phone player](settings.md#phone-player), and plays once the music server lists it.
+The player of the phone starts on the first command of the car, as play, an item of the lists or a search, also when it was turned off in [Settings → Phone player](settings.md#phone-player), and plays once the music server lists it. In the car the app controls the phone also when a [Controlled player](settings.md#controlled-player) is chosen.
 
 ## Output
 
