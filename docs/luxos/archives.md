@@ -68,7 +68,7 @@ With **Health** on **Failing**, or **Reallocated sectors** that grow, [replace t
 
 [![An archive not protected, with a disk removed and Replace next to it](../assets/screenshots/luxos-archives-degraded.png)](../assets/screenshots/luxos-archives-degraded.png)
 
-The new disk must be as large as the failed one or larger, and **is erased**.
+The new disk must be at least as large as the failed one.
 
 1. On the page of the archive note the serial number of the failed disk.
 2. Shut down the PC, take out the disk with that serial number and fit the new one.
@@ -89,7 +89,7 @@ Keep the PC on until the archive reads **Protected**. The music goes on playing.
 
 ## Add a disk
 
-With parity the space grows; with a **Mirror** one more disk can fail. The disk must be as large as the largest of the archive or larger, **is erased**, and stays in the archive for good.
+With parity the space grows; with a **Mirror** one more disk can fail. The new disk must be at least as large as the largest one in the archive. It cannot be removed later.
 
 1. Shut down the PC, connect the disk and start the PC.
 2. On the page of the archive choose **Add disk**.
