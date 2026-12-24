@@ -32,7 +32,7 @@ The limits:
 |---|---|
 | File size | 1 byte to 32 MiB |
 | Channels | 1, 2 or 4; a file with another count is refused with "The file must have 1, 2 or 4 channels." |
-| Length | up to 262,144 taps per channel in a file |
+| Length | up to 8,388,608 taps per channel |
 | Coefficients | numbers with an absolute value of at most 1,000,000 |
 | Rate | 8,000 to 768,000 Hz |
 
