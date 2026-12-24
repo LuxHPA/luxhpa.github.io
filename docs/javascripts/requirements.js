@@ -23,16 +23,17 @@
       // and 80%, up to 90-95% for archives https://www.truenas.com/blog/zfs-80-percent-rule/
       planned: 0.8,
       limit: 0.9,
-      // Estimate: share of an attached disk (ext4, NTFS, exFAT) that takes music
+      // Estimate: share of the system disk (ext4) that takes music
       plainShare: 0.95
     },
 
-    // Lux OS: panel/LuxOs.Panel/Storage/ArchiveMode.cs. parity: the disks of parity, none when every disk holds a copy
+    // Lux OS: panel/LuxOs.Panel/Storage/ArchiveMode.cs, from the fewest disks. parity: the disks of parity, none when
+    // every disk holds a copy; failures: the disks that can fail
     modes: {
-      mirror: { name: "Mirror", min: 2, max: 2, parity: 0 },
-      raidz1: { name: "Single parity", min: 3, max: 12, parity: 1 },
-      raidz2: { name: "Double parity", min: 4, max: 12, parity: 2 },
-      single: { name: "Single disk", min: 1, max: 1, parity: 0 }
+      single: { name: "Single disk", min: 1, max: 1, parity: 0, failures: 0 },
+      mirror: { name: "Mirror", min: 2, max: 2, parity: 0, failures: 1 },
+      raidz1: { name: "Single parity", min: 3, max: 12, parity: 1, failures: 1 },
+      raidz2: { name: "Double parity", min: 4, max: 12, parity: 2, failures: 2 }
     },
 
     // GB
@@ -145,15 +146,9 @@
 
   // ---------------------------------------------------------------- choices
 
-  var PLACES = Object.assign(names(DATA.modes), { disk: "Attached disk", share: "NAS", system: "System disk" });
+  // Lux OS: the choices of the Music step of the first setup. Only a new archive uses ZFS
+  var PLACES = { archive: "New archive", disks: "Disks as they are", system: "System disk", share: "NAS" };
   var OUTPUTS = { none: "Bit-perfect", pcm: "PCM", fir: "PCM, long FIR", dsd64: "DSD64", dsd128: "DSD128", dsd256: "DSD256", dsd512: "DSD512" };
-
-  /** Options of a list as an object of names, from an object of entries with a name */
-  function names(entries) {
-    var result = {};
-    Object.keys(entries).forEach(function (key) { result[key] = entries[key].name; });
-    return result;
-  }
 
   /** The choices: default, and the options or the range that a value must respect */
   var FIELDS = {
@@ -161,7 +156,8 @@
     player: { value: "yes", options: { yes: "LuxPlayer", no: "No" } },
     server: { value: "lms", options: { lms: "LMS", roon: "Roon Server", none: "None" } },
     amount: { value: 2, min: 0, max: DATA.music.maxTb },
-    place: { value: "mirror", options: PLACES },
+    place: { value: "archive", options: PLACES },
+    failures: { value: 1, options: { 0: "0", 1: "1", 2: "2" } },
     players: { value: 1, options: { 1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6" } },
     processing: { value: "pcm", options: OUTPUTS },
     engine: { value: "cpu", options: { cpu: "Processor", gpu: "Graphics card" } }
@@ -253,6 +249,11 @@
       if (size && (size <= preferred.tb || disks >= Math.min(preferred.disks, spec.max))) return { disks: disks, size: size };
     }
     return null;
+  }
+
+  /** The mode with the fewest disks that holds the music while some disks fail, or null */
+  function modeFor(failures, tb) {
+    return Object.keys(DATA.modes).filter(function (mode) { return DATA.modes[mode].failures === failures && propose(mode, tb); })[0] || null;
   }
 
   /** The archive of some choices: the disks proposed, of a size for the minimum and one for the recommended */
@@ -358,24 +359,17 @@
       engine: state.processing === "none" ? "cpu" : state.engine,
       players: services.dsp ? Number(state.players) : 1
     };
-    if (DATA.modes[c.place]) {
-      // A library too large for the mode goes to Double parity
-      if (!propose(c.place, tb)) c.place = "raidz2";
-      c.archive = computeArchive(c.place, tb);
+    if (c.place === "archive") {
+      // A library too large for the disks that can fail goes to one more
+      c.failures = Number(state.failures);
+      while (!modeFor(c.failures, tb)) c.failures++;
+      c.archive = computeArchive(modeFor(c.failures, tb), tb);
     }
     c.ram = computeRam(c);
     c.cpu = computeCpu(c);
     c.systemDisk = computeSystemDisk(c);
-    c.attached = c.place === "disk" ? attached(tb) : null;
     c.network = computeNetwork(c);
     return c;
-  }
-
-  /** The attached disks that hold some TB */
-  function attached(tb) {
-    var sizes = DATA.disks.sizes, largest = sizes[sizes.length - 1] * DATA.disks.plainShare;
-    var disks = Math.max(1, Math.ceil(tb / largest));
-    return { disks: disks, size: fit(sizes, tb / disks / DATA.disks.plainShare) };
   }
 
   // ------------------------------------------------------- numbers and words
@@ -404,11 +398,8 @@
     if (disk.rec) recDisk.detail = "SSD";
     row("system", "System disk", systemSize(disk.min), recDisk);
     if (c.archive) {
-      var a = c.archive;
-      row("disks", "Music disks", { value: diskText(a.disks, a.min), detail: "CMR" }, { value: diskText(a.disks, a.rec), detail: "CMR" });
-    } else if (c.attached) {
-      var one = { value: diskText(c.attached.disks, c.attached.size) };
-      row("disks", "Music disks", one, one);
+      var a = c.archive, mode = DATA.modes[a.mode].name;
+      row("disks", "Music disks", { value: diskText(a.disks, a.min), detail: mode }, { value: diskText(a.disks, a.rec), detail: mode });
     }
 
     if (c.services.dsp) {
@@ -427,7 +418,7 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
-      DATA: DATA, FIELDS: FIELDS, normalize: normalize, toHash: toHash, fromHash: fromHash, usable: usable, propose: propose,
+      DATA: DATA, FIELDS: FIELDS, normalize: normalize, toHash: toHash, fromHash: fromHash, usable: usable, modeFor: modeFor,
       compute: compute, describe: describe
     };
     return;
@@ -477,10 +468,10 @@
         return el("label", {}, [input, el("span", {}, [el("b", {}, [field.options[option]])])]);
       }));
       controls[key] = function (c) {
-        var current = String(key === "place" && c.place || state[key]);
-        Object.keys(inputs).forEach(function (option) { 
+        var current = String(key === "failures" && c.archive ? c.failures : state[key]);
+        Object.keys(inputs).forEach(function (option) {
           inputs[option].checked = option === current;
-          if (key === "place" && DATA.modes[option]) inputs[option].disabled = !propose(option, c.tb);
+          if (key === "failures") inputs[option].disabled = !modeFor(Number(option), c.tb);
         });
       };
       return el("fieldset", { class: "lux-req-field" }, [el("legend", {}, [label]), list]);
@@ -551,7 +542,8 @@
       ]),
       when(hasServer, group("The music", [
         number("amount", "Size", "TB"),
-        radios("place", "Kept on")
+        radios("place", "Kept on"),
+        when(function (c) { return c.place === "archive"; }, radios("failures", "Disks that can fail"))
       ])),
       when(hasDsp, group("The sound", [
         el("div", { class: "lux-req-row" }, [

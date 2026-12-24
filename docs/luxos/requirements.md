@@ -16,7 +16,7 @@ hide:
 - System disk of 32 GB or more, for Lux OS alone
 - A free USB port for the installation stick
 
-## Music disks
+## Disks of an archive
 
 - CMR disks of equal size
 - SATA, NVMe or an HBA; a RAID controller in HBA or IT mode
