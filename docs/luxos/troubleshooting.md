@@ -7,7 +7,7 @@ Find the symptom, then follow the link to the procedure. Two places tell most of
 | What happens | What to do |
 |---|---|
 | The PC does not start from the stick | Choose the stick in the boot menu of the PC and turn Secure Boot off: [Start from the stick](install.md#start-from-the-stick) |
-| *Network not connected* | Connect the network cable and wait for the address. Without a cable, write the Wi-Fi network on the stick: [Network file](installation-stick.md#network-file) |
+| *Network not connected* | Connect the Ethernet cable and wait for the address. Without Ethernet, write the Wi-Fi network on the stick: [Network file](installation-stick.md#network-file) |
 | *network.txt, line …* | That line of the file is wrong; the message says how to write it. Nothing was erased. Correct it on a computer: [Network file](installation-stick.md#network-file) |
 | *No disks*, or a disk is missing | Check its cables. If the disks are behind a RAID controller, set it to HBA or IT mode: [Music disks](requirements.md#music-disks) |
 | *Smaller than …* on a disk | It is too small for the system: [System disk](requirements.md#system-disk) |
@@ -25,7 +25,7 @@ First look at the [screen of the PC](console.md): it shows the name and the IP a
 | `lux.local` does not open | After the first setup the name is the one you chose, such as `lux-living-room.local` |
 | The name does not open, on Windows or Android above all | Use the IP address, such as `http://192.168.1.50`. Names ending in `.local` do not work on every device or network |
 | The browser warns, or looks for an `https` page | Type the address with `http://` in front |
-| The screen of the PC shows no address | Check the cable and the router. If you had set an address by hand, choose **Reset Ethernet to DHCP** in the [recovery menu](console.md#recovery-menu) |
+| The screen of the PC shows no address | Check the Ethernet cable and the router. If you had set an address by hand, choose **Reset Ethernet to DHCP** in the [recovery menu](console.md#recovery-menu) |
 | The address is right and nothing opens | The computer or the phone must be on the same network as the appliance: guest Wi-Fi and VPNs keep them apart |
 | *Connection to Lux OS lost* | The PC is off, restarting or without network. The page comes back by itself; otherwise reload it |
 

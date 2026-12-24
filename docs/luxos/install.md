@@ -5,7 +5,7 @@ The PC starts from the [installation stick](installation-stick.md), and you inst
 !!! warning
     The installation erases the whole disk you choose, with every system and file on it. Copy elsewhere what you want to keep. The other disks stay untouched.
 
-You need the stick, a network cable or a [network file](installation-stick.md#network-file) with the Wi-Fi, and a computer or phone on the same network.
+You need the stick, an Ethernet cable or a [network file](installation-stick.md#network-file) with the Wi-Fi, and a computer or phone on the same network.
 
 ## Prepare the firmware
 
@@ -18,7 +18,7 @@ On a PC with Windows 11 the firmware also opens from **Settings > System > Recov
 
 ## Start from the stick
 
-1. With the PC off, plug in the stick and the network cable.
+1. With the PC off, plug in the stick and the Ethernet cable.
 2. Switch the PC on and press the key of the boot menu repeatedly: usually **F12**, **F11**, **F8**, **F9** or **Esc**, depending on the maker. The manual of the PC or of the motherboard has the right one.
 3. Choose the stick. When it appears twice, choose the entry with *UEFI*. The stick starts by itself, and in a minute or so the screen shows the addresses of the installation page.
 4. On another device of the same network open `http://lux.local`, or the address with numbers.
@@ -32,7 +32,7 @@ On a PC with Windows 11 the firmware also opens from **Settings > System > Recov
 | The PC starts its old system | Repeat with the key of the boot menu, or put the USB stick first in the boot order of the firmware |
 | A message about Secure Boot, or a stick refused as unauthorised | Turn **Secure Boot** off |
 | The stick is missing from the boot menu | Try another USB port, then [write the stick again](installation-stick.md#3-write-the-stick) |
-| **Network not connected** | Check the cable and the router: the addresses appear a few seconds after the connection. With Wi-Fi check name and password in the [network file](installation-stick.md#network-file) |
+| **Network not connected** | Check the Ethernet cable and the router: the addresses appear a few seconds after the connection. With Wi-Fi check name and password in the [network file](installation-stick.md#network-file) |
 | `network.txt, line …` | Correct [that line of the file](installation-stick.md#when-the-file-has-a-mistake) and start again |
 | `lux.local` does not open | Use the address with numbers, with `http://` in front. Check that the device is on the home network: a guest Wi-Fi or a VPN keeps it apart |
 

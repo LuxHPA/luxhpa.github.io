@@ -41,7 +41,7 @@ Webserver comes with every layout. The players in the rooms can be other PCs wit
 ## Where to start
 
 1. [Requirements](requirements.md): choose what you want to run, and read what the PC needs.
-2. [Installation stick](installation-stick.md): download Lux OS and write it to a USB stick, with the Wi-Fi network when there is no cable.
+2. [Installation stick](installation-stick.md): download Lux OS and write it to a USB stick, with the Wi-Fi network when there is no Ethernet.
 3. [Install](install.md): start the PC from the stick and install. On Proxmox VE or VirtualBox, follow [Virtual machine](virtual-machine.md).
 4. [First setup](first-setup.md): name, network, layout, music and services, in one page.
 5. [First listening](listen.md): from the finished setup to the first album.

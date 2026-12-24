@@ -12,7 +12,7 @@ It shows the name of the appliance and the address of each service, by name and 
 
 Screen and keyboard can be connected and removed at any time.
 
-**Network not connected** means that the appliance has no address: check the cable and the router, or the Wi-Fi, then [configure the network](#configure-the-network). The addresses come back by themselves.
+**Network not connected** means that the appliance has no address: check the Ethernet cable and the router, or the Wi-Fi, then [configure the network](#configure-the-network). The addresses come back by themselves.
 
 ![The screen without a network](../assets/screenshots/luxos-console-no-network.png)
 
@@ -27,7 +27,7 @@ Screen and keyboard can be connected and removed at any time.
 | Item | What it does |
 |---|---|
 | **Configure network** | Opens the network tool, for a fixed address or for the Wi-Fi: see [below](#configure-the-network) |
-| **Reset Ethernet to DHCP** | Brings the cable back to an automatic address |
+| **Reset Ethernet to DHCP** | Brings Ethernet back to an automatic address |
 | **Show addresses** | Shows the name and the address of each network card |
 | **Restart Docker** | Restarts what the services run on. The music stops, and the services come back in less than a minute |
 | **Enable SSH** | Turns the access by SSH on: see [below](#enable-ssh) |
@@ -47,7 +47,7 @@ Items that interrupt something ask for a confirmation. The music, the settings a
 
 ![The confirmation of the reset](../assets/screenshots/luxos-console-reset-ethernet.png)
 
-Choose **Reset**. **Ethernet reset to DHCP** confirms it, and **Alt+F1** shows the new address after a few seconds. With **Ethernet reset failed** check the cable, then try again after a **Reboot**.
+Choose **Reset**. **Ethernet reset to DHCP** confirms it, and **Alt+F1** shows the new address after a few seconds. With **Ethernet reset failed** check the Ethernet cable, then try again after a **Reboot**.
 
 ## Configure the network
 
@@ -59,7 +59,7 @@ During the first setup the network is easier to set in its [Network step](first-
 
 **Edit a connection** writes the settings, **Activate a connection** applies them. Leave **Set system hostname** alone: the name belongs to Lux OS, which sets it in the first setup.
 
-### Fixed address on the cable
+### Fixed address on Ethernet
 
 1. Choose **Edit a connection**. In the list, under **Ethernet**, choose the connection in use and then **Edit...**. When there are both **Ethernet** and **Ethernet (DHCP)**, the one in use has a `*` in **Activate a connection**.
 
@@ -82,7 +82,7 @@ During the first setup the network is easier to set in its [Network step](first-
 
 6. Choose **Back**, then **Quit**. **Alt+F1** shows the new address.
 
-If the address is wrong or nothing answers, **Reset Ethernet to DHCP** brings the cable back to automatic.
+If the address is wrong or nothing answers, **Reset Ethernet to DHCP** brings Ethernet back to automatic.
 
 ### Wi-Fi
 
@@ -96,7 +96,7 @@ For a network that does not announce its name, or for a fixed address on the Wi-
 1. Choose **Edit a connection**, then **Add**. Choose **Wi-Fi** and then **Create**.
 2. Write the name of the network in **SSID**.
 3. In **Security** choose **WPA & WPA2 Personal** or **WPA3 Personal**, and write the **Password**.
-4. For a fixed address fill in **IPv4 CONFIGURATION** as for the cable.
+4. For a fixed address fill in **IPv4 CONFIGURATION** as for Ethernet.
 5. Choose **OK**, then **Back**, and activate the connection in **Activate a connection**.
 
 **Could not activate connection** shows the reason: nearly always the password, or a network too far away. If no Wi-Fi network appears, look for the card in the [requirements](requirements.md#network).

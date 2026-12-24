@@ -89,7 +89,7 @@ After the writing, unplug the stick and plug it in again: a small volume called 
 
 ## Network file
 
-With a network cable and a router that assigns the addresses, as nearly every home router does, the stick needs no settings: go to [Install](install.md).
+With Ethernet and a router that assigns the addresses, as nearly every home router does, the stick needs no settings: go to [Install](install.md).
 
 Write a network file when:
 
@@ -105,7 +105,7 @@ To write it, plug the stick into your computer:
 
 The name must be exactly `network.txt`. Windows hides the extension of the files: with **File name extensions** on, in the **View** menu of File Explorer, a `network.txt.txt` shows itself.
 
-The installation copies these settings to the installed system. The cable always works, also with a Wi-Fi network in the file.
+The installation copies these settings to the installed system. Ethernet always works, also with a Wi-Fi network in the file.
 
 ### Examples
 
@@ -153,7 +153,7 @@ gateway = 192.168.1.1
 dns = 192.168.1.1
 ```
 
-Cable with a fixed address and two DNS servers:
+Ethernet with a fixed address and two DNS servers:
 
 ```ini
 [ethernet]
@@ -178,11 +178,11 @@ Choose a fixed address outside the range that the router assigns by itself, so t
 
 The prefix `/24` corresponds to the subnet mask 255.255.255.0, the usual one at home. Write a value between quotes when it starts or ends with a space. With a fixed address always write `gateway` and `dns`: the first setup downloads the services from the internet.
 
-Networks that ask for a user name, such as those of offices and universities, and networks with a sign-in page are outside what the file can describe: use a cable.
+Networks that ask for a user name, such as those of offices and universities, and networks with a sign-in page are outside what the file can describe: use Ethernet.
 
 ### When the file has a mistake
 
-The stick uses the cable with an automatic address and writes the line and the reason on the screen, for example:
+The stick uses Ethernet with an automatic address and writes the line and the reason on the screen, for example:
 
 ![The screen of the stick with an error in the second line of network.txt](../assets/screenshots/luxos-stick-network-error.png)
 

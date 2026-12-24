@@ -138,11 +138,11 @@ A mirror or parity protects from a broken disk. Deleted files and a lost PC need
 
 ## Network
 
-At home a Gigabit cable carries any format and shortens the copy of the music: 1 TB takes about two and a half hours, and ten times as long at 100 Mbit/s. Roon wants [the server always on a cable](https://help.roonlabs.com/portal/en/kb/articles/networking-best-practices), as well as the storage it reads from.
+At home Gigabit Ethernet carries any format and shortens the copy of the music: 1 TB takes about two and a half hours, and ten times as long at 100 Mbit/s. Roon wants [the server always on Ethernet](https://help.roonlabs.com/portal/en/kb/articles/networking-best-practices), as well as the storage it reads from.
 
 | | Supported |
 |---|---|
-| Cable | Intel, Realtek, Broadcom, Marvell (Aquantia), Mellanox, Qualcomm and the other makers with a driver in Linux 6.12; USB adapters |
+| Ethernet | Intel, Realtek, Broadcom, Marvell (Aquantia), Mellanox, Qualcomm and the other makers with a driver in Linux 6.12; USB adapters |
 | Wi-Fi | Intel, up to the [BE200 and BE201](https://www.intel.com/content/www/us/en/support/articles/000005511/wireless.html); Realtek, MediaTek, Qualcomm Atheros and recent Broadcom |
 
 These cards do not work: the Realtek RTL8127 at 10 Gbit/s, the Broadcom Wi-Fi cards that need the **b43** or **wl** driver, the Intel PRO/Wireless 2100 and 2200, and some Realtek USB Wi-Fi adapters.

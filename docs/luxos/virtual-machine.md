@@ -146,7 +146,7 @@ VirtualBox is suited to trying Lux OS on a computer with an Intel or AMD process
     - **Disk Size**: 64 GB, or at least 32;
     - **Use EFI**: on.
 2. In **Settings > System** check that **Enable Secure Boot** is off.
-3. In **Settings > Network** set **Attached to** to the bridged mode and choose the network card of the computer, preferably the one with the cable: over Wi-Fi the bridge [has limits](https://www.virtualbox.org/manual/topics/networkingdetails.html) that depend on the system and on the card.
+3. In **Settings > Network** set **Attached to** to the bridged mode and choose the network card of the computer, preferably the Ethernet one: over Wi-Fi the bridge [has limits](https://www.virtualbox.org/manual/topics/networkingdetails.html) that depend on the system and on the card.
 4. For a USB DAC, in **Settings > USB** turn on **Enable USB Controller**, choose **xHCI** and add a filter for the DAC.
 5. Start the machine and follow [Choose the disk](install.md#choose-the-disk). When the installation asks to remove the stick, remove the ISO from the optical drive in the **Devices** menu, then press **Restart**.
 

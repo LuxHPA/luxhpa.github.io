@@ -568,10 +568,10 @@
       }
     }
 
-    var net = c.network, cable = { value: "Gigabit cable" };
-    var least = net.gigabit ? cable : c.roon ? { value: "100 Mbit/s cable" } : { value: "100 Mbit/s cable", detail: "or Wi-Fi" };
-    row("network", "Home network", least, cable);
-    if (c.roon) notes.push(["info", "Roon Server on a cable"]);
+    var net = c.network, gigabit = { value: "Gigabit Ethernet" };
+    var least = net.gigabit ? gigabit : c.roon ? { value: "Fast Ethernet" } : { value: "Fast Ethernet", detail: "or Wi-Fi" };
+    row("network", "Home network", least, gigabit);
+    if (c.roon) notes.push(["info", "Roon Server on Ethernet, not Wi-Fi"]);
 
     if (net.upload) {
       row("upload", "Internet upload", { value: decimals(net.upload.min) + " Mbit/s" }, { value: decimals(net.upload.rec) + " Mbit/s" });

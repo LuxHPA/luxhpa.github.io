@@ -42,7 +42,7 @@ The step shows each network card with its state, **Address**, **Address assignme
 1. Under **Interface** choose the Wi-Fi card.
 2. Press the search icon beside **Wi-Fi network** and choose your network from the list.
 3. Write the **Password** and press **Apply**.
-4. The card turns to **Connected**. Open the **New address**, then unplug the cable if you want to use Wi-Fi alone.
+4. The card turns to **Connected**. Open the **New address**, then unplug the Ethernet cable if you want to use Wi-Fi alone.
 
 For a network that does not announce its name choose **Hidden network**, then its **Security**, **Network name** and **Password**:
 
@@ -51,8 +51,8 @@ For a network that does not announce its name choose **Hidden network**, then it
 | What you see | What to do |
 |---|---|
 | **Network not changed** | The previous settings are still active. Check password, address and gateway, then **Apply** again |
-| The Wi-Fi card is missing from **Interface** | Its driver is missing: see [Network](requirements.md#network) in the requirements, and use the cable |
-| Neither the old nor the new address opens | Read the address on the screen of the PC, or bring the cable back to automatic with [Reset Ethernet to DHCP](console.md#recovery-menu) |
+| The Wi-Fi card is missing from **Interface** | Its driver is missing: see [Network](requirements.md#network) in the requirements, and use Ethernet |
+| Neither the old nor the new address opens | Read the address on the screen of the PC, or bring Ethernet back to automatic with [Reset Ethernet to DHCP](console.md#recovery-menu) |
 
 ## 3. Configuration
 
