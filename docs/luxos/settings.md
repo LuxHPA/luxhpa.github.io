@@ -8,7 +8,7 @@
 
 [![Three alerts: a hot disk, a faulty disk and an archive not protected](../assets/screenshots/luxos-settings-alerts.png)](../assets/screenshots/luxos-settings-alerts.png)
 
-These stay until the cause is solved, then go by themselves:
+These stay until the cause is solved, then go:
 
 | Alert | What to do |
 |---|---|

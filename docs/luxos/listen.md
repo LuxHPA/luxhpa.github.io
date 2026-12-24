@@ -102,8 +102,8 @@ From here LuxDSP can correct the room, equalise and convert: choose or create a 
 
 Every player connects to LuxDSP and is activated in the same way:
 
-- **Another PC with Lux OS**, in the layout **Player only**: it finds LuxDSP on the home network by itself.
-- **A computer with LuxPlayer**: [install it](../luxplayer/install.md) and start it. It finds LuxDSP by itself, or takes its address with `luxplayer -w lux-living-room.local`.
+- **Another PC with Lux OS**, in the layout **Player only**: it finds LuxDSP on the home network.
+- **A computer with LuxPlayer**: [install it](../luxplayer/install.md) and start it. It finds LuxDSP, or takes its address with `luxplayer -w lux-living-room.local`.
 - **An Android phone**: LuxDroid, below.
 
 ## LuxDroid

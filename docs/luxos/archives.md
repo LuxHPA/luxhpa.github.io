@@ -50,7 +50,7 @@ An archive made by another Lux OS, or a ZFS pool of another system, is added wit
 3. In **Music**, choose **Add**, then **Attached storage**.
 4. In **Volume**, pick **Archive** with its name, and choose **Add**.
 
-The music stays on the disks. To reinstall Lux OS on the same PC, follow [Restore](backup.md#restore), which takes the archives back by itself.
+The music stays on the disks. To reinstall Lux OS on the same PC, follow [Restore](backup.md#restore), which takes the archives back.
 
 ## The page of an archive
 

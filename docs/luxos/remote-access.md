@@ -50,7 +50,7 @@ The certificate, from Let's Encrypt, proves that the name is yours. There are tw
 | **DNS** | The appliance writes a temporary record at the provider of the name | Whenever your provider is in the **DNS provider** list, which has over 150. It works before the router is ready |
 | **TLS on port 443** | Let's Encrypt connects to your appliance | When the provider is not in that list. The name must already lead to your address and port 443 must already be forwarded |
 
-The certificate renews by itself. With **TLS on port 443**, the connections from outside drop for a moment during the renewal.
+With **TLS on port 443**, the connections from outside drop for a moment while the certificate renews.
 
 ## Prepare the provider
 

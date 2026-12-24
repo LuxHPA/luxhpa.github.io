@@ -136,6 +136,6 @@ On **Music**, the space used by the source grows. The media server then has to f
 A new source appears in the media server without a restart, under the music folder it already uses.
 
 - **LMS** finds new music when it scans. In LMS open **Settings → Basic Settings**, choose **Look for new and changed media files** next to **Rescan Music Library**, and then **Rescan**. A [daily scan](https://lyrion.org/faq/scanning/) can be set in LMS.
-- **Roon** [watches its folders](https://help.roonlabs.com/portal/en/kb/articles/faq-what-s-a-watched-folder) and adds new music by itself. If something is missing, as can happen with music on a network share, open **Settings → Storage** in Roon, the menu next to the folder, and **Force Rescan**.
+- **Roon** [watches its folders](https://help.roonlabs.com/portal/en/kb/articles/faq-what-s-a-watched-folder) and adds new music. If something is missing, as can happen with music on a network share, open **Settings → Storage** in Roon, the menu next to the folder, and **Force Rescan**.
 
 The media server reads the music and leaves the files as they are.

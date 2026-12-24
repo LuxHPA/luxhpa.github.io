@@ -42,7 +42,7 @@ A backup is a copy of the settings of the appliance and of the data of its servi
 
 ## Make a backup
 
-A backup starts by itself at the time you set. **Back up now** starts one at once.
+A backup starts at the time you set. **Back up now** starts one at once.
 
 !!! note "The music stops"
     Roon Server, LMS, LuxDSP and LuxPlayer stop during the copy and start again at the end. Choose a time when nobody is listening.
@@ -93,7 +93,7 @@ The appliance has the name it had, with its archives, disks and shares, the home
 
 ### What to do afterwards
 
-- **Remote access**: it turns on again by itself. On a new PC, change the [router](remote-access.md#router), which has to send port 443 to its address.
+- **Remote access**: it turns on again. On a new PC, change the [router](remote-access.md#router), which has to send port 443 to its address.
 - **Time zone**: it is the one of the browser you used. Check it in [Settings](settings.md#time-zone).
 - **SSH**: it is off. [Turn it on](settings.md#ssh) if you use it.
 - **The music**, if its disks were lost or if it was on the system disk: copy it from your second copy.

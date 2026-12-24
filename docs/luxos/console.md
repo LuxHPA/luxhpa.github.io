@@ -12,7 +12,7 @@ It shows the name of the appliance and the address of each service, by name and 
 
 Screen and keyboard can be connected and removed at any time.
 
-**Network not connected** means that the appliance has no address: check the Ethernet cable and the router, or the Wi-Fi, then [configure the network](#configure-the-network). The addresses come back by themselves.
+**Network not connected** means that the appliance has no address: check the Ethernet cable and the router, or the Wi-Fi, then [configure the network](#configure-the-network).
 
 ![The screen without a network](../assets/screenshots/luxos-console-no-network.png)
 

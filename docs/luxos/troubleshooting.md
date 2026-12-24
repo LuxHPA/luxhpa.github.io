@@ -13,7 +13,7 @@ Find the symptom, then follow the link to the procedure. Two places tell most of
 | *Smaller than …* on a disk | It is too small for the system: use one of 32 GB or more |
 | *… does not match its SHA-256: the stick is damaged* | Write the [stick](installation-stick.md) again, or use another one |
 | *… the disk is faulty* | The system disk does not read back what was written. Use another disk |
-| *Connection to the stick lost* | The browser has lost the PC being installed. Check that it is on and connected to the network: the page comes back by itself |
+| *Connection to the stick lost* | The browser has lost the PC being installed. Check that it is on and connected to the network: the page comes back |
 | After the installation the installer opens again | Take the stick out and restart: [Restart](install.md#restart) |
 
 ## The address does not open
@@ -27,7 +27,7 @@ First look at the [screen of the PC](console.md): it shows the name and the IP a
 | The browser warns, or looks for an `https` page | Type the address with `http://` in front |
 | The screen of the PC shows no address | Check the Ethernet cable and the router. If you had set an address by hand, choose **Reset Ethernet to DHCP** in the [recovery menu](console.md#recovery-menu) |
 | The address is right and nothing opens | The computer or the phone must be on the same network as the appliance: guest Wi-Fi and VPNs keep them apart |
-| *Connection to Lux OS lost* | The PC is off, restarting or without network. The page comes back by itself; otherwise reload it |
+| *Connection to Lux OS lost* | The PC is off, restarting or without network. The page comes back; otherwise reload it |
 
 ## First setup
 

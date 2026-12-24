@@ -20,7 +20,7 @@ On a PC with Windows 11 the firmware also opens from **Settings > System > Recov
 
 1. With the PC off, plug in the stick and the Ethernet cable.
 2. Switch the PC on and press the key of the boot menu repeatedly: usually **F12**, **F11**, **F8**, **F9** or **Esc**, depending on the maker. The manual of the PC or of the motherboard has the right one.
-3. Choose the stick. When it appears twice, choose the entry with *UEFI*. The stick starts by itself, and in a minute or so the screen shows the addresses of the installation page.
+3. Choose the stick. When it appears twice, choose the entry with *UEFI*. In a minute or so the screen shows the addresses of the installation page.
 4. On another device of the same network open `http://lux.local`, or the address with numbers.
 
 ![The screen of the stick with the addresses of the installation page](../assets/screenshots/luxos-stick-screen.png)
@@ -74,7 +74,7 @@ When a step fails, **Installation failed** shows the reason under it:
 
 1. Unplug the stick.
 2. Press **Restart**.
-3. Leave the page open: it opens the [first setup](first-setup.md) by itself when the PC is ready, usually in less than a minute.
+3. Leave the page open: it opens the [first setup](first-setup.md) when the PC is ready, usually in less than a minute.
 
 The screen of the PC now shows the address of Admin:
 

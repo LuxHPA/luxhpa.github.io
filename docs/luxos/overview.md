@@ -18,7 +18,7 @@ Lux OS turns a 64-bit PC into a music appliance: it keeps the music, runs the me
 | [LuxPlayer](../luxplayer/install.md) | Plays on the DAC connected to the appliance | From LuxDSP |
 | LMS | Media server: Lyrion Music Server | `http://lux-living-room.local:9000` |
 | Roon Server | Media server of Roon, with your Roon subscription | In the Roon app |
-| Webserver | Encrypts the access to LuxDSP from outside the home | Works by itself |
+| Webserver | Encrypts the access to LuxDSP from outside the home | – |
 
 `living-room` stands for the name you give the appliance in the [first setup](first-setup.md#1-name). Every address also works with the IP address of the appliance, for example `http://192.168.1.50:8790`. The pages open from the home network; with [remote access](remote-access.md) on, LuxDSP opens from outside too.
 

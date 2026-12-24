@@ -31,7 +31,7 @@ An appliance runs one media server at a time. While LMS is installed, **Install*
 
 [![LMS running, with Install off on Roon Server](../assets/screenshots/luxos-services-media-servers.png)](../assets/screenshots/luxos-services-media-servers.png)
 
-LuxDSP connects to the media server by itself, whichever of the two you install first. What is left to do is in [LMS](listen.md#lms) and [Roon](listen.md#roon). With Roon, LuxDSP reads **Source: disconnected** until Roon is set up in its app.
+LuxDSP connects to the media server, whichever of the two you install first. What is left to do is in [LMS](listen.md#lms) and [Roon](listen.md#roon). With Roon, LuxDSP reads **Source: disconnected** until Roon is set up in its app.
 
 A LuxPlayer just installed waits in LuxDSP to be [activated](listen.md#activate-the-player).
 
@@ -41,7 +41,7 @@ A LuxPlayer just installed waits in LuxDSP to be [activated](listen.md#activate-
 2. Choose **Install** on the other.
 3. Set it up as in [LMS](listen.md#lms) or [Roon](listen.md#roon).
 
-The music stays where it is, and LuxDSP moves to the new media server by itself.
+The music stays where it is, and LuxDSP moves to the new media server.
 
 ## Uninstall
 
@@ -81,7 +81,7 @@ What happens meanwhile:
 | **LuxPlayer** | The music stops on the DAC of the PC |
 | **LMS** | The music it plays stops |
 | **Webserver** | Connections from outside drop for a moment |
-| **Admin** | The page reads **Reconnecting** and comes back by itself; the music goes on |
+| **Admin** | The page reads **Reconnecting** and comes back; the music goes on |
 
 The new version is downloaded before the old one stops. If the new version of a service in a container does not start, the previous one is put back, and *LuxDSP not updated* appears with the reason.
 

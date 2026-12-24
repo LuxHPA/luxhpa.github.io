@@ -1,6 +1,6 @@
 # Updates of Lux OS
 
-A new version of Lux OS is installed from Admin, next to the one in use, and starts at the next restart. If it does not work, the PC goes back to the previous version by itself. The updates of the services are in [Services](services.md#update).
+A new version of Lux OS is installed from Admin, next to the one in use, and starts at the next restart. If it does not work, the PC goes back to the previous version. The updates of the services are in [Services](services.md#update).
 
 ## What an update keeps
 
@@ -30,7 +30,7 @@ After each update the two change places.
 
 With **Later**, the card shows **Restart** until you use it. Any restart of the PC starts the new version.
 
-A restart takes a few minutes and stops the music. Admin reads **Reconnecting** and comes back by itself. The update worked when **Version** on the card shows the new one.
+A restart takes a few minutes and stops the music. Admin reads **Reconnecting** and comes back. The update worked when **Version** on the card shows the new one.
 
 Lux OS checks the file twice: its checksum after the download, and its signature before it writes the slot. If something fails, *Lux OS not updated* appears with the reason, and the system in use stays as it was: choose **Update** again.
 
