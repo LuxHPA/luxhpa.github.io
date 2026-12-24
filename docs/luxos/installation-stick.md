@@ -4,7 +4,7 @@ You need a USB stick of at least 2 GB. **Everything on it will be erased.** For 
 
 ## 1. Download
 
-Download `luxos-<version>.iso` from the [latest release of Lux OS](https://github.com/LuxHPA/luxos-releases/releases/latest).
+Download [`luxos.iso`](https://github.com/LuxHPA/luxos-releases/releases/latest/download/luxos.iso).
 
 ## 2. Write the ISO to the stick
 

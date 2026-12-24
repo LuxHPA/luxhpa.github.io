@@ -9,7 +9,7 @@ These steps are for Proxmox VE. The [requirements](requirements.md) are the same
 
     | Tab | Field | Value |
     |---|---|---|
-    | **OS** | **ISO image** | `luxos-<version>.iso` |
+    | **OS** | **ISO image** | `luxos.iso` |
     | **System** | **Machine** | `q35` |
     | | **BIOS** | `OVMF (UEFI)` |
     | | **Pre-Enroll keys** | **Off** |

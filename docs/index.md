@@ -91,7 +91,7 @@ hide:
       <section class="lux-download" data-repo="luxos-releases">
         <div class="name"><h3>Lux OS</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxos-releases/releases">All releases</a></div>
         <div class="lux-buttons">
-          <a data-os="any" href="luxos/installation-stick/">x86_64 · ISO</a>
+          <a data-os="any" data-asset="luxos.iso" href="https://github.com/LuxHPA/luxos-releases/releases/latest/download/luxos.iso">x86_64 · ISO</a>
         </div>
       </section>
       <section class="lux-download" data-repo="luxdsp">
