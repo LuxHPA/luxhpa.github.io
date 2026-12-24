@@ -138,7 +138,7 @@ A mirror or parity protects from a broken disk. Deleted files and a lost PC need
 
 ## Network
 
-At home Gigabit Ethernet carries any format and shortens the copy of the music: 1 TB takes about two and a half hours, and ten times as long at 100 Mbit/s. Roon wants [the server always on Ethernet](https://help.roonlabs.com/portal/en/kb/articles/networking-best-practices), as well as the storage it reads from.
+At home 1 Gbit/s Ethernet carries any format and shortens the copy of the music: 1 TB takes about two and a half hours, and ten times as long at 100 Mbit/s. Roon wants [the server always on Ethernet](https://help.roonlabs.com/portal/en/kb/articles/networking-best-practices), as well as the storage it reads from.
 
 | | Supported |
 |---|---|

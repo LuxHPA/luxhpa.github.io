@@ -568,8 +568,8 @@
       }
     }
 
-    var net = c.network, gigabit = { value: "Gigabit Ethernet" };
-    var least = net.gigabit ? gigabit : c.roon ? { value: "Fast Ethernet" } : { value: "Fast Ethernet", detail: "or Wi-Fi" };
+    var net = c.network, gigabit = { value: "1 Gbit/s Ethernet" };
+    var least = net.gigabit ? gigabit : c.roon ? { value: "100 Mbit/s Ethernet" } : { value: "100 Mbit/s Ethernet", detail: "or Wi-Fi" };
     row("network", "Home network", least, gigabit);
     if (c.roon) notes.push(["info", "Roon Server on Ethernet, not Wi-Fi"]);
 
