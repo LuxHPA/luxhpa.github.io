@@ -23,11 +23,3 @@ Lux OS turns a 64-bit PC into a music appliance: music archive, media server, Lu
 | A server, with players in the rooms | LMS or Roon Server, LuxDSP |
 | LuxDSP for a media server you already have | LuxDSP, and LuxPlayer with a DAC on this PC |
 | A player for a LuxDSP on another computer | LuxPlayer |
-
-## Where to start
-
-1. [Requirements](requirements.md)
-2. [Installation stick](installation-stick.md)
-3. [Install on a PC](install.md) or in a [virtual machine](virtual-machine.md)
-4. [First setup](first-setup.md)
-5. [First listening](listen.md)

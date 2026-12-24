@@ -23,7 +23,7 @@ You need the [stick](installation-stick.md), Ethernet or a [network file](instal
 | Problem | What to do |
 |---|---|
 | The PC starts its old system | Put the USB stick first in the boot order of the firmware |
-| The stick is missing or refused | Check that Secure Boot is off, try another USB port, then [write the stick again](installation-stick.md#3-write-the-stick) |
+| The stick is missing or refused | Check that Secure Boot is off, try another USB port, then [write the stick again](installation-stick.md#2-write-the-stick) |
 | **Network not connected** | Check the Ethernet cable, or name and password in the [network file](installation-stick.md#network-file) |
 | `lux.local` does not open | Use the address with numbers, from a device on the same network |
 
@@ -49,7 +49,7 @@ If a step fails, the reason is under it:
 | Failed step | What to do |
 |---|---|
 | **Preparation** | Correct `network.txt` and start again from the stick |
-| **System**, **System verification** | [Check the download](installation-stick.md#2-check-the-download) and write the stick again |
+| **System**, **System verification** | [Download](installation-stick.md#1-download) the ISO and write the stick again |
 | Another step | Press **Back to the disks** and install again, or use another disk |
 
 ## Restart

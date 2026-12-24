@@ -52,13 +52,7 @@ In **Music**, choose **Manage** on the archive.
 
 ## Check
 
-| What | When |
-|---|---|
-| Check of every archive | The 1st of the month, from 3:00 AM |
-| Short self-test of every disk | Every Sunday, from 4:00 AM |
-| Extended self-test of every disk | The 15th of the month, from 2:00 AM |
-
-**Check now** starts a check at once. In [Alerts](settings.md#alerts):
+Every archive is checked on the 1st of the month. **Check now** starts a check at once. In [Alerts](settings.md#alerts):
 
 - *Check of music: … repaired*: the files are whole again. If it comes back, look at the [disks](#details-of-a-disk).
 - *Check of music: … errors*: copy the music again from your second copy, and look at the disks.

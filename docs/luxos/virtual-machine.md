@@ -1,6 +1,6 @@
 # Virtual machine
 
-[Download and check](installation-stick.md#1-download) the ISO. The machine needs a **bridged** network, UEFI with **Secure Boot off**, and the [requirements](requirements.md) of a PC.
+[Download](installation-stick.md#1-download) the ISO. The machine needs a **bridged** network, UEFI with **Secure Boot off**, and the [requirements](requirements.md) of a PC.
 
 ## Proxmox VE
 

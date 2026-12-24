@@ -1,7 +1,5 @@
 # Settings
 
-[Remote access](remote-access.md) has its own page.
-
 ## Alerts
 
 [![Three alerts: a hot disk, a faulty disk and an archive not protected](../assets/screenshots/luxos-settings-alerts.png)](../assets/screenshots/luxos-settings-alerts.png)
@@ -18,31 +16,7 @@
 
 ## SSH
 
-=== "Public key"
-
-    1. Copy the public key of your computer:
-
-        === "Windows"
-
-            ```powershell
-            type $env:USERPROFILE\.ssh\id_ed25519.pub
-            ```
-
-        === "macOS and Linux"
-
-            ```bash
-            cat ~/.ssh/id_ed25519.pub
-            ```
-
-        If the file is missing, create it with `ssh-keygen -t ed25519`.
-
-    2. In **Settings → SSH** choose **Turn on**.
-    3. Paste the line in **Public key** and choose **Turn on**.
-
-=== "Password"
-
-    1. In **Settings → SSH** choose **Turn on**.
-    2. Open **Password**, type one of at least 8 characters and choose **Turn on**.
+In **Settings → SSH** choose **Turn on**, then paste your **Public key**, or open **Password** and type one of at least 8 characters.
 
 ![Turn on SSH with a public key](../assets/screenshots/luxos-settings-ssh.png)
 

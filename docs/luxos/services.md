@@ -34,6 +34,6 @@ Then set it up: [LMS](listen.md#lms), [Roon](listen.md#roon), [LuxPlayer](listen
 1. Choose **Update** on the card. **Check for updates**, at the top of the page, looks for new versions.
 2. Confirm with **Update**.
 
-Updating LuxDSP, LuxPlayer or LMS stops the music. If the new version of LuxDSP, LMS or Webserver does not start, the previous one comes back.
+Updating LuxDSP, LuxPlayer or LMS stops the music.
 
 Roon Server is updated from the Roon app.

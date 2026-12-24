@@ -1,76 +1,24 @@
 # Installation stick
 
-You need a USB stick of 2 GB or more. **Writing erases it.** For a [virtual machine](virtual-machine.md) steps 1 and 2 are enough.
+You need a USB stick of 2 GB or more. **Writing erases it.** For a [virtual machine](virtual-machine.md) step 1 is enough.
 
 ## 1. Download
 
-From the [latest release of Lux OS](https://github.com/LuxHPA/luxos-releases/releases/latest) download `luxos-<version>.iso` and `SHA256SUMS`.
+From the [latest release of Lux OS](https://github.com/LuxHPA/luxos-releases/releases/latest) download `luxos-<version>.iso`.
 
-## 2. Check the download
+## 2. Write the stick
 
-=== "Windows"
+1. In [balenaEtcher](https://etcher.balena.io/) choose the `.iso` file.
+2. Choose the stick.
+3. Press **Flash!**.
 
-    In PowerShell:
-
-    ```powershell
-    Get-FileHash .\luxos-0.1.0.iso -Algorithm SHA256
-    ```
-
-=== "macOS"
-
-    ```bash
-    shasum -a 256 luxos-0.1.0.iso
-    ```
-
-=== "Linux"
-
-    ```bash
-    sha256sum luxos-0.1.0.iso
-    ```
-
-The result must match the line of the `.iso` in `SHA256SUMS`. If it differs, download the file again.
-
-## 3. Write the stick
-
-=== "balenaEtcher"
-
-    1. In [balenaEtcher](https://etcher.balena.io/) choose the `.iso` file.
-    2. Choose the stick.
-    3. Press **Flash!**.
-
-=== "Rufus (Windows)"
-
-    1. In [Rufus](https://rufus.ie/) choose the stick under **Device** and the image with **SELECT**.
-    2. Press **START**.
-    3. Choose **Write in DD Image mode**.
-
-=== "dd (macOS, Linux)"
-
-    Check the name of the disk twice: `dd` erases it at once.
-
-    On macOS, with the number of your stick in place of `disk4`:
-
-    ```bash
-    diskutil list external
-    diskutil unmountDisk /dev/disk4
-    sudo dd if=luxos-0.1.0.iso of=/dev/rdisk4 bs=4m
-    diskutil eject /dev/disk4
-    ```
-
-    On Linux, with your stick in place of `sdX`:
-
-    ```bash
-    lsblk -o NAME,SIZE,MODEL,TRAN
-    sudo dd if=luxos-0.1.0.iso of=/dev/sdX bs=4M status=progress conv=fsync
-    ```
-
-Plug the stick in again: the volume `LUXOS-NET` appears. If the computer offers to format the stick, answer **Cancel**.
+If the computer offers to format the stick, answer **Cancel**.
 
 ## Network file
 
 For a PC on Wi-Fi, or with a fixed address from the start. With Ethernet and DHCP go to [Install](install.md).
 
-1. Open the volume `LUXOS-NET` on your computer.
+1. Plug the stick in your computer again and open the volume `LUXOS-NET`.
 2. Copy `network.txt.example` as `network.txt`.
 3. Write your values with a text editor, removing the `#` from the lines you use.
 4. Save and eject the stick.

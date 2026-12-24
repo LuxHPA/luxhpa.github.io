@@ -7,7 +7,7 @@
 | The PC does not start from the stick | [Start from the stick](install.md#start-from-the-stick) |
 | *network.txt, line …* | [Correct the network file](installation-stick.md#when-the-file-has-a-mistake) |
 | A disk is missing | Check its cables; set its controller to AHCI, HBA or IT mode |
-| *… the stick is damaged* | [Write the stick](installation-stick.md#3-write-the-stick) again, or use another one |
+| *… the stick is damaged* | [Write the stick](installation-stick.md#2-write-the-stick) again, or use another one |
 | *… the disk is faulty* | Use another disk |
 
 ## The address does not open

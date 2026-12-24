@@ -12,8 +12,6 @@ If **System data** is nearly full, move the music of the system disk, in the fol
 
 | Music | Meaning | What to do |
 |---|---|---|
-| **Protected** | Every disk of the archive works | |
-| **Online** | An archive of one disk works | |
 | **Not protected** | A disk is missing or faulty; the music still plays | [Replace the disk](archives.md#replace-a-disk) |
 | **Restoring protection**, **Adding a disk** | A disk is being filled | Keep the PC on |
 | **Unavailable** | Too many disks are missing | [Archive unavailable](archives.md#archive-unavailable) |
