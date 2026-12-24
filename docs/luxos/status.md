@@ -9,7 +9,7 @@ The first page of Admin tells in one look whether the appliance is well: load, m
 The three cards refresh every second.
 
 - **CPU**: the load of the processor, with its temperature when the PC reports it.
-- **Memory**: the memory in use. With an archive it stays high even at rest: see [An archive and its cache](requirements.md#an-archive-and-its-cache).
+- **Memory**: the memory in use. With an archive it stays high even at rest: ZFS uses the free memory as a cache.
 - **System data**: the space used on the system disk by the services and their data. When it is nearly full, updates and the library of the media server have no room to grow. The usual causes are a very large library and music kept on the system disk, in the folder `system-disk` of the [home share](music.md#copy-the-music).
 
 ## Overview

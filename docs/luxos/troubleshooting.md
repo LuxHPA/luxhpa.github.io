@@ -10,7 +10,7 @@ Find the symptom, then follow the link to the procedure. Two places tell most of
 | *Network not connected* | Connect the Ethernet cable and wait for the address. Without Ethernet, write the Wi-Fi network on the stick: [Network file](installation-stick.md#network-file) |
 | *network.txt, line …* | That line of the file is wrong; the message says how to write it. Nothing was erased. Correct it on a computer: [Network file](installation-stick.md#network-file) |
 | *No disks*, or a disk is missing | Check its cables. If the disks are behind a RAID controller, set it to HBA or IT mode: [Music disks](requirements.md#music-disks) |
-| *Smaller than …* on a disk | It is too small for the system: [System disk](requirements.md#system-disk) |
+| *Smaller than …* on a disk | It is too small for the system: use one of 32 GB or more |
 | *… does not match its SHA-256: the stick is damaged* | Write the [stick](installation-stick.md) again, or use another one |
 | *… the disk is faulty* | The system disk does not read back what was written. Use another disk |
 | *Connection to the stick lost* | The browser has lost the PC being installed. Check that it is on and connected to the network: the page comes back by itself |

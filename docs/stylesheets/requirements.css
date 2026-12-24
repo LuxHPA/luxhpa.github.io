@@ -68,7 +68,6 @@
 .lux-req-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
 .lux-req-cards label > span { padding: 10px 12px; text-align: left; }
 .lux-req-cards small { display: block; margin-top: 2px; }
-.lux-req-cards small span { display: block; }
 
 .lux-req select,
 .lux-req-number {
@@ -99,17 +98,6 @@
 .lux-req select:hover,
 .lux-req-number:hover { border-color: var(--line); }
 
-.lux-req-archive { display: grid; gap: 14px; }
-
-/* The archive filled by the music, then by its growth */
-.lux-req-meter { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, .12); }
-.lux-req-meter i { display: block; background: var(--accent); transition: width .2s; }
-.lux-req-meter i + i { opacity: .5; }
-.lux-req .lux-req-state { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: -4px 0 0; font-size: 13px; color: var(--t2); }
-.lux-req-state b { color: var(--accent); }
-.lux-req-state.tight b,
-.lux-req-state.small b { color: #e0a25c; }
-
 /* ---- Results ---- */
 
 .lux-req-results {
@@ -136,19 +124,10 @@
 .lux-req-value b { display: block; font-size: 15px; line-height: 20px; }
 .lux-req-value small { display: block; font-size: 11.5px; line-height: 15px; }
 
-.md-typeset .lux-req .lux-req-notes { margin: 0; padding: 10px 0 0; border-top: 1px solid var(--rule); list-style: none; font-size: 12.5px; line-height: 18px; color: var(--t2); }
-.md-typeset .lux-req .lux-req-notes li { position: relative; margin: 3px 0 0; padding-left: 14px; }
-.lux-req .lux-req-notes li::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 2px; background: var(--line); }
-.lux-req .lux-req-notes .warn { color: var(--t1); }
-.lux-req .lux-req-notes .warn::before { background: #e0a25c; }
-
 .lux-req-reset { width: 100%; height: 36px; margin-top: 14px; border: 1px solid var(--rule); border-radius: 10px; font: inherit; font-size: 13px; color: var(--t1); cursor: pointer; }
 .lux-req-reset:hover { border-color: var(--line); }
 
 .lux-req .lux-req-bar { display: none; }
-
-/* The typical setups under the calculator: the names keep a readable width while the table scrolls */
-.md-typeset td > a[data-setup] { display: block; min-width: 180px; }
 
 /* One column */
 @media (max-width: 899px) {
@@ -186,7 +165,6 @@
   .lux-req-results { padding: 16px; }
   .lux-req-cards { grid-template-columns: 1fr 1fr; }
   .lux-req-row { grid-template-columns: 1fr 1fr; }
-  .lux-req-row.long { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

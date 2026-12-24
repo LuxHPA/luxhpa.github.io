@@ -24,7 +24,10 @@ A backup is a copy of the settings of the appliance and of the data of its servi
 | **USB disk** | A disk already formatted, with one of the [accepted file systems](music.md#attached-storage). Its files stay | Failure of the PC. Loss of the PC too, if you keep the disk elsewhere |
 | **Archive** | An archive of the appliance | Failure of the system disk only |
 
-The space needed is in the [requirements](requirements.md#backup).
+| Media server | Size of one backup |
+|---|---|
+| LMS | About 0.1 GB |
+| Roon Server | 7 to 11 GB for each 100,000 tracks |
 
 1. For a USB disk, connect it.
 2. Open **Backup**, and under **Destination** choose **Add**.

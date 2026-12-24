@@ -23,7 +23,13 @@ Roon has a remote service of its own, with its own port: set it up in Roon.
 2. **Access to the settings of the router**, to forward port 443.
 3. **A name**, from one of the providers in the next section. The address of a home connection changes; the provider keeps the name pointing to the current one.
 
-The upload speed needed is in the [requirements](requirements.md#remote-access).
+| Format | Upload for one listener | Recommended |
+|---|---|---|
+| Opus | 0.5 Mbit/s | 1 Mbit/s |
+| PCM 16-bit 44.1 kHz | 2 Mbit/s | 3 Mbit/s |
+| PCM 24-bit 96 kHz | 6 Mbit/s | 10 Mbit/s |
+| PCM 24-bit 192 kHz | 12 Mbit/s | 19 Mbit/s |
+| DSD64 | 8 Mbit/s | 12 Mbit/s |
 
 ## Choose the name and the provider
 

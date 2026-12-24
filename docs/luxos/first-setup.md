@@ -137,7 +137,7 @@ When you copy, open the folder of the archive inside the share, `music` by defau
 - **LMS**, Lyrion Music Server: free, managed from its own page in the browser.
 - **Roon Server**: needs a Roon subscription, and is managed from the Roon app.
 
-The two need different memory: see the [requirements](requirements.md#memory). One of them runs at a time; to change later, uninstall one and install the other in [Services](services.md#install).
+The two need different memory: see the [requirements](requirements.md). One of them runs at a time; to change later, uninstall one and install the other in [Services](services.md#install).
 
 ## 7. Graphics card
 

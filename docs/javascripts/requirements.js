@@ -16,22 +16,8 @@
       playerOnly: { name: "Player only", server: false, dsp: false, player: true }
     },
 
-    // MB per track of 4 minutes
-    formats: {
-      // Computed: 256 to 320 kbit/s
-      lossy: { name: "MP3 or AAC", mb: 9 },
-      // Community: average of users' FLAC libraries, 820 kbit/s (Hydrogenaudio)
-      cd: { name: "CD quality", mb: 25 },
-      // Estimate: 70% CD, 25% 24/96, 5% 24/192
-      mixed: { name: "CD and hi-res mixed", mb: 50 },
-      // Official: 24/96 FLAC at 3,129 kbit/s
-      // https://www.qobuz.com/be-nl/magazine/story/Hi-Fi/Bancs-d-essai/Will-my-Internet-bandwidth-be179216/
-      hires: { name: "Mostly hi-res", mb: 94 },
-      // Computed: DSD64 stereo, 5,645 kbit/s
-      dsd: { name: "Mostly DSD", mb: 169 }
-    },
-
-    music: { maxTb: 80, maxTracks: 2000000 },
+    // Estimate: FLAC, 70% CD quality, 25% 24/96, 5% 24/192, tracks of 4 minutes
+    music: { maxTb: 80, tracksPerTb: 20000 },
 
     disks: {
       // Sizes on sale, in TB
@@ -47,18 +33,15 @@
       planned: 0.8,
       limit: 0.9,
       // Estimate: share of an attached disk (ext4, NTFS, exFAT) that takes music
-      plainShare: 0.95,
-      // Estimate: disks from this size on call for double parity, since a rebuild takes about 1.1 hours for each TB
-      // https://www.truenas.com/blog/raid-levels-explained/
-      largeTb: 8
+      plainShare: 0.95
     },
 
     // Lux OS: panel/LuxOs.Panel/Storage/ArchiveMode.cs. parity: the disks of parity, none when every disk holds a copy
     modes: {
-      single: { name: "Single disk", zfs: "ZFS single disk", min: 1, max: 1, parity: 0, fail: function () { return 0; } },
-      mirror: { name: "Mirror", zfs: "ZFS mirror", min: 2, max: 4, parity: 0, fail: function (disks) { return disks - 1; } },
-      raidz1: { name: "Single parity", zfs: "RAIDZ1", min: 3, max: 12, parity: 1, fail: function () { return 1; } },
-      raidz2: { name: "Double parity", zfs: "RAIDZ2", min: 4, max: 12, parity: 2, fail: function () { return 2; } }
+      mirror: { name: "Mirror", min: 2, max: 2, parity: 0 },
+      raidz1: { name: "Single parity", min: 3, max: 12, parity: 1 },
+      raidz2: { name: "Double parity", min: 4, max: 12, parity: 2 },
+      single: { name: "Single disk", min: 1, max: 1, parity: 0 }
     },
 
     // GB
@@ -70,10 +53,9 @@
       spare: 1,
       // Measured: system, Docker, Admin and Webserver at rest
       base: 0.56,
-      // Measured: at rest, and what a stream adds while it plays; with DSD sources a stream takes more
+      // Measured: at rest, and what a stream adds while it plays
       dspIdle: 0.1,
       dspPerPlayer: 0.15,
-      dspPerDsdPlayer: 0.3,
       // Measured: while it plays
       luxPlayer: 0.08,
       // Measured from 5,000 to 100,000 tracks: at rest, and the largest peak of a scan, which changes from run to run
@@ -128,21 +110,16 @@
       server: { lms: 0.01, roon: 0.1 },
       luxPlayer: 0.09,
       // Measured on the processor, equalizer and FIR of 65,536 taps included, with one thread per stream. t adds the
-      // LuxDSP server, measured up to DSD256. CPU reference is measured for pcm, fir and dsd256, in proportion to the
-      // rate for the others. Vulkan is an estimate of what stays on the processor
+      // LuxDSP server, measured up to DSD256. gpu is an estimate of what stays on the processor
       processing: {
         none: { cpu: { t: 0.03, p: 0.03 } },
-        pcm: { cpu: { t: 0.05, p: 0.03 }, cpuReference: { t: 0.13, p: 0.1 }, vulkan: { t: 0.05, p: 0.03 }, vulkanReference: { t: 0.05, p: 0.03 } },
-        fir: { cpu: { t: 0.07, p: 0.04 }, cpuReference: { t: 0.26, p: 0.23 }, vulkan: { t: 0.07, p: 0.04 }, vulkanReference: { t: 0.07, p: 0.04 } },
-        dsd64: { cpu: { t: 0.14, p: 0.1 }, cpuReference: { t: 0.7, p: 0.66 }, vulkan: { t: 0.09, p: 0.05 }, vulkanReference: { t: 0.09, p: 0.05 } },
-        dsd128: { cpu: { t: 0.23, p: 0.16 }, cpuReference: { t: 1.4, p: 1.33 }, vulkan: { t: 0.12, p: 0.05 }, vulkanReference: { t: 0.12, p: 0.05 } },
-        dsd256: { cpu: { t: 0.39, p: 0.26 }, cpuReference: { t: 2.78, p: 2.65 }, vulkan: { t: 0.18, p: 0.05 }, vulkanReference: { t: 0.18, p: 0.05 } },
-        dsd512: { cpu: { t: 0.77, p: 0.51 }, cpuReference: { t: 5.56, p: 5.3 }, vulkan: { t: 0.31, p: 0.05 }, vulkanReference: { t: 0.31, p: 0.05 } }
-      },
-      // Measured: what a DSD64 source adds to a stream
-      dsdSource: 0.09,
-      // Estimate: the Opus encoder, for each listener outside
-      opus: 0.02
+        pcm: { cpu: { t: 0.05, p: 0.03 }, gpu: { t: 0.05, p: 0.03 } },
+        fir: { cpu: { t: 0.07, p: 0.04 }, gpu: { t: 0.07, p: 0.04 } },
+        dsd64: { cpu: { t: 0.14, p: 0.1 }, gpu: { t: 0.09, p: 0.05 } },
+        dsd128: { cpu: { t: 0.23, p: 0.16 }, gpu: { t: 0.12, p: 0.05 } },
+        dsd256: { cpu: { t: 0.39, p: 0.26 }, gpu: { t: 0.18, p: 0.05 } },
+        dsd512: { cpu: { t: 0.77, p: 0.51 }, gpu: { t: 0.31, p: 0.05 } }
+      }
     },
 
     // GB
@@ -166,29 +143,10 @@
       floorRoon: { min: 64, rec: 128 }
     },
 
-    // GB
-    backup: {
-      // Estimate: settings of Lux OS, LuxDSP and LMS
-      settings: 0.1,
-      // Community: a backup went from 22 to 13 GB when Roon left the artwork out
-      // https://community.roonlabs.com/t/shrunk-database-size-after-1-8-build-880-update/181892
-      roonPerThousand: { min: 0.07, rec: 0.11 }
-    },
-
     // Mbit/s
     network: {
-      // Computed, exact: what LuxDSP sends for each format
-      remote: {
-        opus: { name: "Opus", mbps: 0.32 },
-        cd: { name: "PCM 16-bit 44.1 kHz", mbps: 1.411 },
-        hires96: { name: "PCM 24-bit 96 kHz", mbps: 4.608 },
-        hires192: { name: "PCM 24-bit 192 kHz", mbps: 9.216 },
-        dsd64: { name: "DSD64", mbps: 5.645 }
-      },
       // Computed: 24-bit 192 kHz for PCM, the DSD rate otherwise
       home: { none: 11.29, pcm: 9.216, fir: 9.216, dsd64: 5.645, dsd128: 11.29, dsd256: 22.579, dsd512: 45.158 },
-      // Estimate: room over the bitrate, the recommended for a line shared with the rest of the home
-      margins: { min: 0.3, rec: 1 },
       // Estimate: the share of a 100 Mbit/s link to fill
       fastEthernet: 70
     }
@@ -196,14 +154,8 @@
 
   // ---------------------------------------------------------------- choices
 
-  var SOURCES = { archive: "Archive", disk: "Attached disk", share: "Network share", system: "System disk" };
-  var PROCESSING = {
-    none: "Bit-perfect", pcm: "Equalizer, PCM output", fir: "Long FIR, PCM output",
-    dsd64: "DSD64 output", dsd128: "DSD128 output", dsd256: "DSD256 output", dsd512: "DSD512 output"
-  };
-  var ENGINES = {
-    cpu: "CPU", cpuReference: "CPU reference (double-double)", vulkan: "Vulkan · fast or precise", vulkanReference: "Vulkan · reference"
-  };
+  var PLACES = Object.assign(names(DATA.modes), { disk: "Attached disk", share: "NAS", system: "System disk" });
+  var OUTPUTS = { none: "Bit-perfect", pcm: "PCM", fir: "PCM, long FIR", dsd64: "DSD64", dsd128: "DSD128", dsd256: "DSD256", dsd512: "DSD512" };
 
   /** Options of a list as an object of names, from an object of entries with a name */
   function names(entries) {
@@ -216,23 +168,11 @@
   var FIELDS = {
     layout: { value: "allInOne", options: names(DATA.layouts) },
     server: { value: "lms", options: { lms: "LMS", roon: "Roon Server" } },
-    unit: { value: "tb", options: { tb: "TB", tracks: "Tracks" } },
-    amount: { value: 2, min: 0, max: DATA.music.maxTracks },
-    format: { value: "mixed", options: names(DATA.formats) },
-    growth: { value: 25, options: { 0: "None", 25: "25%", 50: "50%", 100: "100%" } },
-    streaming: { value: 0, min: 0, max: DATA.music.maxTracks },
-    source: { value: "archive", options: SOURCES },
-    mode: { value: "mirror", options: names(DATA.modes) },
-    // 0: as proposed
-    disks: { value: 0, min: 0, max: 12 },
-    size: { value: 0, min: 0, max: 24 },
+    amount: { value: 2, min: 0, max: DATA.music.maxTb },
+    place: { value: "mirror", options: PLACES },
     players: { value: 1, options: { 1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6" } },
-    processing: { value: "pcm", options: PROCESSING },
-    engine: { value: "cpu", options: ENGINES },
-    remote: { value: "off", options: Object.assign({ off: "Off" }, names(DATA.network.remote)) },
-    listeners: { value: 1, options: { 1: "1", 2: "2", 3: "3", 4: "4" } },
-    backup: { value: "on", options: { on: "On", off: "Off" } },
-    copies: { value: 4, min: 1, max: 30 }
+    processing: { value: "pcm", options: OUTPUTS },
+    engine: { value: "cpu", options: { cpu: "Processor", gpu: "Graphics card" } }
   };
 
   /** Prefix of the choices in the address of the page, apart from the anchors of the headings */
@@ -273,10 +213,6 @@
         state[key] = isFinite(value) ? Math.min(field.max, Math.max(field.min, value)) : field.value;
       }
     });
-    if (state.unit === "tb") state.amount = Math.min(state.amount, DATA.music.maxTb);
-    state.disks = Math.round(state.disks);
-    state.copies = Math.round(state.copies);
-    if (state.size && DATA.disks.sizes.indexOf(state.size) < 0) state.size = 0;
     return state;
   }
 
@@ -318,40 +254,19 @@
   }
 
   /** The disks proposed for a mode: the fewest within the preferred number and size, then beyond them; null when none fit */
-  function propose(mode, need) {
+  function propose(mode, tb) {
     var spec = DATA.modes[mode], preferred = DATA.disks.preferred;
-    // A mirror gains no space from more disks
-    var most = spec.parity ? spec.max : spec.min;
-    for (var disks = spec.min; disks <= most; disks++) {
-      var size = archiveSize(mode, disks, need, DATA.disks.planned);
-      if (size && (size <= preferred.tb || disks >= Math.min(preferred.disks, most))) return { disks: disks, size: size };
+    for (var disks = spec.min; disks <= spec.max; disks++) {
+      var size = archiveSize(mode, disks, tb, DATA.disks.planned);
+      if (size && (size <= preferred.tb || disks >= Math.min(preferred.disks, spec.max))) return { disks: disks, size: size };
     }
     return null;
   }
 
-  /** The archive of some choices: what each mode proposes and the disks in force */
-  function computeArchive(state, tb, need) {
-    var proposals = {};
-    Object.keys(DATA.modes).forEach(function (mode) { proposals[mode] = propose(mode, need); });
-    var mode = proposals[state.mode] ? state.mode : "raidz2";
-    var spec = DATA.modes[mode], proposal = proposals[mode];
-    var disks = state.disks >= spec.min && state.disks <= spec.max && mode === state.mode ? state.disks : proposal.disks;
-    var largest = DATA.disks.sizes[DATA.disks.sizes.length - 1];
-    var recSize = archiveSize(mode, disks, need, DATA.disks.planned);
-    var size = mode === state.mode && state.size ? state.size : recSize || largest;
-    var space = usable(mode, disks, size);
-    return {
-      proposals: proposals,
-      mode: mode,
-      disks: disks,
-      size: size,
-      usable: space,
-      fail: spec.fail(disks),
-      minSize: archiveSize(mode, disks, tb, DATA.disks.limit),
-      // Disks larger than the proposal stay as the visitor chose them
-      recSize: recSize && Math.max(recSize, size),
-      state: space * DATA.disks.limit < tb - 1e-9 ? "small" : space * DATA.disks.planned < need - 1e-9 ? "tight" : "fits"
-    };
+  /** The archive of some choices: the disks proposed, of a size for the minimum and one for the recommended */
+  function computeArchive(mode, tb) {
+    var disks = propose(mode, tb);
+    return { mode: mode, disks: disks.disks, min: archiveSize(mode, disks.disks, tb, DATA.disks.limit), rec: disks.size };
   }
 
   /** The memory: its two sums and its two sizes, in GB */
@@ -359,23 +274,22 @@
     var ram = DATA.ram, total = { min: ram.base, rec: ram.base };
     function add(min, rec) { total.min += min; total.rec += rec; }
     if (c.layout.dsp) {
-      var dsp = ram.dspIdle + (c.dsdSource ? ram.dspPerDsdPlayer : ram.dspPerPlayer) * c.players;
+      var dsp = ram.dspIdle + ram.dspPerPlayer * c.players;
       add(dsp, dsp);
     }
     if (c.layout.player) add(ram.luxPlayer, ram.luxPlayer);
     if (c.layout.server && c.roon) {
-      var large = function (kind) { return c.tracks[kind] > ram.roon.tracks ? interpolate(ram.roonLarge, c.tracks[kind]) : 0; };
-      add(large("min") || ram.roon.min, large("rec") ? large("rec") + ram.roonNight : ram.roon.rec);
+      var large = c.tracks > ram.roon.tracks ? interpolate(ram.roonLarge, c.tracks) : 0;
+      add(large || ram.roon.min, large ? large + ram.roonNight : ram.roon.rec);
     } else if (c.layout.server) {
-      var rest = function (kind) { return ram.lms + ram.lmsPerThousand * c.tracks[kind] / 1000; };
-      var scan = function (kind) { return Math.min(ram.lmsScan.most, ram.lmsScan.base + ram.lmsScan.perThousand * c.tracks[kind] / 1000); };
-      add(rest("min"), rest("rec") + (c.tracks.rec > ram.lmsLarge.tracks ? ram.lmsLarge.gb : 0));
-      add(scan("min"), scan("rec"));
+      var lms = ram.lms + ram.lmsPerThousand * c.tracks / 1000;
+      var scan = Math.min(ram.lmsScan.most, ram.lmsScan.base + ram.lmsScan.perThousand * c.tracks / 1000);
+      add(lms + scan, lms + scan + (c.tracks > ram.lmsLarge.tracks ? ram.lmsLarge.gb : 0));
     }
     if (c.archive) {
       var a = c.archive;
-      var zfs = function (size) { return ram.zfs + ram.zfsPerTb * usable(a.mode, a.disks, size || a.size); };
-      add(zfs(a.minSize), zfs(a.recSize));
+      var zfs = function (size) { return ram.zfs + ram.zfsPerTb * usable(a.mode, a.disks, size); };
+      add(zfs(a.min), zfs(a.rec));
     }
     add(0, ram.spare);
 
@@ -387,16 +301,14 @@
   function computeCpu(c) {
     var cpu = DATA.cpu;
     var load = c.layout.dsp ? cpu.processing[c.processing][c.engine] : { t: 0, p: 0 };
-    var source = c.dsdSource ? cpu.dsdSource : 0;
     var player = c.layout.player ? cpu.luxPlayer : 0;
-    var opus = c.remote === "opus" ? cpu.opus * c.listeners : 0;
     var server = c.layout.server ? cpu.server[c.roon ? "roon" : "lms"] : 0;
     var result = {};
     ["min", "rec"].forEach(function (kind) {
-      var floor = c.roon ? step(cpu.roonFloor, c.tracks[kind]) : cpu.lmsFloor;
+      var floor = c.roon ? step(cpu.roonFloor, c.tracks) : cpu.lmsFloor;
       if (kind === "rec") floor = Math.max(floor, cpu.recFloor);
-      var single = cpu.pointsPerThread * Math.max(load.p + source, server, player) / cpu.margins[kind].single;
-      var multi = cpu.pointsPerThread * ((load.t + source) * c.players + opus + server + player) / cpu.margins[kind].multi;
+      var single = cpu.pointsPerThread * Math.max(load.p, server, player) / cpu.margins[kind].single;
+      var multi = cpu.pointsPerThread * (load.t * c.players + server + player) / cpu.margins[kind].multi;
       var chosen = null;
       cpu.classes.forEach(function (entry, index) {
         var penalty = entry.penalty || 1;
@@ -415,42 +327,24 @@
     var result = {};
     ["min", "rec"].forEach(function (kind) {
       var used = disk.system + images + disk.free;
-      if (c.roon) used += disk.roon + disk.roonPerThousand * c.tracks[kind] / 1000;
-      else if (c.layout.server) used += disk.lms + disk.lmsPerThousand * c.tracks[kind] / 1000;
+      if (c.roon) used += disk.roon + disk.roonPerThousand * c.tracks / 1000;
+      else if (c.layout.server) used += disk.lms + disk.lmsPerThousand * c.tracks / 1000;
       // The recommended size leaves as much room again, music apart
       if (kind === "rec") used *= 2;
-      if (c.source === "system") used += (kind === "min" ? c.tb : c.need) * 1000 / DATA.disks.plainShare;
+      if (c.place === "system") used += c.tb * 1000 / DATA.disks.plainShare;
       result[kind] = fit(disk.sizes, Math.max(floors[kind], used));
     });
     return result;
   }
 
-  /** The backups: the space at the destination, in GB */
-  function computeBackup(c) {
-    var result = {};
-    ["min", "rec"].forEach(function (kind) {
-      var file = DATA.backup.settings + (c.roon ? DATA.backup.roonPerThousand[kind] * c.tracks[kind] / 1000 : 0);
-      // The new backup is written before the oldest is deleted
-      result[kind] = { total: file * (c.copies + 1) };
-    });
-    return result;
-  }
-
-  /** The links: the traffic at home and the upload outside, in Mbit/s */
+  /** The traffic at home, in Mbit/s */
   function computeNetwork(c) {
     var net = DATA.network;
     // The LuxPlayer of the appliance plays without the network
     var away = c.layout.dsp ? Math.max(0, c.players - (c.layout.player ? 1 : 0)) : 0;
     var home = c.layout.dsp ? away * net.home[c.processing] : net.home.none;
-    var reads = c.source === "share" || !c.layout.server && c.layout.dsp ? c.players * net.home.none : 0;
-    function upload(margin) {
-      var mbps = c.listeners * net.remote[c.remote].mbps * (1 + margin);
-      return mbps < 1 ? Math.ceil(mbps * 2) / 2 : Math.ceil(mbps);
-    }
-    return {
-      home: home, reads: reads, gigabit: home + reads > net.fastEthernet,
-      upload: c.remote === "off" ? null : { min: upload(net.margins.min), rec: upload(net.margins.rec) }
-    };
+    var reads = c.place === "share" || !c.layout.server && c.layout.dsp ? c.players * net.home.none : 0;
+    return { home: home, reads: reads, gigabit: home + reads > net.fastEthernet };
   }
 
   /**
@@ -460,39 +354,26 @@
    */
   function compute(choices) {
     var state = normalize(choices), layout = DATA.layouts[state.layout];
-    var perTb = 1e6 / DATA.formats[state.format].mb;
-    var tb = !layout.server ? 0 : state.unit === "tb" ? state.amount : state.amount / perTb;
-    // A library given in tracks can pass the largest size
-    tb = Math.min(tb, DATA.music.maxTb);
-    var own = tb * perTb;
-    var roon = layout.server && state.server === "roon";
-    var streaming = roon ? state.streaming : 0;
+    var tb = layout.server ? state.amount : 0;
     var c = {
-      state: state,
       layout: layout,
-      roon: roon,
+      roon: layout.server && state.server === "roon",
       tb: tb,
-      ownTracks: own,
-      // The minimum serves the library of today, the recommended the library once grown
-      tracks: { min: own + streaming, rec: own * (1 + state.growth / 100) + streaming },
-      need: tb * (1 + state.growth / 100),
-      source: layout.server ? state.source : null,
+      tracks: tb * DATA.music.tracksPerTb,
+      place: layout.server ? state.place : null,
       processing: state.processing,
       engine: state.processing === "none" ? "cpu" : state.engine,
-      remote: layout.dsp ? state.remote : "off",
-      listeners: state.listeners,
-      copies: state.copies
+      players: layout.dsp ? Number(state.players) : 1
     };
-    // The listeners outside are players too
-    c.players = layout.dsp ? Math.max(state.players, c.remote === "off" ? 1 : state.listeners) : 1;
-    c.dsdSource = layout.server && layout.dsp && c.processing !== "none" && state.format === "dsd";
-    c.vulkan = layout.dsp && c.engine.indexOf("vulkan") === 0;
-    c.archive = c.source === "archive" ? computeArchive(state, tb, c.need) : null;
+    if (DATA.modes[c.place]) {
+      // A library too large for the mode goes to Double parity
+      if (!propose(c.place, tb)) c.place = "raidz2";
+      c.archive = computeArchive(c.place, tb);
+    }
     c.ram = computeRam(c);
     c.cpu = computeCpu(c);
     c.systemDisk = computeSystemDisk(c);
-    c.attached = c.source === "disk" ? { min: attached(tb), rec: attached(c.need) } : null;
-    c.backup = state.backup === "on" ? computeBackup(c) : null;
+    c.attached = c.place === "disk" ? attached(tb) : null;
     c.network = computeNetwork(c);
     return c;
   }
@@ -506,30 +387,21 @@
 
   // ------------------------------------------------------- numbers and words
 
-  function plural(number, word) { return number + " " + word + (number === 1 ? "" : "s"); }
   function decimals(number) { return number.toLocaleString("en-US", { maximumFractionDigits: number < 100 ? 1 : 0 }); }
   function gb(number) { return number >= 1000 ? decimals(number / 1000) + " TB" : decimals(number) + " GB"; }
-  function tbText(number) { return number > 0 && number < 0.1 ? gb(number * 1000) : decimals(number) + " TB"; }
-  function failures(disks) { return disks ? plural(disks, "disk") + " can fail" : "No disk can fail"; }
   function diskText(disks, size) { return disks + " × " + size + " TB"; }
 
-  /** Space of a backup destination, rounded up to a number easy to read */
-  function roundSpace(space) { return space < 10 ? Math.ceil(space) : Math.ceil(space / 5) * 5; }
-
-  /** What the page writes of the requirements: rows with their two values, and the notes */
+  /** What the page writes of the requirements: rows with their two values */
   function describe(c) {
-    var rows = [], notes = [];
+    var rows = [];
     function row(key, label, min, rec) { rows.push({ key: key, label: label, min: min, rec: rec }); }
 
     var classes = DATA.cpu.classes;
     function processor(kind) {
       var index = c.cpu[kind].index;
-      return index === null ? { value: "High-end desktop", detail: "More than a desktop Core i5 of 2023" } : { value: classes[index].name, detail: classes[index].family };
+      return index === null ? { value: "High-end desktop" } : { value: classes[index].name, detail: classes[index].family };
     }
     row("cpu", "Processor", processor("min"), processor("rec"));
-    if (c.cpu.min.index === null) notes.push(["warn", PROCESSING[c.processing] + " on " + ENGINES[c.engine] + ": too heavy to play in real time"]);
-    else if (c.cpu.rec.index === null) notes.push(["warn", "Processor with little room to spare"]);
-
     row("ram", "Memory", { value: gb(c.ram.min) }, { value: gb(c.ram.rec) });
 
     var disk = c.systemDisk;
@@ -538,59 +410,31 @@
     var recDisk = systemSize(disk.rec);
     if (disk.rec) recDisk.detail = "SSD";
     row("system", "System disk", systemSize(disk.min), recDisk);
-    if (!disk.min || !disk.rec) notes.push(["warn", "Too much music for the system disk: keep it in an archive"]);
-
     if (c.archive) {
-      var a = c.archive, name = DATA.modes[a.mode].name;
-      row("disks", "Music disks",
-        a.minSize ? { value: diskText(a.disks, a.minSize), detail: name } : { value: "More disks" },
-        a.recSize ? { value: diskText(a.disks, a.recSize), detail: name } : { value: "More disks" });
-      notes.push(["info", "CMR disks of equal size, on SATA or an HBA"]);
-      if (a.mode === "single") notes.push(["warn", "One copy of the music: keep another elsewhere"]);
-      if (a.mode === "raidz1" && Math.max(a.size, a.recSize || 0) >= DATA.disks.largeTb) notes.push(["warn", "Disks of " + DATA.disks.largeTb + " TB or more: prefer Double parity"]);
+      var a = c.archive;
+      row("disks", "Music disks", { value: diskText(a.disks, a.min), detail: "CMR" }, { value: diskText(a.disks, a.rec), detail: "CMR" });
     } else if (c.attached) {
-      row("disks", "Music disks",
-        { value: diskText(c.attached.min.disks, c.attached.min.size) }, { value: diskText(c.attached.rec.disks, c.attached.rec.size) });
-      notes.push(["warn", "One copy of the music: keep another elsewhere"]);
+      var one = { value: diskText(c.attached.disks, c.attached.size) };
+      row("disks", "Music disks", one, one);
     }
 
     if (c.layout.dsp) {
-      if (c.vulkan) {
-        var reference = c.engine === "vulkanReference";
-        var discrete = { value: "GeForce GTX 16, RTX 20", detail: "or later" };
-        var integrated = reference
-          ? { value: "Graphics of the processor", detail: "Ryzen, Intel 6th to 9th gen, Core Ultra" }
-          : { value: "Graphics of the processor", detail: "Ryzen, Intel 6th gen or later" };
-        row("gpu", "Graphics card", integrated, isDsd(c) ? discrete : integrated);
-        if (isDsd(c)) notes.push(["info", "DSD on the graphics of a processor: an estimate"]);
-      } else {
-        row("gpu", "Graphics card", { value: "Not needed" }, { value: "Not needed" });
-      }
+      var integrated = { value: "Graphics of the processor", detail: "Ryzen, Intel 6th gen or later" };
+      var discrete = { value: "GeForce GTX 16, RTX 20", detail: "or later" };
+      var none = { value: "Not needed" };
+      var gpu = c.engine === "gpu";
+      row("gpu", "Graphics card", gpu ? integrated : none, !gpu ? none : c.processing.indexOf("dsd") === 0 ? discrete : integrated);
     }
 
     var net = c.network, gigabit = { value: "1 Gbit/s Ethernet" };
     var least = net.gigabit ? gigabit : c.roon ? { value: "100 Mbit/s Ethernet" } : { value: "100 Mbit/s Ethernet", detail: "or Wi-Fi" };
     row("network", "Home network", least, gigabit);
-    if (c.roon) notes.push(["info", "Roon Server on Ethernet"]);
-
-    if (net.upload) {
-      row("upload", "Internet upload", { value: decimals(net.upload.min) + " Mbit/s" }, { value: decimals(net.upload.rec) + " Mbit/s" });
-      notes.push(["info", "Public IP address and port 443 open on the router"]);
-    }
-
-    if (c.backup) {
-      var b = c.backup;
-      row("backup", "Backup destination", { value: gb(roundSpace(b.min.total)) }, { value: gb(roundSpace(b.rec.total)) });
-      if (c.layout.server) notes.push(["info", "The backup holds settings and service data"]);
-    }
-    return { rows: rows, notes: notes };
+    return rows;
   }
-
-  function isDsd(c) { return c.processing.indexOf("dsd") === 0; }
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
-      DATA: DATA, FIELDS: FIELDS, normalize: normalize, toHash: toHash, fromHash: fromHash, usable: usable,
+      DATA: DATA, FIELDS: FIELDS, normalize: normalize, toHash: toHash, fromHash: fromHash, usable: usable, propose: propose,
       compute: compute, describe: describe
     };
     return;
@@ -628,66 +472,62 @@
     }
 
     /** A radio group; a choice can carry a second line */
-    function radios(key, label, details, extra) {
+    function radios(key, label, details) {
       var field = FIELDS[key], inputs = {};
       var list = el("div", { class: "lux-req-options" + (details ? " lux-req-cards" : "") }, Object.keys(field.options).map(function (option) {
         var input = el("input", { type: "radio", name: "lux-req-" + key, value: option });
         input.addEventListener("change", function () {
           var choices = {};
           choices[key] = option;
-          change(Object.assign(choices, extra));
+          change(choices);
         });
         inputs[option] = input;
         return el("label", {}, [input, el("span", {}, [el("b", {}, [field.options[option]])].concat(details ? [details(option)] : []))]);
       }));
       controls[key] = function (c) {
-        var current = String(key === "mode" && c.archive ? c.archive.mode : state[key]);
-        Object.keys(inputs).forEach(function (option) { inputs[option].checked = option === current; });
+        var current = String(key === "place" && c.place || state[key]);
+        Object.keys(inputs).forEach(function (option) { 
+          inputs[option].checked = option === current;
+          if (key === "place" && DATA.modes[option]) inputs[option].disabled = !propose(option, c.tb);
+        });
       };
-      controls[key].inputs = inputs;
       return el("fieldset", { class: "lux-req-field" }, [el("legend", {}, [label]), list]);
     }
 
-    function select(key, label, options, value) {
-      var input = el("select", { id: "lux-req-" + key });
-      function fill(entries) {
-        input.replaceChildren.apply(input, entries.map(function (entry) { return el("option", { value: entry[0] }, [entry[1]]); }));
-      }
-      if (typeof options !== "function") fill(Object.keys(options).map(function (option) { return [option, options[option]]; }));
+    function select(key, label) {
+      var options = FIELDS[key].options;
+      var input = el("select", { id: "lux-req-" + key }, Object.keys(options).map(function (option) { return el("option", { value: option }, [options[option]]); }));
       input.addEventListener("change", function () {
         var choices = {};
         choices[key] = input.value;
-        // The size proposed follows the number of disks
-        if (key === "disks") choices.size = 0;
         change(choices);
       });
-      controls[key] = function (c) {
-        if (typeof options === "function") {
-          if (!c.archive) return;
-          fill(options(c));
-        }
-        input.value = value ? value(c) : state[key];
-      };
+      controls[key] = function () { input.value = state[key]; };
       return el("div", { class: "lux-req-field" }, [el("label", { for: input.id }, [label]), input]);
     }
 
-    /** A number field: what it writes in the choices, and what it shows of them */
-    function number(id, label, unit, attributes, write, read) {
-      var input = el("input", Object.assign({ id: "lux-req-" + id, type: "number", min: 0, inputmode: "decimal", autocomplete: "off" }, attributes));
+    function number(key, label, unit) {
+      var field = FIELDS[key];
+      var input = el("input", { id: "lux-req-" + key, type: "number", min: field.min, max: field.max, step: "any", inputmode: "decimal", autocomplete: "off" });
       // The text being typed stays as it is until the field is left
       var typing = false;
+      function write() {
+        var choices = {};
+        choices[key] = input.value === "" ? state[key] : Number(input.value);
+        change(choices);
+      }
       input.addEventListener("input", function () {
         typing = true;
-        if (input.value !== "" && input.validity.valid) change(write(Number(input.value)));
+        if (input.value !== "" && input.validity.valid) write();
       });
       input.addEventListener("blur", function () {
         if (!typing) return;
         typing = false;
-        change(input.value === "" ? {} : write(Number(input.value)));
+        write();
       });
-      controls[id] = function (c) { if (!typing) input.value = read(c); };
+      controls[key] = function () { if (!typing) input.value = state[key]; };
       return el("div", { class: "lux-req-field" }, [
-        el("label", { for: input.id }, [label]), el("div", { class: "lux-req-number" }, [input].concat(unit ? [el("span", { "aria-hidden": "true" }, [unit])] : []))
+        el("label", { for: input.id }, [label]), el("div", { class: "lux-req-number" }, [input, el("span", { "aria-hidden": "true" }, [unit])])
       ]);
     }
 
@@ -696,9 +536,6 @@
     }
 
     // Choices
-    var modeDetails = {};
-    var meter = el("div", { class: "lux-req-meter" }, [el("i", {}), el("i", {})]);
-    var archiveState = el("p", { class: "lux-req-state" });
     var hasServer = function (c) { return c.layout.server; };
     var hasDsp = function (c) { return c.layout.dsp; };
     var form = el("form", { class: "lux-req-form", "aria-label": "Choices" }, [
@@ -710,66 +547,27 @@
         when(hasServer, radios("server", "Media server"))
       ]),
       when(hasServer, group("The music", [
+        number("amount", "Size", "TB"),
+        radios("place", "Kept on")
+      ])),
+      when(hasDsp, group("The sound", [
         el("div", { class: "lux-req-row" }, [
-          number("tb", "Size", "TB", { max: DATA.music.maxTb, step: "any" },
-            function (value) { return { unit: "tb", amount: value }; }, function (c) { return Math.round(c.tb * 100) / 100; }),
-          number("tracks", "Tracks", "", { max: DATA.music.maxTracks, step: 1, inputmode: "numeric" },
-            function (value) { return { unit: "tracks", amount: Math.round(value) }; }, function (c) { return Math.round(c.ownTracks); })
-        ]),
-        select("format", "Main format", FIELDS.format.options),
-        radios("growth", "Growth to plan for"),
-        when(function (c) { return c.roon; }, number("streaming", "Tracks added from streaming services", "", { max: DATA.music.maxTracks, step: 1, inputmode: "numeric" },
-          function (value) { return { streaming: Math.round(value) }; }, function () { return state.streaming; }))
-      ])),
-      when(hasServer, group("Where the music is kept", [
-        radios("source", "Place"),
-        when(function (c) { return c.archive; }, el("div", { class: "lux-req-archive" }, [
-          radios("mode", "Mode", function (key) { return (modeDetails[key] = el("small", {})); }, { disks: 0, size: 0 }),
-          el("div", { class: "lux-req-row" }, [
-            select("disks", "Number of disks", function (c) {
-              var mode = DATA.modes[c.archive.mode], list = [];
-              for (var disks = mode.min; disks <= mode.max; disks++) list.push([disks, String(disks)]);
-              return list;
-            }, function (c) { return c.archive.disks; }),
-            select("size", "Size of each", function (c) {
-              return DATA.disks.sizes.map(function (size) {
-                var small = usable(c.archive.mode, c.archive.disks, size) * DATA.disks.limit < c.tb - 1e-9;
-                return [size, size + " TB" + (small ? " · too small" : "")];
-              });
-            }, function (c) { return c.archive.size; })
-          ]),
-          meter, archiveState
-        ]))
-      ])),
-      when(hasDsp, group("Sound processing", [
-        el("div", { class: "lux-req-row long" }, [
-          select("processing", "Processing", PROCESSING),
-          when(function (c) { return c.processing !== "none"; }, select("engine", "Processing on", ENGINES))
+          select("processing", "Output"),
+          when(function (c) { return c.processing !== "none"; }, select("engine", "Processing on"))
         ]),
         radios("players", "Players at the same time")
-      ])),
-      when(hasDsp, group("Remote access", [
-        select("remote", "Format outside the home", FIELDS.remote.options),
-        when(function (c) { return c.remote !== "off"; }, radios("listeners", "Listeners outside at the same time"))
-      ])),
-      group("Backup", [
-        el("div", { class: "lux-req-row" }, [
-          radios("backup", "Scheduled backup"),
-          when(function (c) { return c.backup; }, number("copies", "Backups kept", "", { min: FIELDS.copies.min, max: FIELDS.copies.max, step: 1, inputmode: "numeric" },
-            function (value) { return { copies: value }; }, function () { return state.copies; }))
-        ])
-      ])
+      ]))
     ]);
     form.addEventListener("submit", function (event) { event.preventDefault(); });
 
     // Results
-    var list = el("div", { class: "lux-req-rows" }), notes = el("ul", { class: "lux-req-notes" });
+    var list = el("div", { class: "lux-req-rows" });
     var live = el("p", { class: "lux-req-live", "aria-live": "polite" });
     var reset = el("button", { type: "button", class: "lux-req-reset" }, ["Reset"]);
     reset.addEventListener("click", function () { change(normalize({})); });
     var results = el("section", { class: "lux-req-results", id: "lux-req-results", tabindex: "-1", "aria-label": "Requirements" }, [
       el("div", { class: "lux-req-head", "aria-hidden": "true" }, [el("span", {}, ["Minimum"]), el("span", {}, ["Recommended"])]),
-      list, notes, live, reset
+      list, live, reset
     ]);
 
     /** A value of a row, named for screen readers */
@@ -802,41 +600,19 @@
     }
 
     function update() {
-      var c = compute(state), text = describe(c);
+      var c = compute(state), rows = describe(c);
       shown.forEach(function (entry) { entry[0].hidden = !entry[1](c); });
       Object.keys(controls).forEach(function (key) { controls[key](c); });
 
-      if (c.archive) {
-        var a = c.archive;
-        Object.keys(DATA.modes).forEach(function (mode) {
-          var proposal = a.proposals[mode], spec = DATA.modes[mode];
-          controls.mode.inputs[mode].disabled = !proposal;
-          var facts = proposal
-            ? [spec.zfs, diskText(proposal.disks, proposal.size), tbText(usable(mode, proposal.disks, proposal.size)) + " usable", failures(spec.fail(proposal.disks))]
-            : [spec.zfs, "too much music for this mode"];
-          modeDetails[mode].replaceChildren.apply(modeDetails[mode], facts.map(function (fact) { return el("span", {}, [fact]); }));
-        });
-        var full = Math.min(1, c.tb / a.usable), grown = Math.min(1 - full, (c.need - c.tb) / a.usable);
-        meter.children[0].style.width = full * 100 + "%";
-        meter.children[1].style.width = grown * 100 + "%";
-        archiveState.className = "lux-req-state " + a.state;
-        archiveState.replaceChildren(
-          el("b", {}, [{ fits: "Room for the growth", tight: "Fits today, tight with the growth", small: "Too small" }[a.state]]),
-          el("span", {}, [tbText(a.usable) + " usable"]),
-          el("span", {}, [failures(a.fail)]));
-      }
-
-      list.replaceChildren.apply(list, text.rows.map(drawRow));
-      notes.replaceChildren.apply(notes, text.notes.map(function (note) { return el("li", { class: note[0] }, [note[1]]); }));
-      notes.hidden = text.notes.length === 0;
-      var brief = text.rows.filter(function (entry) { return ["cpu", "ram", "system", "disks"].indexOf(entry.key) >= 0; });
+      list.replaceChildren.apply(list, rows.map(drawRow));
+      var brief = rows.filter(function (entry) { return ["cpu", "ram", "system", "disks"].indexOf(entry.key) >= 0; });
       bar.replaceChildren.apply(bar, [el("span", {}, ["", "Min", "Rec"].map(function (title) { return el("small", {}, [title]); }))].concat(brief.map(function (entry) {
         return el("span", {}, [el("small", {}, [entry.label]), el("b", {}, [entry.min.value]), el("b", {}, [entry.rec.value])]);
       })));
       bar.setAttribute("aria-label", spoken(brief));
       clearTimeout(announceTimer);
       announceTimer = setTimeout(function () {
-        live.textContent = spoken(text.rows) + ".";
+        live.textContent = spoken(rows) + ".";
       }, 800);
     }
 
@@ -847,9 +623,6 @@
       update();
       root.scrollIntoView();
     });
-
-    // The typical setups of the page load in the calculator
-    document.querySelectorAll("a[data-setup]").forEach(function (link) { link.setAttribute("href", link.dataset.setup); });
 
     root.append(form, results, bar);
     root.hidden = false;

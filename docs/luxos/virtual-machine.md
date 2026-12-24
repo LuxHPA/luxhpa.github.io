@@ -50,7 +50,7 @@ Download the ISO and [check it](installation-stick.md#2-check-the-download). The
 
 The type `host` gives the machine all the instructions of the processor, which the sound processing uses.
 
-**Memory.** Keep **Minimum memory** equal to **Memory**: with a lower value the host can [take memory back](https://pve.proxmox.com/pve-docs/chapter-qm.html#qm_memory) while the services run. The [requirements](requirements.md#memory) tell how much an archive adds.
+**Memory.** Keep **Minimum memory** equal to **Memory**: with a lower value the host can [take memory back](https://pve.proxmox.com/pve-docs/chapter-qm.html#qm_memory) while the services run.
 
 ### Install
 
