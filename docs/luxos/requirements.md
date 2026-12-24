@@ -11,7 +11,7 @@ Lux OS turns a 64-bit PC into a music appliance. What the PC needs depends on wh
 
 <div id="lux-req" class="lux-req" hidden></div>
 
-**Minimum** serves the library of today. **Recommended** adds the growth you plan for and leaves room to spare. **Copy link** copies the address of this page with your choices in it.
+**Minimum** serves the library of today. **Recommended** adds the growth you plan for and leaves room to spare.
 
 ## Typical setups
 

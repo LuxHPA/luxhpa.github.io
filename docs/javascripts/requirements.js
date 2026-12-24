@@ -765,18 +765,11 @@
     // Results
     var list = el("div", { class: "lux-req-rows" }), notes = el("ul", { class: "lux-req-notes" });
     var live = el("p", { class: "lux-req-live", "aria-live": "polite" });
-    var copy = el("button", { type: "button" }, ["Copy link"]), reset = el("button", { type: "button" }, ["Reset"]);
-    copy.addEventListener("click", function () {
-      history.replaceState(history.state, "", toHash(state));
-      navigator.clipboard.writeText(location.href).then(function () {
-        copy.textContent = "Copied";
-        setTimeout(function () { copy.textContent = "Copy link"; }, 2000);
-      }, function () { copy.textContent = "Not copied"; });
-    });
+    var reset = el("button", { type: "button", class: "lux-req-reset" }, ["Reset"]);
     reset.addEventListener("click", function () { change(normalize({})); });
     var results = el("section", { class: "lux-req-results", id: "lux-req-results", tabindex: "-1", "aria-label": "Requirements" }, [
       el("div", { class: "lux-req-head", "aria-hidden": "true" }, [el("span", {}, ["Minimum"]), el("span", {}, ["Recommended"])]),
-      list, notes, live, el("div", { class: "lux-req-actions" }, [copy, reset])
+      list, notes, live, reset
     ]);
 
     /** A value of a row, named for screen readers */
