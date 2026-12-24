@@ -11,7 +11,7 @@ Lux OS turns a 64-bit PC into a music appliance. What the PC needs depends on wh
 
 <div id="lux-req" class="lux-req" hidden></div>
 
-**Minimum** serves the library of today. **Recommended** adds the growth you plan for and leaves room to spare. Open a requirement to see what makes it up. **Copy link** copies the address of this page with your choices in it.
+**Minimum** serves the library of today. **Recommended** adds the growth you plan for and leaves room to spare. **Copy link** copies the address of this page with your choices in it.
 
 ## Typical setups
 
@@ -23,8 +23,8 @@ Choose a setup to load it in the calculator.
 |---|---|---|---|---|---|
 | <a href="#lux-req" data-setup="#setup:layout=playerOnly">LuxPlayer alone, music from another server</a> | Minimum<br>Recommended | 4&nbsp;cores,&nbsp;entry&nbsp;level<br>4&nbsp;cores,&nbsp;from&nbsp;2017 | 2&nbsp;GB<br>4&nbsp;GB | 32&nbsp;GB<br>64&nbsp;GB | – |
 | <a href="#lux-req" data-setup="#setup:amount=1&amp;format=cd&amp;source=disk">LMS and LuxPlayer, 1 TB of CD-quality music on an attached disk</a> | Minimum<br>Recommended | 4&nbsp;cores,&nbsp;entry&nbsp;level<br>4&nbsp;cores,&nbsp;from&nbsp;2017 | 4&nbsp;GB<br>4&nbsp;GB | 32&nbsp;GB<br>64&nbsp;GB | 1&nbsp;×&nbsp;2&nbsp;TB<br>1&nbsp;×&nbsp;2&nbsp;TB |
-| <a href="#lux-req" data-setup="#setup:server=roon">Roon Server and LuxPlayer, 2 TB of CD and hi-res in a mirror</a> | Minimum<br>Recommended | 4&nbsp;cores,&nbsp;from&nbsp;2017<br>4&nbsp;cores,&nbsp;from&nbsp;2017 | 4&nbsp;GB<br>8&nbsp;GB | 64&nbsp;GB<br>128&nbsp;GB | 2&nbsp;×&nbsp;3&nbsp;TB<br>2&nbsp;×&nbsp;4&nbsp;TB |
-| <a href="#lux-req" data-setup="#setup:layout=serverOnly&amp;server=roon&amp;amount=8&amp;mode=raidz2&amp;players=3&amp;processing=dsd128">Roon Server, 8 TB in double parity, 3 players with DSD128 output</a> | Minimum<br>Recommended | 6&nbsp;cores,&nbsp;from&nbsp;2018<br>6&nbsp;cores,&nbsp;from&nbsp;2018 | 16&nbsp;GB<br>16&nbsp;GB | 64&nbsp;GB<br>128&nbsp;GB | 4&nbsp;×&nbsp;6&nbsp;TB<br>4&nbsp;×&nbsp;8&nbsp;TB |
+| <a href="#lux-req" data-setup="#setup:server=roon">Roon Server and LuxPlayer, 2 TB of CD and hi-res in a mirror</a> | Minimum<br>Recommended | 4&nbsp;cores,&nbsp;from&nbsp;2017<br>4&nbsp;cores,&nbsp;from&nbsp;2017 | 16&nbsp;GB<br>16&nbsp;GB | 64&nbsp;GB<br>128&nbsp;GB | 2&nbsp;×&nbsp;3&nbsp;TB<br>2&nbsp;×&nbsp;4&nbsp;TB |
+| <a href="#lux-req" data-setup="#setup:layout=serverOnly&amp;server=roon&amp;amount=8&amp;mode=raidz2&amp;players=3&amp;processing=dsd128">Roon Server, 8 TB in double parity, 3 players with DSD128 output</a> | Minimum<br>Recommended | 6&nbsp;cores,&nbsp;from&nbsp;2018<br>6&nbsp;cores,&nbsp;from&nbsp;2018 | 32&nbsp;GB<br>32&nbsp;GB | 64&nbsp;GB<br>128&nbsp;GB | 4&nbsp;×&nbsp;6&nbsp;TB<br>4&nbsp;×&nbsp;8&nbsp;TB |
 
 <!-- end of typical setups -->
 
@@ -42,25 +42,19 @@ ECC memory and a UPS are good to have. OpenZFS [recommends ECC highly and does n
 
 ## Memory
 
-The memory is the sum of what runs, measured on Lux OS: the system with Admin and Webserver, LuxDSP with each player, LuxPlayer, LMS and the cache of the archive. The figures for Roon Server come from Roon and its users. The recommended size adds 1 GB to spare. The result is the next size on sale; a total up to 5% over a size stays on that size.
+The memory is the sum of what runs. The system with Admin and Webserver, LuxDSP with each player, LuxPlayer and LMS are measured on Lux OS; the figures for Roon Server come from Roon and its users; an archive adds its share. The recommended size adds 1 GB to spare. The result is the next size on sale; a total up to 5% over a size stays on that size.
 
 ### An archive and its cache
 
 An archive uses ZFS, which keeps recently read data in memory. This cache [takes most of the free memory](https://raw.githubusercontent.com/openzfs/zfs/zfs-2.3.4/module/os/linux/zfs/arc_os.c) and gives it back when a service asks for it, so a PC with an archive shows little free memory even at rest.
 
-The size of the archive in TB weighs little on the memory:
-
-- OpenZFS asks for [at least 2 GB, and 8 GB or more for the best performance](https://openzfs.github.io/openzfs-docs/Project%20and%20Community/FAQ.html), whatever the TB.
-- TrueNAS counts disks: [8 GB up to eight, then 1 GB for each further disk](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalehardwareguide/).
-- The figure of 1 GB for each TB is a [rule of thumb of Proxmox](https://pve.proxmox.com/wiki/ZFS_on_Linux), a system for virtual machines, which by default limits the same cache to 10% of the memory.
-
-Music is read in sequence, one track after the other, and a disk delivers it many times faster than it plays. The cache helps while you browse and while the library is scanned. For the minimum the calculator counts 0.25 GB: on a PC with 4 GB the cache shrank to 0.7 GB within two seconds when a program asked for memory. For the recommended it counts 1 GB up to 4 TB of music, 2 GB up to 20 TB and 4 GB above, and at least 8 GB in all for a PC with an archive. Lux OS leaves deduplication, the feature of ZFS that needs a lot of memory, off.
+The calculator adds 4 GB for the archive and 0.5 GB for each TB of its space, on top of the memory of the services. The cache makes browsing and the scan of the library faster. With less memory the archive works all the same, only more slowly: OpenZFS asks for [at least 2 GB, and 8 GB or more for the best performance](https://openzfs.github.io/openzfs-docs/Project%20and%20Community/FAQ.html). Lux OS leaves deduplication, the feature of ZFS that needs a lot of memory, off.
 
 ### Roon Server and the library
 
 Roon asks for [4 GB of memory, generally enough up to about 100,000 tracks, and recommends 8 GB or more](https://help.roonlabs.com/portal/en/kb/articles/roon-server-on-nas). The tracks added from streaming services count as much as the files.
 
-Users report about [5 GB in use with 107,000 tracks, and 7 to 8 GB during the nightly tasks](https://community.roonlabs.com/t/b1645-roon-2-65-ram-usage-feedback/317953), [6.5 GB with 129,000](https://community.roonlabs.com/t/b1648-roon-2-65-ram-usage-feedback/318494) and [about 25 GB with over a million](https://community.roonlabs.com/t/consider-ram-upgrade-for-large-music-collection-1000k-tracks-ref-xd5bk4/299955). The calculator follows these figures for the recommended size.
+Users report about [5 GB in use with 107,000 tracks, and 7 to 8 GB during the nightly tasks](https://community.roonlabs.com/t/b1645-roon-2-65-ram-usage-feedback/317953), [6.5 GB with 129,000](https://community.roonlabs.com/t/b1648-roon-2-65-ram-usage-feedback/318494) and [about 25 GB with over a million](https://community.roonlabs.com/t/consider-ram-upgrade-for-large-music-collection-1000k-tracks-ref-xd5bk4/299955). The calculator counts 4 GB for the minimum and 8 GB for the recommended up to 100,000 tracks, for Roon Server alone. Above, it follows the figures of the users, and the recommended covers the nightly tasks too.
 
 ### LMS and the library
 

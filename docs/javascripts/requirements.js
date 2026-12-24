@@ -82,25 +82,22 @@
       lmsScan: { base: 0.32, perThousand: 0.021, most: 1.36 },
       // Official: the Maximum database cache of LMS, meant for over 50,000 tracks https://lyrion.org/faq/scanning/
       lmsLarge: { tracks: 50000, gb: 0.5 },
-      // Official: 4 GB of memory for the whole server up to about 100,000 tracks
+      // Roon Server, up to some tracks. Official: 4 GB up to about 100,000 tracks, 8 GB recommended
       // https://help.roonlabs.com/portal/en/kb/articles/roon-server-on-nas
-      roonMin: { tracks: 100000, gb: 2.5 },
-      // [tracks, GB]. Community: 107,000 and 145,000 tracks https://community.roonlabs.com/t/b1645-roon-2-65-ram-usage-feedback/317953
+      roon: { tracks: 100000, min: 4, rec: 8 },
+      // Above them, [tracks, GB in use]. Community: 107,000 and 145,000 tracks
+      // https://community.roonlabs.com/t/b1645-roon-2-65-ram-usage-feedback/317953
       // 129,000 https://community.roonlabs.com/t/b1648-roon-2-65-ram-usage-feedback/318494 ; over 1,000,000
       // https://community.roonlabs.com/t/consider-ram-upgrade-for-large-music-collection-1000k-tracks-ref-xd5bk4/299955
       // The other points are interpolated
-      roon: [[10000, 2.5], [50000, 4], [100000, 6], [150000, 7], [250000, 9], [500000, 14], [1000000, 25]],
-      // ZFS cache. Measured: it shrinks within seconds when a service asks for memory, down to 1/32 of the total.
-      // zfs is an estimate, [music in TB up to, GB]: playback reads in sequence and gains little from it
-      zfsMin: 0.25,
-      zfs: [[4, 1], [20, 2], [Infinity, 4]],
+      roonLarge: [[100000, 6], [150000, 7], [250000, 9], [500000, 14], [1000000, 25]],
+      // Community: what the nightly tasks add, 7 to 8 GB in place of 5 (the first of the pages above)
+      roonNight: 2,
+      // Estimate: what an archive takes, and what each TB of its space adds
+      zfs: 4,
+      zfsPerTb: 0.5,
       // Measured: every layout without LMS runs in 1 GB. The recommended is an estimate
-      floor: { min: 2, rec: 4 },
-      // Official: https://help.roonlabs.com/portal/en/kb/articles/roon-server-on-nas
-      floorRoon: 8,
-      // Official: https://openzfs.github.io/openzfs-docs/Project%20and%20Community/FAQ.html
-      // and https://www.truenas.com/docs/scale/25.10/gettingstarted/scalehardwareguide/
-      floorArchive: 8
+      floor: { min: 2, rec: 4 }
     },
 
     cpu: {
@@ -367,18 +364,22 @@
     }
     if (c.layout.player) add(ram.luxPlayer, ram.luxPlayer);
     if (c.layout.server && c.roon) {
-      add(c.tracks.min <= ram.roonMin.tracks ? ram.roonMin.gb : interpolate(ram.roon, c.tracks.min), interpolate(ram.roon, c.tracks.rec));
+      var large = function (kind) { return c.tracks[kind] > ram.roon.tracks ? interpolate(ram.roonLarge, c.tracks[kind]) : 0; };
+      add(large("min") || ram.roon.min, large("rec") ? large("rec") + ram.roonNight : ram.roon.rec);
     } else if (c.layout.server) {
       var rest = function (kind) { return ram.lms + ram.lmsPerThousand * c.tracks[kind] / 1000; };
       var scan = function (kind) { return Math.min(ram.lmsScan.most, ram.lmsScan.base + ram.lmsScan.perThousand * c.tracks[kind] / 1000); };
       add(rest("min"), rest("rec") + (c.tracks.rec > ram.lmsLarge.tracks ? ram.lmsLarge.gb : 0));
       add(scan("min"), scan("rec"));
     }
-    if (c.archive) add(ram.zfsMin, step(ram.zfs, c.need));
+    if (c.archive) {
+      var a = c.archive;
+      var zfs = function (size) { return ram.zfs + ram.zfsPerTb * usable(a.mode, a.disks, size || a.size); };
+      add(zfs(a.minSize), zfs(a.recSize));
+    }
     add(0, ram.spare);
 
-    var floors = { min: ram.floor.min, rec: Math.max(ram.floor.rec, c.roon ? ram.floorRoon : 0, c.archive ? ram.floorArchive : 0) };
-    function size(kind) { return fit(ram.sizes, Math.max(floors[kind], total[kind] / ram.tolerance)); }
+    function size(kind) { return fit(ram.sizes, Math.max(ram.floor[kind], total[kind] / ram.tolerance)); }
     return { total: total, min: size("min"), rec: size("rec") };
   }
 
