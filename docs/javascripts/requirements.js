@@ -129,7 +129,7 @@
       // Community: 156 MB of library for 58,000 tracks, 900 MB of artwork for 70,000 (forums.lyrion.org)
       lms: 0.2,
       lmsPerThousand: 0.015,
-      // Lux OS: InstallerOptions.cs, and the estimate of twice the space in use as recommended
+      // Estimate: room for updates and for the services to grow, and twice as much as recommended
       floor: { min: 32, rec: 64 },
       // Official: https://help.roonlabs.com/portal/en/kb/articles/roon-server-on-nas
       floorRoon: { min: 64, rec: 128 }
