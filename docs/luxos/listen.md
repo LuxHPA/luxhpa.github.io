@@ -21,9 +21,9 @@ Open `http://lux-living-room.local:9000`:
 In the Roon app, on the same network:
 
 1. Choose the Roon Server with the name of the appliance and sign in.
-2. In **Settings > Storage** press **Add folder** and choose `/Music`.
+2. In **Settings → Storage** press **Add folder** and choose `/Music`.
 3. Turn on the Squeezebox support: see [With Roon](../luxdsp/first-start.md#with-roon).
-4. After [activating the player](#activate-the-player), turn it on in **Settings > Audio**.
+4. After [activating the player](#activate-the-player), turn it on in **Settings → Audio**.
 
 Until step 3 LuxDSP reads **Source: disconnected**:
 

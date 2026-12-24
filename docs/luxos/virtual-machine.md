@@ -46,12 +46,12 @@ qm sendkey 100 alt-f2
 | Problem | What to do |
 |---|---|
 | *Access Denied*, or back to the boot manager | Remove the EFI disk and add a new one with **Pre-Enroll keys** off |
-| The installation starts again | In **Options > Boot Order** put the disk before the CD/DVD drive |
+| The installation starts again | In **Options → Boot Order** put the disk before the CD/DVD drive |
 | **Network not connected**, or an address of another network | Check **Bridge** and VLAN of the network card |
 
 ### A USB DAC
 
-1. In **Hardware** press **Add > USB Device**, choose **Use USB Vendor/Device ID** and the DAC.
+1. In **Hardware** press **Add → USB Device**, choose **Use USB Vendor/Device ID** and the DAC.
 2. Shut the machine down and start it again.
 
 If the sound has interruptions, pass the whole USB controller, as for a [graphics card](#a-graphics-card).
@@ -86,7 +86,7 @@ An [archive](archives.md) needs real disks. If the host already protects its sto
 
 1. In the firmware of the host turn on **VT-d** (Intel), **IOMMU** or **AMD-Vi** (AMD).
 2. Prepare the host as in [PCI Passthrough](https://pve.proxmox.com/wiki/PCI_Passthrough).
-3. With the machine off press **Hardware > Add > PCI Device**, choose **Raw Device** and the card, turn on **All Functions** and **PCI-Express**, and keep **Primary GPU** off.
+3. With the machine off press **Hardware → Add → PCI Device**, choose **Raw Device** and the card, turn on **All Functions** and **PCI-Express**, and keep **Primary GPU** off.
 
 ## VirtualBox
 
@@ -96,8 +96,8 @@ An [archive](archives.md) needs real disks. If the host already protects its sto
     - **Install OS Using Unattended Installation**: off
     - **Disk Size**: 64 GB, or at least 32
     - **Use EFI**: on
-2. In **Settings > System** check that **Enable Secure Boot** is off.
-3. In **Settings > Network** set **Attached to** to the bridged mode, on the Ethernet card.
-4. For a USB DAC, in **Settings > USB** choose **xHCI** and add a filter for the DAC.
+2. In **Settings → System** check that **Enable Secure Boot** is off.
+3. In **Settings → Network** set **Attached to** to the bridged mode, on the Ethernet card.
+4. For a USB DAC, in **Settings → USB** choose **xHCI** and add a filter for the DAC.
 5. Start the machine and [choose the disk](install.md#choose-the-disk).
 6. At the end remove the ISO in the **Devices** menu, then press **Restart**.

@@ -58,4 +58,4 @@ To change the key or the password, choose **Turn off**, then **Turn on**.
 
 ## Time zone
 
-It sets the times of backups and checks. In **Settings → Time zone** choose **Manage**, pick the zone and choose **Apply**.
+In **Settings → Time zone** choose **Manage**, pick the zone and choose **Apply**.

@@ -1,7 +1,5 @@
 # Backup and restore
 
-A backup holds the settings and the data of the services. Restored on a reinstalled or new PC, it brings the appliance back.
-
 ## What is in it
 
 | In the backup | Left out |
@@ -56,7 +54,7 @@ Copy the file, with the same name, into the folder `lux-backups` in the root of 
 5. In **Destination** fill in the fields and choose **Search**.
 6. In **Backup** choose the one to use.
 7. If **Music** opens, connect the sources it lists.
-8. Choose the **Graphics card**, then **Install** in **Summary**.
+8. In **Graphics card** choose the card or **Processor**, then press **Install** in **Summary**.
 
 [![Restore from backup, with the backup found on the USB disk](../assets/screenshots/luxos-backup-restore.png)](../assets/screenshots/luxos-backup-restore.png)
 

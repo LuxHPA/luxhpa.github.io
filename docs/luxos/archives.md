@@ -7,14 +7,14 @@ An archive joins one or more disks with ZFS. With two or more it goes on playing
 
 ## Modes
 
-| Mode | Disks | Space, with 4 TB disks | Disks that can fail | Suited to |
-|---|---|---|---|---|
-| **Single disk** | 1 | 4 TB | 0 | One disk |
-| **Mirror** | 2 or more | 4 TB | All but one | Two disks |
-| **Single parity** | 3 or more | 8 TB with 3, 12 TB with 4 | 1 | Three disks |
-| **Double parity** | 4 or more | 8 TB with 4 | 2 | Four disks or more, or from 8 TB each |
+| Mode | Disks | Space, with 4 TB disks | Disks that can fail |
+|---|---|---|---|
+| **Single disk** | 1 | 4 TB | 0 |
+| **Mirror** | 2 or more | 4 TB | All but one |
+| **Single parity** | 3 or more | 8 TB with 3, 12 TB with 4 | 1 |
+| **Double parity** | 4 or more | 8 TB with 4 | 2 |
 
-The mode stays for the life of the archive. The smallest disk sets how much each of the others gives.
+With four disks or more choose **Double parity**. The mode is chosen once. With disks of different sizes, each gives the space of the smallest.
 
 ## Create an archive
 

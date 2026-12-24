@@ -26,7 +26,6 @@ Click a disk to open its [details](archives.md#details-of-a-disk).
 | State | What to do |
 |---|---|
 | **Stopped** | Normal during a backup; otherwise restart the PC |
-| **Not installed** | [Install it](services.md#install) if you need it |
 | **Unknown** | [Restart Docker](console.md#recovery-menu) |
 | **Not managed** | A container with that name was created by hand |
 

@@ -1,6 +1,6 @@
 # Updates of Lux OS
 
-Settings, services, archives and music stay. The new version goes in the free slot of the system disk, A or B, and starts at the next restart.
+Settings, services, archives and music stay.
 
 ![The Lux OS card with version 0.2.0 available](../assets/screenshots/luxos-updates-available.png)
 
