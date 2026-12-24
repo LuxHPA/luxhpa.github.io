@@ -25,7 +25,7 @@
 | *Docker unreachable*, or services in the **Unknown** state | [Restart Docker](console.md#recovery-menu), then restart the PC |
 | **Not reachable** next to **Available** | Check the internet connection, then **Check for updates** |
 | **Install** is off on a media server | [Change the media server](services.md#change-the-media-server) |
-| After an update the version is still the old one | [When the new version does not work](updates.md#when-the-new-version-does-not-work) |
+| After an update the version is still the old one | [When the new version of Lux OS does not work](services.md#when-the-new-version-of-lux-os-does-not-work) |
 
 ## Music
 

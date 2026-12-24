@@ -25,7 +25,6 @@ nav = [
     { "Admin" = [
       { "Status" = "luxos/status.md" },
       { "Services" = "luxos/services.md" },
-      { "Updates" = "luxos/updates.md" },
       { "Music" = "luxos/music.md" },
       { "Archives" = "luxos/archives.md" },
       { "Backup and restore" = "luxos/backup.md" },

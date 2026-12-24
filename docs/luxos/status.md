@@ -27,4 +27,4 @@ Click a disk to open its [details](archives.md#details-of-a-disk).
 | **Unknown** | [Restart Docker](console.md#recovery-menu) |
 | **Not managed** | A container with that name was created by hand |
 
-**Update** shows a newer version: see [Update a service](services.md#update) and [Updates of Lux OS](updates.md).
+**Update** shows a newer version: see [Update](services.md#update).
