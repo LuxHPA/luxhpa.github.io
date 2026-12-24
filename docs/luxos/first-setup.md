@@ -45,13 +45,15 @@ Press **Next** to keep the connection in use. [Remote access](remote-access.md) 
 
 Choose **New configuration**, or **Restore from backup** to bring back an appliance: see [Restore](backup.md#restore).
 
-## 4. Layout
+## 4. Services
 
-![The Layout step](../assets/screenshots/luxos-setup-layout.png)
+![The Services step](../assets/screenshots/luxos-setup-services.png)
 
-See [Which layout to choose](overview.md#which-layout-to-choose).
+Tick what to install: see [Which services to install](overview.md#which-services-to-install). You can [change it later](services.md).
 
 ## 5. Music
+
+Only with LMS or Roon Server.
 
 | Your music | Choose |
 |---|---|
@@ -91,19 +93,15 @@ With **Local disks** you can turn on the [home share](music.md#home-share), to c
 
 If it fails, see [Network share](music.md#network-share).
 
-## 6. Media server
+## 6. Graphics card
 
-![The Media server step](../assets/screenshots/luxos-setup-media-server.png)
-
-Choose **LMS**, or **Roon Server** if you have a Roon subscription. You can [change it later](services.md#change-the-media-server).
-
-## 7. Graphics card
+Only with LuxDSP.
 
 ![The Graphics card step](../assets/screenshots/luxos-setup-graphics.png)
 
 Choose the card or **Processor**. **Check** tries the card. LuxDSP uses it according to [Processing on](../luxdsp/settings.md#processing-on).
 
-## 8. Summary
+## 7. Summary
 
 ![The Summary step](../assets/screenshots/luxos-setup-summary.png)
 

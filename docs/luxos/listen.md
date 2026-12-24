@@ -33,7 +33,7 @@ Until step 3 LuxDSP reads **Source: disconnected**:
 
 Open `http://lux-living-room.local:8790`:
 
-1. **Source**: press **Next**. In the layouts **Lux only** and **DSP only** choose **LMS** or **Roon** and write the address of its computer.
+1. **Source**: press **Next**. Without a media server on this PC choose **LMS** or **Roon** and write the address of its computer.
 
     ![The Source step with the LMS of the appliance](../assets/screenshots/luxos-listen-luxdsp-source.png)
 
@@ -70,7 +70,7 @@ If there is no sound, check the input of the DAC, then try another **Device** in
 
 ## Other players
 
-- **Another PC with Lux OS**: layout **Player only**.
+- **Another PC with Lux OS**: LuxPlayer alone.
 - **A computer**: [LuxPlayer](../luxplayer/install.md).
 - **An Android phone**: [LuxDroid](#luxdroid).
 

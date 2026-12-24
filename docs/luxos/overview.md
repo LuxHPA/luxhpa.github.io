@@ -15,15 +15,14 @@ Lux OS turns a 64-bit PC into a music appliance: music archive, media server, Lu
 
 `living-room` is the name chosen in the [first setup](first-setup.md#1-name). An appliance runs one media server: LMS or Roon Server.
 
-## Which layout to choose
+## Which services to install
 
-| You want | Layout | Installs |
-|---|---|---|
-| One PC beside the DAC that does everything | **All in one** | Media server, LuxDSP, LuxPlayer |
-| A server, with players in the rooms | **Server only** | Media server, LuxDSP |
-| LuxDSP for a media server you already have | **DSP only** | LuxDSP |
-| LuxDSP and the DAC, with a media server you already have | **Lux only** | LuxDSP, LuxPlayer |
-| A player for a LuxDSP on another computer | **Player only** | LuxPlayer |
+| You want | Services |
+|---|---|
+| One PC beside the DAC that does everything | LMS or Roon Server, LuxDSP, LuxPlayer |
+| A server, with players in the rooms | LMS or Roon Server, LuxDSP |
+| LuxDSP for a media server you already have | LuxDSP, and LuxPlayer with a DAC on this PC |
+| A player for a LuxDSP on another computer | LuxPlayer |
 
 ## Where to start
 

@@ -7,15 +7,6 @@
   /** Every coefficient. Units: GB = 10^9 bytes, TB = 10^12 bytes. Sources read on 24 December 2026. Measured:
    *  on Lux OS the same day, in a virtual machine with 6 threads of a Core i5-13500 and an NVMe disk */
   var DATA = {
-    layouts: {
-      // Lux OS: panel/LuxOs.Panel/Setup/ApplianceLayout.cs, names of Localization/Strings.resx
-      allInOne: { name: "All in one", server: true, dsp: true, player: true },
-      serverOnly: { name: "Server only", server: true, dsp: true, player: false },
-      dspOnly: { name: "DSP only", server: false, dsp: true, player: false },
-      luxOnly: { name: "Lux only", server: false, dsp: true, player: true },
-      playerOnly: { name: "Player only", server: false, dsp: false, player: true }
-    },
-
     // Estimate: FLAC, 70% CD quality, 25% 24/96, 5% 24/192, tracks of 4 minutes
     music: { maxTb: 80, tracksPerTb: 20000 },
 
@@ -78,7 +69,7 @@
       // Estimate: what an archive takes, and what each TB of its space adds
       zfs: 4,
       zfsPerTb: 0.5,
-      // Measured: every layout without LMS runs in 1 GB. The recommended is an estimate
+      // Measured: every set of services without LMS runs in 1 GB. The recommended is an estimate
       floor: { min: 2, rec: 4 }
     },
 
@@ -166,8 +157,9 @@
 
   /** The choices: default, and the options or the range that a value must respect */
   var FIELDS = {
-    layout: { value: "allInOne", options: names(DATA.layouts) },
-    server: { value: "lms", options: { lms: "LMS", roon: "Roon Server" } },
+    dsp: { value: "yes", options: { yes: "LuxDSP", no: "No" } },
+    player: { value: "yes", options: { yes: "LuxPlayer", no: "No" } },
+    server: { value: "lms", options: { lms: "LMS", roon: "Roon Server", none: "None" } },
     amount: { value: 2, min: 0, max: DATA.music.maxTb },
     place: { value: "mirror", options: PLACES },
     players: { value: 1, options: { 1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6" } },
@@ -273,15 +265,15 @@
   function computeRam(c) {
     var ram = DATA.ram, total = { min: ram.base, rec: ram.base };
     function add(min, rec) { total.min += min; total.rec += rec; }
-    if (c.layout.dsp) {
+    if (c.services.dsp) {
       var dsp = ram.dspIdle + ram.dspPerPlayer * c.players;
       add(dsp, dsp);
     }
-    if (c.layout.player) add(ram.luxPlayer, ram.luxPlayer);
-    if (c.layout.server && c.roon) {
+    if (c.services.player) add(ram.luxPlayer, ram.luxPlayer);
+    if (c.services.server && c.roon) {
       var large = c.tracks > ram.roon.tracks ? interpolate(ram.roonLarge, c.tracks) : 0;
       add(large || ram.roon.min, large ? large + ram.roonNight : ram.roon.rec);
-    } else if (c.layout.server) {
+    } else if (c.services.server) {
       var lms = ram.lms + ram.lmsPerThousand * c.tracks / 1000;
       var scan = Math.min(ram.lmsScan.most, ram.lmsScan.base + ram.lmsScan.perThousand * c.tracks / 1000);
       add(lms + scan, lms + scan + (c.tracks > ram.lmsLarge.tracks ? ram.lmsLarge.gb : 0));
@@ -300,9 +292,9 @@
   /** The processor: the class that has the points needed, null when none of the list does */
   function computeCpu(c) {
     var cpu = DATA.cpu;
-    var load = c.layout.dsp ? cpu.processing[c.processing][c.engine] : { t: 0, p: 0 };
-    var player = c.layout.player ? cpu.luxPlayer : 0;
-    var server = c.layout.server ? cpu.server[c.roon ? "roon" : "lms"] : 0;
+    var load = c.services.dsp ? cpu.processing[c.processing][c.engine] : { t: 0, p: 0 };
+    var player = c.services.player ? cpu.luxPlayer : 0;
+    var server = c.services.server ? cpu.server[c.roon ? "roon" : "lms"] : 0;
     var result = {};
     ["min", "rec"].forEach(function (kind) {
       var floor = c.roon ? step(cpu.roonFloor, c.tracks) : cpu.lmsFloor;
@@ -322,13 +314,13 @@
   /** The system disk: its two sizes, in GB; a size is null when the music needs more than one disk */
   function computeSystemDisk(c) {
     var disk = DATA.systemDisk, floors = c.roon ? disk.floorRoon : disk.floor;
-    var images = disk.images.base + (c.layout.dsp ? disk.images.dsp : 0) + (c.layout.player ? disk.images.player : 0) +
-      (c.layout.server ? disk.images[c.roon ? "roon" : "lms"] : 0);
+    var images = disk.images.base + (c.services.dsp ? disk.images.dsp : 0) + (c.services.player ? disk.images.player : 0) +
+      (c.services.server ? disk.images[c.roon ? "roon" : "lms"] : 0);
     var result = {};
     ["min", "rec"].forEach(function (kind) {
       var used = disk.system + images + disk.free;
       if (c.roon) used += disk.roon + disk.roonPerThousand * c.tracks / 1000;
-      else if (c.layout.server) used += disk.lms + disk.lmsPerThousand * c.tracks / 1000;
+      else if (c.services.server) used += disk.lms + disk.lmsPerThousand * c.tracks / 1000;
       // The recommended size leaves as much room again, music apart
       if (kind === "rec") used *= 2;
       if (c.place === "system") used += c.tb * 1000 / DATA.disks.plainShare;
@@ -341,9 +333,9 @@
   function computeNetwork(c) {
     var net = DATA.network;
     // The LuxPlayer of the appliance plays without the network
-    var away = c.layout.dsp ? Math.max(0, c.players - (c.layout.player ? 1 : 0)) : 0;
-    var home = c.layout.dsp ? away * net.home[c.processing] : net.home.none;
-    var reads = c.place === "share" || !c.layout.server && c.layout.dsp ? c.players * net.home.none : 0;
+    var away = c.services.dsp ? Math.max(0, c.players - (c.services.player ? 1 : 0)) : 0;
+    var home = c.services.dsp ? away * net.home[c.processing] : net.home.none;
+    var reads = c.place === "share" || !c.services.server && c.services.dsp ? c.players * net.home.none : 0;
     return { home: home, reads: reads, gigabit: home + reads > net.fastEthernet };
   }
 
@@ -353,17 +345,18 @@
    * @returns {object} the choices in force and each requirement, in numbers
    */
   function compute(choices) {
-    var state = normalize(choices), layout = DATA.layouts[state.layout];
-    var tb = layout.server ? state.amount : 0;
+    var state = normalize(choices);
+    var services = { server: state.server !== "none", dsp: state.dsp === "yes", player: state.player === "yes" };
+    var tb = services.server ? state.amount : 0;
     var c = {
-      layout: layout,
-      roon: layout.server && state.server === "roon",
+      services: services,
+      roon: state.server === "roon",
       tb: tb,
       tracks: tb * DATA.music.tracksPerTb,
-      place: layout.server ? state.place : null,
+      place: services.server ? state.place : null,
       processing: state.processing,
       engine: state.processing === "none" ? "cpu" : state.engine,
-      players: layout.dsp ? Number(state.players) : 1
+      players: services.dsp ? Number(state.players) : 1
     };
     if (DATA.modes[c.place]) {
       // A library too large for the mode goes to Double parity
@@ -418,7 +411,7 @@
       row("disks", "Music disks", one, one);
     }
 
-    if (c.layout.dsp) {
+    if (c.services.dsp) {
       var integrated = { value: "Graphics of the processor", detail: "Ryzen, Intel 6th gen or later" };
       var discrete = { value: "GeForce GTX 16, RTX 20", detail: "or later" };
       var none = { value: "Not needed" };
@@ -471,10 +464,9 @@
       return element;
     }
 
-    /** A radio group; a choice can carry a second line */
-    function radios(key, label, details) {
+    function radios(key, label) {
       var field = FIELDS[key], inputs = {};
-      var list = el("div", { class: "lux-req-options" + (details ? " lux-req-cards" : "") }, Object.keys(field.options).map(function (option) {
+      var list = el("div", { class: "lux-req-options" }, Object.keys(field.options).map(function (option) {
         var input = el("input", { type: "radio", name: "lux-req-" + key, value: option });
         input.addEventListener("change", function () {
           var choices = {};
@@ -482,7 +474,7 @@
           change(choices);
         });
         inputs[option] = input;
-        return el("label", {}, [input, el("span", {}, [el("b", {}, [field.options[option]])].concat(details ? [details(option)] : []))]);
+        return el("label", {}, [input, el("span", {}, [el("b", {}, [field.options[option]])])]);
       }));
       controls[key] = function (c) {
         var current = String(key === "place" && c.place || state[key]);
@@ -492,6 +484,21 @@
         });
       };
       return el("fieldset", { class: "lux-req-field" }, [el("legend", {}, [label]), list]);
+    }
+
+    /** The services as in the first setup: each on or off, and one media server at most */
+    function services() {
+      var entries = [["dsp", "yes", "no", "DSP"], ["player", "yes", "no", "Player"], ["server", "lms", "none", "Media server"], ["server", "roon", "none", "Media server"]];
+      return el("div", { class: "lux-req-options lux-req-cards" }, entries.map(function (entry) {
+        var input = el("input", { type: "checkbox", name: "lux-req-service", value: entry[0] + "-" + entry[1] });
+        input.addEventListener("change", function () {
+          var choices = {};
+          choices[entry[0]] = input.checked ? entry[1] : entry[2];
+          change(choices);
+        });
+        controls[input.value] = function () { input.checked = state[entry[0]] === entry[1]; };
+        return el("label", {}, [input, el("span", {}, [el("b", {}, [FIELDS[entry[0]].options[entry[1]]]), el("small", {}, [entry[3]])])]);
+      }));
     }
 
     function select(key, label) {
@@ -536,15 +543,11 @@
     }
 
     // Choices
-    var hasServer = function (c) { return c.layout.server; };
-    var hasDsp = function (c) { return c.layout.dsp; };
+    var hasServer = function (c) { return c.services.server; };
+    var hasDsp = function (c) { return c.services.dsp; };
     var form = el("form", { class: "lux-req-form", "aria-label": "Choices" }, [
       group("What it runs", [
-        radios("layout", "Layout", function (key) {
-          var layout = DATA.layouts[key];
-          return el("small", {}, [[layout.server && "Media server", layout.dsp && "LuxDSP", layout.player && "LuxPlayer"].filter(Boolean).join(" · ")]);
-        }),
-        when(hasServer, radios("server", "Media server"))
+        services()
       ]),
       when(hasServer, group("The music", [
         number("amount", "Size", "TB"),
