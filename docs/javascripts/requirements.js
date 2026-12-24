@@ -48,11 +48,8 @@
       limit: 0.9,
       // Estimate: share of an attached disk (ext4, NTFS, exFAT) that takes music
       plainShare: 0.95,
-      // Official: 20 TB at 250 MB/s takes about 22 hours https://www.truenas.com/blog/raid-levels-explained/
-      rebuildHoursPerTb: 1.1,
-      // Community: rebuilds of an archive in use https://forums.truenas.com/t/resilver-time/43151
-      rebuildInUse: 3,
-      // Estimate: disks from this size on call for double parity. Reason: the same TrueNAS page
+      // Estimate: disks from this size on call for double parity, since a rebuild takes about 1.1 hours for each TB
+      // https://www.truenas.com/blog/raid-levels-explained/
       largeTb: 8
     },
 
@@ -258,11 +255,6 @@
     return pairs[pairs.length - 1][1];
   }
 
-  /** The sums of the two columns of some lines */
-  function sums(lines) {
-    return lines.reduce(function (total, line) { return { min: total.min + line.min, rec: total.rec + line.rec }; }, { min: 0, rec: 0 });
-  }
-
   /** Linear interpolation over [x, y] points, flat before the first and on the last slope after the last */
   function interpolate(points, x) {
     if (x <= points[0][0]) return points[0][1];
@@ -361,39 +353,36 @@
       minSize: archiveSize(mode, disks, tb, DATA.disks.limit),
       // Disks larger than the proposal stay as the visitor chose them
       recSize: recSize && Math.max(recSize, size),
-      state: space * DATA.disks.limit < tb - 1e-9 ? "small" : space * DATA.disks.planned < need - 1e-9 ? "tight" : "fits",
-      rebuildHours: need / dataDisks(mode, disks) * DATA.disks.rebuildHoursPerTb
+      state: space * DATA.disks.limit < tb - 1e-9 ? "small" : space * DATA.disks.planned < need - 1e-9 ? "tight" : "fits"
     };
   }
 
-  /** The memory: its lines and its two sizes, in GB */
+  /** The memory: its two sums and its two sizes, in GB */
   function computeRam(c) {
-    var ram = DATA.ram, lines = [];
-    function add(label, min, rec) { lines.push({ label: label, min: min, rec: rec }); }
-    add("System, Admin and Webserver", ram.base, ram.base);
+    var ram = DATA.ram, total = { min: ram.base, rec: ram.base };
+    function add(min, rec) { total.min += min; total.rec += rec; }
     if (c.layout.dsp) {
       var dsp = ram.dspIdle + (c.dsdSource ? ram.dspPerDsdPlayer : ram.dspPerPlayer) * c.players;
-      add("LuxDSP, " + plural(c.players, "player"), dsp, dsp);
+      add(dsp, dsp);
     }
-    if (c.layout.player) add("LuxPlayer", ram.luxPlayer, ram.luxPlayer);
+    if (c.layout.player) add(ram.luxPlayer, ram.luxPlayer);
     if (c.layout.server && c.roon) {
-      add("Roon Server", c.tracks.min <= ram.roonMin.tracks ? ram.roonMin.gb : interpolate(ram.roon, c.tracks.min), interpolate(ram.roon, c.tracks.rec));
+      add(c.tracks.min <= ram.roonMin.tracks ? ram.roonMin.gb : interpolate(ram.roon, c.tracks.min), interpolate(ram.roon, c.tracks.rec));
     } else if (c.layout.server) {
       var rest = function (kind) { return ram.lms + ram.lmsPerThousand * c.tracks[kind] / 1000; };
       var scan = function (kind) { return Math.min(ram.lmsScan.most, ram.lmsScan.base + ram.lmsScan.perThousand * c.tracks[kind] / 1000); };
-      add("LMS", rest("min"), rest("rec") + (c.tracks.rec > ram.lmsLarge.tracks ? ram.lmsLarge.gb : 0));
-      add("LMS scan, at its peak", scan("min"), scan("rec"));
+      add(rest("min"), rest("rec") + (c.tracks.rec > ram.lmsLarge.tracks ? ram.lmsLarge.gb : 0));
+      add(scan("min"), scan("rec"));
     }
-    if (c.archive) add("ZFS cache", ram.zfsMin, step(ram.zfs, c.need));
-    add("Spare", 0, ram.spare);
+    if (c.archive) add(ram.zfsMin, step(ram.zfs, c.need));
+    add(0, ram.spare);
 
     var floors = { min: ram.floor.min, rec: Math.max(ram.floor.rec, c.roon ? ram.floorRoon : 0, c.archive ? ram.floorArchive : 0) };
-    var total = sums(lines);
     function size(kind) { return fit(ram.sizes, Math.max(floors[kind], total[kind] / ram.tolerance)); }
-    return { lines: lines, total: total, floors: floors, min: size("min"), rec: size("rec") };
+    return { total: total, min: size("min"), rec: size("rec") };
   }
 
-  /** The processor: the points needed and the class that has them; class null when none of the list does */
+  /** The processor: the class that has the points needed, null when none of the list does */
   function computeCpu(c) {
     var cpu = DATA.cpu;
     var load = c.layout.dsp ? cpu.processing[c.processing][c.engine] : { t: 0, p: 0 };
@@ -412,38 +401,36 @@
         var penalty = entry.penalty || 1;
         if (chosen === null && index >= floor && entry.single >= single * penalty && entry.multi >= multi * penalty) chosen = index;
       });
-      result[kind] = { single: single, multi: multi, floor: floor, index: chosen };
+      result[kind] = { index: chosen };
     });
     return result;
   }
 
-  /** The system disk: its lines and its two sizes, in GB; a size is null when the music needs more than one disk */
+  /** The system disk: its two sizes, in GB; a size is null when the music needs more than one disk */
   function computeSystemDisk(c) {
     var disk = DATA.systemDisk, floors = c.roon ? disk.floorRoon : disk.floor;
     var images = disk.images.base + (c.layout.dsp ? disk.images.dsp : 0) + (c.layout.player ? disk.images.player : 0) +
       (c.layout.server ? disk.images[c.roon ? "roon" : "lms"] : 0);
-    var result = { lines: [], floors: floors };
-    function add(label, amount) { result.lines.push({ label: label, min: amount("min"), rec: amount("rec") }); }
-    add("Lux OS, two copies", function () { return disk.system; });
-    add("Services", function () { return images; });
-    if (c.roon) add("Roon database", function (kind) { return disk.roon + disk.roonPerThousand * c.tracks[kind] / 1000; });
-    else if (c.layout.server) add("LMS library and artwork", function (kind) { return disk.lms + disk.lmsPerThousand * c.tracks[kind] / 1000; });
-    add("Free space", function () { return disk.free; });
-    // The recommended size leaves as much room again, music apart
-    var used = result.lines.reduce(function (sum, line) { return sum + line.rec; }, 0);
-    add("As much again", function (kind) { return kind === "min" ? 0 : used; });
-    if (c.source === "system") add("Music", function (kind) { return (kind === "min" ? c.tb : c.need) * 1000 / DATA.disks.plainShare; });
-    result.total = sums(result.lines);
-    ["min", "rec"].forEach(function (kind) { result[kind] = fit(disk.sizes, Math.max(floors[kind], result.total[kind])); });
+    var result = {};
+    ["min", "rec"].forEach(function (kind) {
+      var used = disk.system + images + disk.free;
+      if (c.roon) used += disk.roon + disk.roonPerThousand * c.tracks[kind] / 1000;
+      else if (c.layout.server) used += disk.lms + disk.lmsPerThousand * c.tracks[kind] / 1000;
+      // The recommended size leaves as much room again, music apart
+      if (kind === "rec") used *= 2;
+      if (c.source === "system") used += (kind === "min" ? c.tb : c.need) * 1000 / DATA.disks.plainShare;
+      result[kind] = fit(disk.sizes, Math.max(floors[kind], used));
+    });
     return result;
   }
 
-  /** The backups: the size of one and the space at the destination, in GB */
+  /** The backups: the space at the destination, in GB */
   function computeBackup(c) {
-    var result = { copies: c.copies };
+    var result = {};
     ["min", "rec"].forEach(function (kind) {
       var file = DATA.backup.settings + (c.roon ? DATA.backup.roonPerThousand[kind] * c.tracks[kind] / 1000 : 0);
-      result[kind] = { file: file, total: file * (c.copies + 1) };
+      // The new backup is written before the oldest is deleted
+      result[kind] = { total: file * (c.copies + 1) };
     });
     return result;
   }
@@ -460,7 +447,7 @@
       return mbps < 1 ? Math.ceil(mbps * 2) / 2 : Math.ceil(mbps);
     }
     return {
-      players: away, home: home, reads: reads, gigabit: home + reads > net.fastEthernet,
+      home: home, reads: reads, gigabit: home + reads > net.fastEthernet,
       upload: c.remote === "off" ? null : { min: upload(net.margins.min), rec: upload(net.margins.rec) }
     };
   }
@@ -518,7 +505,6 @@
 
   // ------------------------------------------------------- numbers and words
 
-  function count(number) { return Math.round(number).toLocaleString("en-US"); }
   function plural(number, word) { return number + " " + word + (number === 1 ? "" : "s"); }
   function decimals(number) { return number.toLocaleString("en-US", { maximumFractionDigits: number < 100 ? 1 : 0 }); }
   function gb(number) { return number >= 1000 ? decimals(number / 1000) + " TB" : decimals(number) + " GB"; }
@@ -529,68 +515,41 @@
   /** Space of a backup destination, rounded up to a number easy to read */
   function roundSpace(space) { return space < 10 ? Math.ceil(space) : Math.ceil(space / 5) * 5; }
 
-  /** What the page writes of the requirements: rows with their two values and lines, and the notes */
+  /** What the page writes of the requirements: rows with their two values, and the notes */
   function describe(c) {
     var rows = [], notes = [];
-    function row(key, label, min, rec, lines) { rows.push({ key: key, label: label, min: min, rec: rec, lines: lines }); }
+    function row(key, label, min, rec) { rows.push({ key: key, label: label, min: min, rec: rec }); }
 
     var classes = DATA.cpu.classes;
     function processor(kind) {
       var index = c.cpu[kind].index;
       return index === null ? { value: "High-end desktop", detail: "More than a desktop Core i5 of 2023" } : { value: classes[index].name, detail: classes[index].family };
     }
-    function offer(kind) {
-      var entry = classes[c.cpu[kind].index];
-      return entry ? count(entry.single) + " / " + count(entry.multi) : "–";
-    }
-    var cpuLines = [
-      { label: "One thread, points needed", min: count(c.cpu.min.single), rec: count(c.cpu.rec.single) },
-      { label: "All threads, points needed", min: count(c.cpu.min.multi), rec: count(c.cpu.rec.multi) },
-      { label: "Slowest of this class, one / all", min: offer("min"), rec: offer("rec"), total: true }
-    ];
-    if (c.roon) cpuLines.push({ label: "Lowest for Roon Server", min: classes[c.cpu.min.floor].name, rec: classes[c.cpu.rec.floor].name });
-    row("cpu", "Processor", processor("min"), processor("rec"), cpuLines);
+    row("cpu", "Processor", processor("min"), processor("rec"));
     if (c.cpu.min.index === null) notes.push(["warn", PROCESSING[c.processing] + " on " + ENGINES[c.engine] + ": too heavy to play in real time"]);
     else if (c.cpu.rec.index === null) notes.push(["warn", "Processor with little room to spare"]);
 
-    /** The lines of a sum in GB, with its total and its floors */
-    function sumLines(sum) {
-      function amount(number) { return number ? gb(number) : "–"; }
-      return sum.lines.map(function (line) { return { label: line.label, min: amount(line.min), rec: amount(line.rec) }; }).concat([
-        { label: "Total", min: gb(sum.total.min), rec: gb(sum.total.rec), total: true },
-        { label: "Never under", min: gb(sum.floors.min), rec: gb(sum.floors.rec) }
-      ]);
-    }
-    var ramLines = sumLines(c.ram);
-    if (c.layout.server) ramLines.unshift({ label: "Tracks in the library", min: count(c.tracks.min), rec: count(c.tracks.rec) });
-    row("ram", "Memory", { value: gb(c.ram.min) }, { value: gb(c.ram.rec) }, ramLines);
+    row("ram", "Memory", { value: gb(c.ram.min) }, { value: gb(c.ram.rec) });
 
     var disk = c.systemDisk;
     var largest = DATA.systemDisk.sizes[DATA.systemDisk.sizes.length - 1];
     function systemSize(size) { return size ? { value: gb(size), detail: c.roon ? "SSD" : undefined } : { value: "Over " + gb(largest) }; }
     var recDisk = systemSize(disk.rec);
     if (disk.rec) recDisk.detail = "SSD";
-    row("system", "System disk", systemSize(disk.min), recDisk, sumLines(disk));
+    row("system", "System disk", systemSize(disk.min), recDisk);
     if (!disk.min || !disk.rec) notes.push(["warn", "Too much music for the system disk: keep it in an archive"]);
 
     if (c.archive) {
       var a = c.archive, name = DATA.modes[a.mode].name;
       row("disks", "Music disks",
         a.minSize ? { value: diskText(a.disks, a.minSize), detail: name } : { value: "More disks" },
-        a.recSize ? { value: diskText(a.disks, a.recSize), detail: name } : { value: "More disks" },
-        [
-          { label: "Music, with growth", min: tbText(c.tb), rec: tbText(c.need) },
-          { label: "Space of the archive", min: a.minSize ? tbText(usable(a.mode, a.disks, a.minSize)) : "–", rec: a.recSize ? tbText(usable(a.mode, a.disks, a.recSize)) : "–" },
-          { label: "Filled up to", min: DATA.disks.limit * 100 + "%", rec: DATA.disks.planned * 100 + "%" },
-          { label: "Disks that can fail", min: String(a.fail), rec: String(a.fail) }
-        ].concat(a.fail ? [{ label: "Rebuild of a disk", min: "–", rec: hours(a.rebuildHours) + " to " + hours(a.rebuildHours * DATA.disks.rebuildInUse) }] : []));
+        a.recSize ? { value: diskText(a.disks, a.recSize), detail: name } : { value: "More disks" });
       notes.push(["info", "CMR disks of equal size, on SATA or an HBA"]);
       if (a.mode === "single") notes.push(["warn", "One copy of the music: keep another elsewhere"]);
       if (a.mode === "raidz1" && Math.max(a.size, a.recSize || 0) >= DATA.disks.largeTb) notes.push(["warn", "Disks of " + DATA.disks.largeTb + " TB or more: prefer Double parity"]);
     } else if (c.attached) {
       row("disks", "Music disks",
-        { value: diskText(c.attached.min.disks, c.attached.min.size) }, { value: diskText(c.attached.rec.disks, c.attached.rec.size) },
-        [{ label: "Music, with growth", min: tbText(c.tb), rec: tbText(c.need) }, { label: "Filled up to", min: DATA.disks.plainShare * 100 + "%", rec: DATA.disks.plainShare * 100 + "%" }]);
+        { value: diskText(c.attached.min.disks, c.attached.min.size) }, { value: diskText(c.attached.rec.disks, c.attached.rec.size) });
       notes.push(["warn", "One copy of the music: keep another elsewhere"]);
     }
 
@@ -601,49 +560,32 @@
         var integrated = reference
           ? { value: "Graphics of the processor", detail: "Ryzen, Intel 6th to 9th gen, Core Ultra" }
           : { value: "Graphics of the processor", detail: "Ryzen, Intel 6th gen or later" };
-        row("gpu", "Graphics card", integrated, isDsd(c) ? discrete : integrated, [
-          { label: "Interface", min: "Vulkan", rec: "Vulkan" },
-          { label: "64-bit floating point", min: reference ? "Required" : "–", rec: reference ? "Required" : "–" },
-          { label: "Modulator", min: isDsd(c) ? "MASH-2" : "–", rec: isDsd(c) ? "MASH-2" : "–" }
-        ]);
+        row("gpu", "Graphics card", integrated, isDsd(c) ? discrete : integrated);
         if (isDsd(c)) notes.push(["info", "DSD on the graphics of a processor: not measured"]);
       } else {
-        row("gpu", "Graphics card", { value: "Not needed" }, { value: "Not needed" }, [{ label: "Processing on", min: "CPU", rec: "CPU" }]);
+        row("gpu", "Graphics card", { value: "Not needed" }, { value: "Not needed" });
       }
     }
 
     var net = c.network, cable = { value: "Gigabit cable" };
     var least = net.gigabit ? cable : c.roon ? { value: "100 Mbit/s cable" } : { value: "100 Mbit/s cable", detail: "or Wi-Fi" };
-    var netLines = [];
-    if (c.layout.dsp && !net.players) netLines.push({ label: "To other players", min: "–", rec: "–" });
-    else if (c.layout.dsp) netLines.push({ label: "To " + plural(net.players, "other player"), min: decimals(net.home) + " Mbit/s", rec: decimals(net.home) + " Mbit/s" });
-    else netLines.push({ label: "Music from LuxDSP", min: decimals(net.home) + " Mbit/s", rec: decimals(net.home) + " Mbit/s" });
-    if (net.reads) netLines.push({ label: c.source === "share" ? "Music from the share" : "Music from the media server", min: decimals(net.reads) + " Mbit/s", rec: decimals(net.reads) + " Mbit/s" });
-    row("network", "Home network", least, cable, netLines);
+    row("network", "Home network", least, cable);
     if (c.roon) notes.push(["info", "Roon Server on a cable"]);
 
     if (net.upload) {
-      var format = DATA.network.remote[c.remote], margins = DATA.network.margins;
-      row("upload", "Internet upload", { value: decimals(net.upload.min) + " Mbit/s" }, { value: decimals(net.upload.rec) + " Mbit/s" }, [
-        { label: format.name + ", " + plural(c.listeners, "listener"), min: decimals(format.mbps * c.listeners) + " Mbit/s", rec: decimals(format.mbps * c.listeners) + " Mbit/s" },
-        { label: "Margin", min: margins.min * 100 + "%", rec: margins.rec * 100 + "%" }
-      ]);
+      row("upload", "Internet upload", { value: decimals(net.upload.min) + " Mbit/s" }, { value: decimals(net.upload.rec) + " Mbit/s" });
       notes.push(["info", "Public IP address and port 443 open on the router"]);
     }
 
     if (c.backup) {
       var b = c.backup;
-      row("backup", "Backup destination", { value: gb(roundSpace(b.min.total)) }, { value: gb(roundSpace(b.rec.total)) }, [
-        { label: "One backup", min: gb(b.min.file), rec: gb(b.rec.file) },
-        { label: "Backups kept, and the new one", min: "× " + (b.copies + 1), rec: "× " + (b.copies + 1) }
-      ]);
+      row("backup", "Backup destination", { value: gb(roundSpace(b.min.total)) }, { value: gb(roundSpace(b.rec.total)) });
       if (c.layout.server) notes.push(["info", "The backup leaves the music out"]);
     }
     return { rows: rows, notes: notes };
   }
 
   function isDsd(c) { return c.processing.indexOf("dsd") === 0; }
-  function hours(number) { return number < 1 ? "1 h" : Math.round(number) + " h"; }
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
@@ -820,7 +762,7 @@
     form.addEventListener("submit", function (event) { event.preventDefault(); });
 
     // Results
-    var rows = {}, list = el("div", { class: "lux-req-rows" }), notes = el("ul", { class: "lux-req-notes" });
+    var list = el("div", { class: "lux-req-rows" }), notes = el("ul", { class: "lux-req-notes" });
     var live = el("p", { class: "lux-req-live", "aria-live": "polite" });
     var copy = el("button", { type: "button" }, ["Copy link"]), reset = el("button", { type: "button" }, ["Reset"]);
     copy.addEventListener("click", function () {
@@ -843,26 +785,10 @@
       ].concat(value.detail ? [el("small", {}, [value.detail])] : []));
     }
 
-    /** Draws a row in its place, keeping it open or closed */
     function drawRow(entry) {
-      var row = rows[entry.key];
-      if (!row) {
-        row = rows[entry.key] = { button: el("button", { type: "button", "aria-expanded": "false", "aria-controls": "lux-req-lines-" + entry.key }) };
-        row.lines = el("div", { class: "lux-req-lines", id: "lux-req-lines-" + entry.key, hidden: true });
-        row.box = el("div", { class: "lux-req-result" }, [row.button, row.lines]);
-        row.button.addEventListener("click", function () {
-          row.lines.hidden = !row.lines.hidden;
-          row.button.setAttribute("aria-expanded", String(!row.lines.hidden));
-        });
-      }
-      row.button.replaceChildren(el("span", { class: "lux-req-name" }, [entry.label]), valueBox("Minimum", entry.min), valueBox("Recommended", entry.rec));
-      row.lines.replaceChildren(el("table", {}, [
-        el("thead", { class: "lux-req-sr" }, [el("tr", {}, ["Part", "Minimum", "Recommended"].map(function (title) { return el("th", { scope: "col" }, [title]); }))]),
-        el("tbody", {}, entry.lines.map(function (line) {
-          return el("tr", { class: line.total ? "total" : undefined }, [el("th", { scope: "row" }, [line.label]), el("td", {}, [line.min]), el("td", {}, [line.rec])]);
-        }))
-      ]));
-      return row.box;
+      return el("div", { class: "lux-req-result" }, [
+        el("span", { class: "lux-req-name" }, [entry.label]), valueBox("Minimum", entry.min), valueBox("Recommended", entry.rec)
+      ]);
     }
 
     // Phone: the main values at the bottom while the results are out of sight

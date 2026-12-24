@@ -127,35 +127,14 @@
 .lux-req .lux-req-results:focus { outline: 0; }
 
 .lux-req-head,
-.lux-req-result > button { display: grid; grid-template-columns: 1fr 1fr 14px; gap: 0 12px; }
+.lux-req-result { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .lux-req-head { padding-bottom: 8px; font-size: 12px; line-height: 17px; color: var(--t2); }
 
-.lux-req-result { border-top: 1px solid var(--rule); }
-.lux-req-result > button { position: relative; width: 100%; padding: 9px 0 10px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-.lux-req-result > button::after {
-  content: "";
-  grid-column: 3;
-  grid-row: 1 / 3;
-  align-self: center;
-  width: 7px;
-  height: 7px;
-  border: solid var(--t2);
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-.lux-req-result > button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
-.lux-req-result > button:hover::after { border-color: var(--t1); }
+.lux-req-result { padding: 9px 0 10px; border-top: 1px solid var(--rule); }
 .lux-req-name { grid-column: 1 / 3; font-size: 12px; line-height: 17px; color: var(--t2); }
 .lux-req-value { min-width: 0; }
 .lux-req-value b { display: block; font-size: 15px; line-height: 20px; }
 .lux-req-value small { display: block; font-size: 11.5px; line-height: 15px; }
-
-.md-typeset .lux-req .lux-req-lines table { display: table; width: 100%; margin: 0 0 12px; border: 0; border-collapse: collapse; background: none; font-size: 12px; line-height: 17px; }
-.md-typeset .lux-req .lux-req-lines th,
-.md-typeset .lux-req .lux-req-lines td { min-width: 0; padding: 4px 0 4px 10px; border: 0; border-top: 1px solid var(--rule); font-weight: 400; vertical-align: top; text-align: right; color: var(--t1); }
-.md-typeset .lux-req .lux-req-lines th { padding-left: 0; text-align: left; color: var(--t2); }
-.md-typeset .lux-req .lux-req-lines .total > * { font-weight: 600; color: var(--t1); }
-.md-typeset .lux-req .lux-req-lines tr:hover { background: none; box-shadow: none; }
 
 .md-typeset .lux-req .lux-req-notes { margin: 0; padding: 10px 0 0; border-top: 1px solid var(--rule); list-style: none; font-size: 12.5px; line-height: 18px; color: var(--t2); }
 .md-typeset .lux-req .lux-req-notes li { position: relative; margin: 3px 0 0; padding-left: 14px; }
