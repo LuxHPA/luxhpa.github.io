@@ -2,8 +2,8 @@
 
 An archive joins one or more disks into one space for the music. With two disks or more it can lose a disk and go on playing. It uses ZFS, which also checks that every file reads back as it was written.
 
-!!! warning "An archive is not a copy"
-    An archive protects from a failed disk. Deleted or overwritten files, theft, fire, and more failed disks than its mode allows take the music with them. Keep a second copy on a disk that stays elsewhere. The [backup](backup.md) of Lux OS leaves the music out.
+!!! warning "Keep a second copy of the music"
+    An archive protects from a failed disk. Deleted or overwritten files, theft, fire, and more failed disks than its mode allows take the music with them. Keep a second copy on a disk that stays elsewhere.
 
 ## Modes
 
@@ -50,7 +50,7 @@ An archive made by another Lux OS, or a ZFS pool of another system, is added wit
 3. In **Music**, choose **Add**, then **Attached storage**.
 4. In **Volume**, pick **Archive** with its name, and choose **Add**.
 
-Nothing is erased. To reinstall Lux OS on the same PC, follow [Restore](backup.md#restore), which takes the archives back by itself.
+The music stays on the disks. To reinstall Lux OS on the same PC, follow [Restore](backup.md#restore), which takes the archives back by itself.
 
 ## The page of an archive
 
@@ -133,7 +133,7 @@ What can go wrong:
 
 ## Add a disk
 
-**Add disk** gives an archive one more disk, one at a time. It is there while the archive is **Protected**; an archive of a **Single disk** does not have it.
+**Add disk** gives an archive one more disk, one at a time. It is there while an archive with protection is **Protected**.
 
 - **Single parity and Double parity**: the space grows. The number of disks that can fail stays the same.
 - **Mirror**: the new disk is one more copy. One more disk can fail, and the space stays the same.

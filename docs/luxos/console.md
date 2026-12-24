@@ -103,7 +103,7 @@ For a network that does not announce its name, or for a fixed address on the Wi-
 
 ## Enable SSH
 
-SSH gives a command line on the appliance, for those who know Linux. Daily use never needs it.
+SSH gives a command line on the appliance, for assistance and for those who know Linux.
 
 1. In **Recovery** choose **Enable SSH**.
 2. Write a password of at least 8 characters, twice, then choose **Enable**. The American layout of the keyboard applies here too: with letters and digits alone the password is easier to type right.

@@ -14,7 +14,7 @@ Lux OS also runs in a virtual machine, which must appear on the home network as 
 
 **Why a bridged network.** With a bridge the machine receives its address from the home router, like a PC. `lux.local`, the players that look for LuxDSP and the Roon app all search on the network they are connected to: behind the private network of a hypervisor (NAT) they find nothing, and the pages, which answer the home network, stay out of reach of the other devices.
 
-Download the ISO and [check it](installation-stick.md#2-check-the-download). In a virtual machine the ISO is attached as a CD, so the stick and its network file are not needed: the machine takes its address from the router, and a fixed address is set in the [first setup](first-setup.md#2-network).
+Download the ISO and [check it](installation-stick.md#2-check-the-download). The virtual machine starts from the ISO attached as a CD. The machine takes its address from the router, and a fixed address is set in the [first setup](first-setup.md#2-network).
 
 ## Proxmox VE
 

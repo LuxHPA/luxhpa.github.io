@@ -52,7 +52,7 @@ If it reads **Failed**, the reason follows, and an alert reports it. The service
 
 If the PC was off at the time of a backup, it runs shortly after the next start.
 
-The destination is in use only during a backup: between one and the next you can unplug the USB disk.
+The destination is in use during a backup: between one and the next you can unplug the USB disk.
 
 **To change** destination or schedule, choose **Manage**. **Delete**, there, stops the backups; those already made stay at the destination.
 
@@ -60,14 +60,14 @@ The destination is in use only during a backup: between one and the next you can
 
 On a share and on a USB disk the backups are in the `lux-backups` folder, with names such as `lux-backup-lux-living-room-20261224T172900Z.tar.zst`.
 
-To use one from another disk or share, copy the file with **the same name** into a folder called `lux-backups`, in the root of the disk or of the share. A file with another name or in another folder is not found.
+To use one from another disk or share, copy the file with **the same name** into a folder called `lux-backups`, in the root of the disk or of the share.
 
 ## Restore
 
 A restore is part of the first setup, so it starts from a new installation of Lux OS.
 
 !!! warning "The system disk is erased"
-    The installation erases the disk you choose for the system, and nothing else. A backup on that disk would be lost. In [Choose the disk](install.md#choose-the-disk) check the serial number, so as to leave alone the disks of the music and the one with the backup.
+    The installation erases the disk you choose for the system. A backup on that disk would be lost. In [Choose the disk](install.md#choose-the-disk) check the serial number, so as to leave alone the disks of the music and the one with the backup.
 
 1. Connect to the PC the disks with the music, all those of an archive, and the USB disk with the backup. On a new PC, move them there.
 2. [Install Lux OS](install.md) from a stick with the latest version.

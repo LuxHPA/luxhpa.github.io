@@ -12,7 +12,7 @@ The **Services** page installs, updates and removes the programs of the applianc
 | **Roon Server** | Media server for Roon | The Roon app |
 | **Webserver** | Receives the connections of [remote access](remote-access.md) | |
 
-Admin and Webserver are part of every appliance and have no **Uninstall**.
+Admin and Webserver are part of every appliance and stay installed.
 
 The versions are checked when you open **Status** or **Services** for the first time after a start. **Check for updates**, the icon at the top of the page, checks again; the time of the last check is at the bottom. **Not reachable** next to **Available** means that the versions could not be read: check the internet connection of the appliance.
 
@@ -37,7 +37,7 @@ A LuxPlayer just installed waits in LuxDSP to be [activated](listen.md#activate-
 
 ## Change the media server
 
-1. [Uninstall](#uninstall) the one in use. Leave **Delete data too** off if you may go back to it.
+1. [Uninstall](#uninstall) the one in use. Keep **Delete data too** off if you may go back to it.
 2. Choose **Install** on the other.
 3. Set it up as in [LMS](listen.md#lms) or [Roon](listen.md#roon).
 
@@ -46,7 +46,7 @@ The music stays where it is, and LuxDSP moves to the new media server by itself.
 ## Uninstall
 
 1. Choose **Uninstall** on the card.
-2. Decide about **Delete data too**, as in the table below. LuxPlayer does not have it.
+2. Decide about **Delete data too**, as in the table below. It is there for the services with data of their own, all but LuxPlayer.
 3. Confirm with **Uninstall**.
 
 ![Uninstall LMS with Delete data too selected](../assets/screenshots/luxos-services-uninstall-data.png)

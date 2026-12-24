@@ -20,7 +20,7 @@ Lux OS turns a 64-bit PC into a music appliance: it keeps the music, runs the me
 | Roon Server | Media server of Roon, with your Roon subscription | In the Roon app |
 | Webserver | Encrypts the access to LuxDSP from outside the home | Works by itself |
 
-`living-room` stands for the name you give the appliance in the [first setup](first-setup.md#1-name). Every address also works with the IP address of the appliance, for example `http://192.168.1.50:8790`. The pages open from the home network; from outside, only LuxDSP can be reached, once [remote access](remote-access.md) is on.
+`living-room` stands for the name you give the appliance in the [first setup](first-setup.md#1-name). Every address also works with the IP address of the appliance, for example `http://192.168.1.50:8790`. The pages open from the home network; with [remote access](remote-access.md) on, LuxDSP opens from outside too.
 
 One media server at a time runs on an appliance: LMS or Roon Server.
 
@@ -34,14 +34,14 @@ The first setup asks for the **Layout**, which decides the services to install. 
 | A server in a cupboard, and players in the rooms | **Server only** | Media server, LuxDSP |
 | LuxDSP for a media server you already have, players elsewhere | **DSP only** | LuxDSP |
 | LuxDSP and the DAC on this PC, with a media server you already have | **Lux only** | LuxDSP, LuxPlayer |
-| Only a player, for a LuxDSP that runs on another computer | **Player only** | LuxPlayer |
+| A player for a LuxDSP that runs on another computer | **Player only** | LuxPlayer |
 
 Webserver comes with every layout. The players in the rooms can be other PCs with **Player only**, computers with [LuxPlayer](../luxplayer/install.md) and Android phones with [LuxDroid](../luxdroid/install.md).
 
 ## Where to start
 
 1. [Requirements](requirements.md): choose what you want to run, and read what the PC needs.
-2. [Installation stick](installation-stick.md): download Lux OS and write it to a USB stick, with the Wi-Fi network when there is no Ethernet.
+2. [Installation stick](installation-stick.md): download Lux OS and write it to a USB stick, with your Wi-Fi network if the PC connects that way.
 3. [Install](install.md): start the PC from the stick and install. On Proxmox VE or VirtualBox, follow [Virtual machine](virtual-machine.md).
 4. [First setup](first-setup.md): name, network, layout, music and services, in one page.
 5. [First listening](listen.md): from the finished setup to the first album.

@@ -32,7 +32,7 @@ With **Later**, the card shows **Restart** until you use it. Any restart of the 
 
 A restart takes a few minutes and stops the music. Admin reads **Reconnecting** and comes back by itself. The update worked when **Version** on the card shows the new one.
 
-Lux OS checks the file twice: its checksum after the download, and its signature before it writes the slot. Only a file signed by Lux is installed. If something fails, *Lux OS not updated* appears with the reason, and the system in use stays as it was: choose **Update** again.
+Lux OS checks the file twice: its checksum after the download, and its signature before it writes the slot. If something fails, *Lux OS not updated* appears with the reason, and the system in use stays as it was: choose **Update** again.
 
 ## Upload an update file
 

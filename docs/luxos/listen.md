@@ -38,7 +38,7 @@ Roon Server is managed from the Roon app, on a computer, tablet or phone of the 
 
 1. Open the app and choose the Roon Server of the appliance, which has the name of the appliance.
 2. Sign in with your Roon account and choose whether to start a new library or restore a backup of Roon.
-3. In **Settings > Storage** press **Add folder**, go to `/Music` and choose it. It holds all the sources of Lux OS, and Roon only reads it.
+3. In **Settings > Storage** press **Add folder**, go to `/Music` and choose it. It holds all the sources of Lux OS.
 4. Turn on the Squeezebox support, which Roon uses to talk to LuxDSP: the steps are in [First start of LuxDSP, With Roon](../luxdsp/first-start.md#with-roon).
 
 Then go on with LuxDSP. Lux OS has already set Roon as its source. Until the Squeezebox support is on, the player in LuxDSP says **Source: disconnected**:

@@ -1,6 +1,6 @@
 # Install
 
-The PC starts from the [installation stick](installation-stick.md), and you install Lux OS from the browser of another device. The screen and the keyboard of the PC serve only to set up its firmware.
+The PC starts from the [installation stick](installation-stick.md), and you install Lux OS from the browser of another device. The screen and the keyboard of the PC serve to set up its firmware.
 
 !!! warning
     The installation erases the whole disk you choose, with every system and file on it. Copy elsewhere what you want to keep. The other disks stay untouched.
@@ -38,13 +38,13 @@ On a PC with Windows 11 the firmware also opens from **Settings > System > Recov
 
 ## Choose the disk
 
-**Install Lux OS** shows a card for each disk. The stick is left out.
+**Install Lux OS** shows a card for each disk of the PC.
 
 ![The installation page with the disks of the PC](../assets/screenshots/luxos-install-disks.png)
 
 1. Find the disk for the system by its model, **Size** and **Serial number**, which is also printed on the label of the disk. The name under **Device**, such as `/dev/sda`, can change at each start.
 2. Press **Install** on its card. The disk serves the system alone: keep the disks for the music for the [first setup](first-setup.md#5-music).
-3. **Erase this disk?** repeats the data of the disk. Check them, then press **Erase and install**. **Cancel** goes back with nothing touched.
+3. **Erase this disk?** repeats the data of the disk. Check them, then press **Erase and install**. **Cancel** goes back to the disks.
 
 ![The confirmation before erasing the disk](../assets/screenshots/luxos-install-confirm.png)
 

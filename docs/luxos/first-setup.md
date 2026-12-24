@@ -14,7 +14,7 @@ The steps are in one page, one under the other: **Next** opens the following one
 1. Write **Appliance name**: a room or a use, such as `living-room`. The address it produces is shown below, here `lux-living-room.local`.
 2. Press **Next**. The name is applied at once.
 
-The name becomes the address, so capital letters become small, accents are removed and the other characters, spaces included, become dashes. With more than one Lux OS at home, give each its own name. Choose it now: Admin has no page to change it later.
+The name becomes the address, so capital letters become small, accents are removed and the other characters, spaces included, become dashes. With more than one Lux OS at home, give each its own name. Choose it with care: it stays until the next installation.
 
 **Name not applied**: press **Next** again. From now on the page also opens at the new address.
 
@@ -22,7 +22,7 @@ The name becomes the address, so capital letters become small, accents are remov
 
 ![The Network step](../assets/screenshots/luxos-setup-network.png)
 
-The step shows each network card with its state, **Address**, **Address assignment**, **Gateway** and **DNS**. When the connection is the one you want, press **Next**: nothing changes. The settings of a [network file](installation-stick.md#network-file) are already here. After the first setup the network is changed from the [screen of the PC](console.md#configure-the-network).
+The step shows each network card with its state, **Address**, **Address assignment**, **Gateway** and **DNS**. When the connection is the one you want, press **Next**. The settings of a [network file](installation-stick.md#network-file) are already here. After the first setup the network is changed from the [screen of the PC](console.md#configure-the-network).
 
 **Fixed address or automatic?** Automatic is right for nearly every home: the name `lux-living-room.local` follows the appliance even when the address changes. A fixed address is needed for [remote access](remote-access.md#router), where the router must always find the appliance at the same one; you can also obtain it by reserving the address in the router.
 
@@ -93,9 +93,9 @@ Tick the volumes that hold music: each keeps its content. Tick at least one to g
 An archive joins one or more disks and, with two or more, keeps the music when a disk fails.
 
 !!! warning
-    The disks of a new archive are erased. The erasure starts only after the last step, with a confirmation that lists them: until then you can go back.
+    The disks of a new archive are erased. The erasure starts after the last step, with a confirmation that lists them: until then you can go back.
 
-1. Tick the disks, recognising them by model, size and serial number. What a disk holds now is written beside the serial number. The system disk is left out of the list.
+1. Tick the disks, recognising them by model, size and serial number. What a disk holds now is written beside the serial number. The list shows the disks other than the system disk.
 2. Keep `music` as **Archive name** or write another: a letter first, then letters, digits, `.`, `_` or `-`.
 3. Choose the **Mode**. The one proposed suits the number of disks:
 

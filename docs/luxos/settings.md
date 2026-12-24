@@ -4,7 +4,7 @@
 
 ## Alerts
 
-**Settings → Alerts** lists what happened and what needs you. The alerts are in Admin only: look at them now and then, or at [Status](status.md).
+**Settings → Alerts** lists what happened and what needs you. The alerts are in Admin: look at them now and then, or at [Status](status.md).
 
 [![Three alerts: a hot disk, a faulty disk and an archive not protected](../assets/screenshots/luxos-settings-alerts.png)](../assets/screenshots/luxos-settings-alerts.png)
 
@@ -30,7 +30,7 @@ These tell an outcome and stay until you choose **Dismiss**, the cross on their 
 
 ## SSH
 
-SSH opens a command line on the appliance from another computer of the home network. It is for assistance and diagnosis: daily use does not need it. It is off until you turn it on, and the user is always `lux`.
+SSH opens a command line on the appliance from another computer of the home network. It is for assistance and diagnosis. It is off until you turn it on, and the user is always `lux`.
 
 A key is safer than a password.
 
@@ -82,8 +82,8 @@ SSH stays on after a restart. **Turn off** closes the open sessions and deletes 
 
 With Admin out of reach, SSH turns on from the [screen of the PC](console.md#enable-ssh).
 
-!!! warning "What not to change"
-    The user `lux` can become administrator with `sudo`. The files of the system cannot be changed, and an update replaces them: see [What an update keeps](updates.md#what-an-update-keeps).
+!!! warning "The system files"
+    The user `lux` can become administrator with `sudo`. The files of the system are read-only, and an update replaces them: see [What an update keeps](updates.md#what-an-update-keeps).
 
 ## Time zone
 

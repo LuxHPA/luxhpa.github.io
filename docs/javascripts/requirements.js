@@ -562,7 +562,7 @@
           ? { value: "Graphics of the processor", detail: "Ryzen, Intel 6th to 9th gen, Core Ultra" }
           : { value: "Graphics of the processor", detail: "Ryzen, Intel 6th gen or later" };
         row("gpu", "Graphics card", integrated, isDsd(c) ? discrete : integrated);
-        if (isDsd(c)) notes.push(["info", "DSD on the graphics of a processor: not measured"]);
+        if (isDsd(c)) notes.push(["info", "DSD on the graphics of a processor: an estimate"]);
       } else {
         row("gpu", "Graphics card", { value: "Not needed" }, { value: "Not needed" });
       }
@@ -571,7 +571,7 @@
     var net = c.network, gigabit = { value: "1 Gbit/s Ethernet" };
     var least = net.gigabit ? gigabit : c.roon ? { value: "100 Mbit/s Ethernet" } : { value: "100 Mbit/s Ethernet", detail: "or Wi-Fi" };
     row("network", "Home network", least, gigabit);
-    if (c.roon) notes.push(["info", "Roon Server on Ethernet, not Wi-Fi"]);
+    if (c.roon) notes.push(["info", "Roon Server on Ethernet"]);
 
     if (net.upload) {
       row("upload", "Internet upload", { value: decimals(net.upload.min) + " Mbit/s" }, { value: decimals(net.upload.rec) + " Mbit/s" });
@@ -581,7 +581,7 @@
     if (c.backup) {
       var b = c.backup;
       row("backup", "Backup destination", { value: gb(roundSpace(b.min.total)) }, { value: gb(roundSpace(b.rec.total)) });
-      if (c.layout.server) notes.push(["info", "The backup leaves the music out"]);
+      if (c.layout.server) notes.push(["info", "The backup holds settings and service data"]);
     }
     return { rows: rows, notes: notes };
   }

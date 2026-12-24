@@ -37,7 +37,7 @@ Lux OS recognises the disk by its identity, so you can connect it to another por
 
 ## Network share
 
-The appliance reads a folder shared by a NAS or by a computer. It only reads: the files there cannot be changed from the appliance.
+The appliance reads a folder shared by a NAS or by a computer. It reads the files; you manage them on the NAS.
 
 On the NAS, first:
 
@@ -50,7 +50,7 @@ On the NAS, first:
 === "NFS"
 
     1. Turn on NFS.
-    2. Export the folder with the music, with read permission for the address of the appliance. NFS has no user or password: the address is the permission.
+    2. Export the folder with the music, with read permission for the address of the appliance. With NFS the address is the permission.
     3. Note the exported path, such as `/volume1/music`.
 
 Give the NAS a fixed address, or reserve one on the router.
@@ -78,7 +78,7 @@ Then, on the appliance:
 
 ## Home share
 
-The home share opens the music of the appliance to the computers of your home, to copy new albums. It is reachable from the home network only.
+The home share opens the music of the appliance to the computers of your home, to copy new albums. It opens from the home network.
 
 ### Turn it on
 
@@ -97,8 +97,6 @@ The home share opens the music of the appliance to the computers of your home, t
     1. Open File Explorer.
     2. Type `\\lux-living-room.local\Music` in the address bar and press Enter.
     3. Type the user and the password of the home share.
-
-    The appliance does not appear by itself under **Network**: use the address.
 
 === "macOS"
 
@@ -127,9 +125,9 @@ The share holds one folder for each source, such as `music` for the archive of t
 1. Open the folder of the source you want.
 2. Copy the albums **inside it**.
 
-The share takes nothing beside those folders, and the folder of a disk that is not connected takes nothing either.
+The folder of a disk accepts files while the disk is connected.
 
-The folders of a network share can only be read here: copy that music on the NAS.
+The folders of a network share are for reading: copy that music on the NAS.
 
 On **Music**, the space used by the source grows. The media server then has to find the new files.
 
@@ -140,4 +138,4 @@ A new source appears in the media server without a restart, under the music fold
 - **LMS** finds new music when it scans. In LMS open **Settings → Basic Settings**, choose **Look for new and changed media files** next to **Rescan Music Library**, and then **Rescan**. A [daily scan](https://lyrion.org/faq/scanning/) can be set in LMS.
 - **Roon** [watches its folders](https://help.roonlabs.com/portal/en/kb/articles/faq-what-s-a-watched-folder) and adds new music by itself. If something is missing, as can happen with music on a network share, open **Settings → Storage** in Roon, the menu next to the folder, and **Force Rescan**.
 
-The media server only reads the music: it cannot change or delete the files.
+The media server reads the music and leaves the files as they are.

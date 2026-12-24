@@ -13,9 +13,9 @@ Remote access opens LuxDSP to the internet on a name of yours, such as `https://
 | **Admin**, **LMS**, the home share, SSH | Yes | Never |
 | **LuxPlayer** on another computer | Yes | Refused by LuxDSP |
 
-Webserver receives the connections on port 443 and passes them to LuxDSP. The ports of Admin, LMS, LuxDSP and SSH answer the home network only.
+Webserver receives the connections on port 443 and passes them to LuxDSP. The ports of Admin, LMS, LuxDSP and SSH answer the home network.
 
-Roon has a remote service of its own, with its own port: it is set in Roon and does not go through here.
+Roon has a remote service of its own, with its own port: set it up in Roon.
 
 ## What you need
 
@@ -52,7 +52,7 @@ The certificate renews by itself. With **TLS on port 443**, the connections from
 
     For a domain managed by Cloudflare. In the example the domain is `example.org` and the name `music.example.org`.
 
-    1. In the Cloudflare dashboard, open the DNS records of the domain and add one: type **A**, name `music`, your public address as IPv4 address, **Proxy status** on [**DNS only**](https://developers.cloudflare.com/dns/proxy-status/). The appliance updates this record and does not create it. With **DNS only** the name leads to your home.
+    1. In the Cloudflare dashboard, open the DNS records of the domain and add one: type **A**, name `music`, your public address as IPv4 address, **Proxy status** on [**DNS only**](https://developers.cloudflare.com/dns/proxy-status/). The appliance keeps this record up to date. With **DNS only** the name leads to your home.
     2. [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with two permissions, **Zone - DNS - Edit** and **Zone - Zone - Read**, on all the zones of the account, as [the program that updates the address](https://github.com/ddclient/ddclient/blob/v3.11.2/ddclient.in) asks. Copy the token: Cloudflare shows it only once.
     3. Copy the [Account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/): it is in the **API** section of the overview of the domain.
 
@@ -98,8 +98,6 @@ The certificate renews by itself. With **TLS on port 443**, the connections from
 
 1. Reserve for the appliance its current address, in the DHCP settings of the router. The address is on the [screen of the PC](console.md).
 2. Forward port **443**, protocol **TCP**, to that address, on port 443. The function is often called *port forwarding* or *virtual server*.
-
-Port 443 is the only one to forward.
 
 ## Protect LuxDSP
 

@@ -38,7 +38,7 @@ Choose a setup to load it in the calculator.
 
 Lux OS has the Linux kernel 6.12, released in November 2024. A PC with a processor, a network card or a graphics card newer than that can lack its driver.
 
-ECC memory and a UPS are good to have. OpenZFS [recommends ECC highly and does not require it](https://openzfs.github.io/openzfs-docs/Project%20and%20Community/FAQ.html).
+A UPS and ECC memory, which [OpenZFS highly recommends](https://openzfs.github.io/openzfs-docs/Project%20and%20Community/FAQ.html), are good to have.
 
 ## Memory
 
@@ -48,7 +48,7 @@ The memory is the sum of what runs. The system with Admin and Webserver, LuxDSP 
 
 An archive uses ZFS, which keeps recently read data in memory. This cache [takes most of the free memory](https://raw.githubusercontent.com/openzfs/zfs/zfs-2.3.4/module/os/linux/zfs/arc_os.c) and gives it back when a service asks for it, so a PC with an archive shows little free memory even at rest.
 
-The calculator adds 4 GB for the archive and 0.5 GB for each TB of its space, on top of the memory of the services. The cache makes browsing and the scan of the library faster. With less memory the archive works all the same, only more slowly: OpenZFS asks for [at least 2 GB, and 8 GB or more for the best performance](https://openzfs.github.io/openzfs-docs/Project%20and%20Community/FAQ.html). Lux OS leaves deduplication, the feature of ZFS that needs a lot of memory, off.
+The calculator adds 4 GB for the archive and 0.5 GB for each TB of its space, on top of the memory of the services. The cache makes browsing and the scan of the library faster. With less memory the archive works more slowly. OpenZFS asks for [at least 2 GB, and 8 GB or more for the best performance](https://openzfs.github.io/openzfs-docs/Project%20and%20Community/FAQ.html).
 
 ### Roon Server and the library
 
@@ -75,7 +75,7 @@ Above 50,000 tracks the recommended size adds 0.5 GB for the [**Maximum** settin
 
 The calculator gives the number of cores, the Intel and AMD families and the year from which they are fast enough. Any other processor serves as well when its [PassMark](https://www.cpubenchmark.net/) scores reach the points shown under **Processor**: the score of one thread, since a conversion to DSD runs mostly on one, and the score of all threads, which the players share.
 
-One player, equalizer and long FIR filter included, takes this share of one core of a Core i5-13500, a desktop processor of 2023. At 100% the music no longer plays in real time:
+One player, equalizer and long FIR filter included, takes this share of one core of a Core i5-13500, a desktop processor of 2023. Real time needs less than 100%:
 
 | Output | One core in use |
 |---|---|
@@ -131,10 +131,10 @@ From the space of the disks the calculator takes the parity, the part that [ZFS 
 - **Equal sizes.** The smallest disk sets the share that every other disk gives.
 - **CMR disks.** OpenZFS [advises against drive-managed SMR](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Hardware.html), a recording technique that slows down when a disk is rebuilt. The data sheet of the disk states which it uses.
 - **SATA, NVMe or an HBA.** OpenZFS [rules out hardware RAID controllers](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Hardware.html). A controller that has an HBA or IT mode works in that mode.
-- **No USB disks in an archive.** OpenZFS [counts them as unreliable](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Hardware.html). A USB disk serves well as an attached disk or as the backup destination.
+- **USB disks as attached disks or backup destination.** In an archive OpenZFS [counts them as unreliable](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Hardware.html).
 - **Double parity for large disks.** Writing 20 TB takes [about 22 hours](https://www.truenas.com/blog/raid-levels-explained/), longer while the archive is in use, and with Single parity a second failure in that time loses the archive. The calculator suggests Double parity from disks of 8 TB.
 
-A mirror or parity protects from a broken disk. Deleted files and a lost PC need a copy of the music elsewhere: the [backup](#backup) of Lux OS leaves the music out.
+A mirror or parity protects from a broken disk. For deleted files and a lost PC, keep a copy of the music elsewhere.
 
 ## Network
 
@@ -163,4 +163,4 @@ Remote access needs a public IP address and port 443 open on the router towards 
 
 ## Backup
 
-A backup holds the settings of the appliance and the data of its services, without the music. Roon Server makes nearly all of its size: 7 to 11 GB for each 100,000 tracks. The destination, a USB disk, a network share or an archive, needs room for the backups kept and for one more, since the new backup is written before the oldest is deleted.
+A backup holds the settings of the appliance and the data of its services. Roon Server makes nearly all of its size: 7 to 11 GB for each 100,000 tracks. The destination, a USB disk, a network share or an archive, needs room for the backups kept and for one more, since the new backup is written before the oldest is deleted.

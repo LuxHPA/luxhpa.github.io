@@ -178,7 +178,7 @@ Choose a fixed address outside the range that the router assigns by itself, so t
 
 The prefix `/24` corresponds to the subnet mask 255.255.255.0, the usual one at home. Write a value between quotes when it starts or ends with a space. With a fixed address always write `gateway` and `dns`: the first setup downloads the services from the internet.
 
-Networks that ask for a user name, such as those of offices and universities, and networks with a sign-in page are outside what the file can describe: use Ethernet.
+Networks that ask for a user name, such as those of offices and universities, and networks with a sign-in page need Ethernet.
 
 ### When the file has a mistake
 

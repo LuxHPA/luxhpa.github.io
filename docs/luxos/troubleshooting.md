@@ -90,10 +90,10 @@ Every case is in [Remote access → What can go wrong](remote-access.md#what-can
 | What | What to do |
 |---|---|
 | The name or address of the appliance | They are on the [screen of the PC](console.md) |
-| A password for Admin | There is none: Admin opens to anyone on the home network, and only there |
+| A password for Admin | Admin opens without a password, from the home network |
 | The password of the home share | **Manage** in [Home share](music.md#home-share) sets a new one |
 | The password of SSH | [Turn SSH off and on again](settings.md#ssh) with a new one |
-| The password or the authenticator of LuxDSP | Set them again from home, which does not ask for them: [LuxDSP → Remote access](../luxdsp/remote-access.md#luxdsp) |
+| The password or the authenticator of LuxDSP | Set them again from home, where LuxDSP opens without them: [LuxDSP → Remote access](../luxdsp/remote-access.md#luxdsp) |
 
 ## Still not working
 
