@@ -65,7 +65,7 @@ Only with LMS or Roon Server.
 
 ![Two disks with music, used as they are](../assets/screenshots/luxos-setup-music-disks.png)
 
-Tick the volumes that hold music: their content stays.
+Tick the disks with your music. Nothing is erased.
 
 ### New archive
 

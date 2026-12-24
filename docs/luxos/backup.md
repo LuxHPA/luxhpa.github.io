@@ -18,7 +18,7 @@
 | Destination | Protects from |
 |---|---|
 | **Network share**, writable | Failure and loss of the PC |
-| **USB disk**, already formatted; its files stay | Failure of the PC |
+| **USB disk** | Failure of the PC |
 | **Archive** of the appliance | Failure of the system disk |
 
 1. Open **Backup**, and under **Destination** choose **Add**.
