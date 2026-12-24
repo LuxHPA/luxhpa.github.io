@@ -1,0 +1,18 @@
+{#-
+  Requirements page of Lux OS: the theme's page with the stylesheet and the script of the calculator.
+-#}
+{% extends "main.html" %}
+
+{% block extrahead %}
+  <link rel="stylesheet" href="{{ 'stylesheets/requirements.css' | url }}">
+{% endblock %}
+
+{#- The address holds the choices: here the theme leaves it alone while the page scrolls -#}
+{% block config %}
+  {{ super() | replace("navigation.tracking", "") | safe }}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'javascripts/requirements.js' | url }}"></script>
+{% endblock %}

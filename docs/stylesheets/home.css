@@ -1,6 +1,6 @@
 /* Home page only: loaded by overrides/home.html. The page is one L frame (stem, ribbon into the LuxDSP chip, light
    towards the players, foot), drawn by javascripts/home.js on the .lux-frame SVG, inside the centred column of the
-   theme (.md-grid). Tokens of the Lux design system, dark theme. */
+   theme (.md-grid). The tokens are in lux.css. */
 
 @font-face {
   font-family: "Geist";
@@ -34,13 +34,6 @@
 }
 
 .lux-home {
-  --s1: #121417;
-  --rule: rgba(255, 255, 255, .09);
-  --t1: #eef0f2;
-  --t2: #99a0a8;
-  --t3: #7f8790;
-  --line: #6b727a;
-  --accent: #61a4a1;
   --cl: calc(1rem + 98px);
   --cr: 1rem;
   position: relative;
