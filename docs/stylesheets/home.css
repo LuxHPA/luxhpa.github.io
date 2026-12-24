@@ -73,7 +73,7 @@
 .lux-home .hero { padding: 28px 0 40px; }
 .lux-home .title { margin: 0; font-size: 56px; line-height: 1; letter-spacing: .01em; white-space: nowrap; font-weight: 500; color: var(--t1); }
 .lux-home .tagline { margin: 2px 0 0 3px; font-size: 13px; line-height: 16px; font-weight: 300; letter-spacing: .19em; white-space: nowrap; color: var(--t2); }
-.lux-home .lede { margin: 16px 0 0; max-width: 560px; font-size: 16px; line-height: 24px; }
+.lux-home .lede { margin: 16px 0 0; max-width: 620px; font-size: 16px; line-height: 24px; }
 .lux-home .lede em { font-style: normal; color: var(--t2); }
 .lux-home .licence { margin: 12px 0 0; font-size: 13px; color: var(--t3); }
 .lux-home .licence a { color: var(--t2); border-bottom: 1px solid var(--line); }
@@ -104,9 +104,11 @@
 .lux-home .cmd { margin-top: 18px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 400 13px/20px "Geist Mono", monospace; white-space: nowrap; overflow: hidden; }
 .lux-home .band .more { margin-left: 0; }
 
-/* LuxDroid: the Android branch, expanded */
-.lux-home .droid { margin-top: 72px; border: 1px solid var(--rule); border-radius: 20px; padding: 28px 32px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
-.lux-home .droid .kv div { grid-template-columns: 104px 1fr; }
+/* The panels of LuxDroid, where the Android branch ends, and of Lux OS */
+.lux-home .panel { margin-top: 72px; border: 1px solid var(--rule); border-radius: 20px; padding: 28px 32px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+.lux-home .panel .kv div { grid-template-columns: 104px 1fr; }
+.lux-home .panel .shot { aspect-ratio: auto; }
+.lux-home .panel .shot img { position: static; display: block; width: 100%; height: auto; }
 .lux-home .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .lux-home .screens figure { margin: 0; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 720 / 1460; }
 .lux-home .screens figure.lit { box-shadow: 0 0 0 1.5px var(--accent), 0 0 18px rgba(97, 164, 161, .35); }
@@ -150,7 +152,7 @@
   .lux-home .dsp { margin-left: 22px; grid-template-columns: 1fr; gap: 24px; padding: 24px 18px; }
   .lux-home h2 { font-size: 24px; line-height: 30px; }
   .lux-home .kv div,
-  .lux-home .droid .kv div { grid-template-columns: 1fr; gap: 0; }
+  .lux-home .panel .kv div { grid-template-columns: 1fr; gap: 0; }
   .lux-home .more { margin-left: 0; display: table; margin-top: 18px; }
   .lux-home .shot { aspect-ratio: 800 / 560; }
   .lux-home .shot img { width: 180%; height: auto; left: -62.5%; top: -50%; }
@@ -162,7 +164,7 @@
   .lux-home .band { margin-top: 40px; }
   .lux-home .band .lp { grid-column: 1; padding: 0 0 0 20px; }
   .lux-home .cmd { white-space: normal; font-size: 13px; }
-  .lux-home .droid { margin-top: 64px; padding: 24px 18px; grid-template-columns: 1fr; gap: 28px; }
+  .lux-home .panel { margin-top: 64px; padding: 24px 18px; grid-template-columns: 1fr; gap: 28px; }
   .lux-home .screens { display: flex; overflow-x: auto; gap: 14px; margin-right: -20px; padding: 2px 20px 0 2px; }
   .lux-home .screens figure { flex: 0 0 236px; }
   .lux-home .screens figure.lit { order: -1; }

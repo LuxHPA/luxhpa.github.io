@@ -12,7 +12,7 @@ hide:
   <section class="hero">
     <h1 class="title">Lux</h1>
     <p class="tagline">High Precision Audio</p>
-    <p class="lede">A DSP server for Lyrion Music Server and Roon, and bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android.</em></p>
+    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> and Lux OS, an appliance for PC.</p>
     <p class="licence">Free software, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a></p>
   </section>
   <section class="dsp" id="dsp">
@@ -49,8 +49,8 @@ hide:
       </div>
     </div>
   </section>
-  <section class="droid" id="droid">
-    <div class="droid-text">
+  <section class="panel" id="droid">
+    <div class="panel-text">
       <h2>LuxDroid</h2>
       <p class="say">Player and remote for Android. It plays what LuxDSP sends and browses the library of Lyrion Music Server or Roon: search, queue and playback controls.</p>
       <dl class="kv">
@@ -68,11 +68,32 @@ hide:
       <figure><img src="assets/home/luxdroid-player.jpg" alt="LuxDroid, Player"></figure>
     </div>
   </section>
+  <section class="panel" id="luxos">
+    <div class="panel-text">
+      <h2>Lux OS</h2>
+      <p class="say">An operating system that turns a PC into a music appliance: music archive, media server, LuxDSP and LuxPlayer, managed from the browser.</p>
+      <dl class="kv">
+        <div><dt>Media server</dt><dd>Lyrion Music Server or Roon Server</dd></div>
+        <div><dt>Music</dt><dd>Attached disks, a NAS, or a ZFS archive that survives a failed disk</dd></div>
+        <div><dt>Care</dt><dd>Disk health, updates from the browser, scheduled backups</dd></div>
+        <div><dt>Away from home</dt><dd>Remote access to LuxDSP</dd></div>
+        <div><dt>Runs on</dt><dd>64-bit Intel or AMD PC, or a virtual machine</dd></div>
+      </dl>
+      <a class="more first" href="luxos/overview/">Lux OS guide</a>
+    </div>
+    <figure class="shot"><img src="assets/screenshots/luxos-status-page.png" alt="The Status page of Lux OS"></figure>
+  </section>
   <section class="downloads" id="downloads">
     <div class="grid dhead">
       <h2>Download</h2><span>Windows</span><span>macOS</span><span>Linux</span><span>FreeBSD</span><span>Android</span><span>Any system</span>
     </div>
     <div class="grid lux-downloads" id="matrix">
+      <section class="lux-download" data-repo="luxos-releases">
+        <div class="name"><h3>Lux OS</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxos-releases/releases">All releases</a></div>
+        <div class="lux-buttons">
+          <a data-os="any" href="luxos/installation-stick/">x86_64 · ISO</a>
+        </div>
+      </section>
       <section class="lux-download" data-repo="luxdsp">
         <div class="name"><h3>LuxDSP</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxdsp/releases">All releases</a></div>
         <div class="lux-buttons">

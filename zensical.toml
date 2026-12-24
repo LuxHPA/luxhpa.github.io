@@ -1,7 +1,7 @@
 [project]
 site_name = "Lux High Precision Audio"
 site_url = "https://luxhpa.github.io/"
-site_description = "Lux High Precision Audio: LuxDSP server, LuxPlayer and LuxDroid. Download, installation and user guide."
+site_description = "Lux High Precision Audio: LuxDSP server, LuxPlayer, LuxDroid and Lux OS. Download, installation and user guide."
 repo_url = "https://github.com/LuxHPA"
 repo_name = "LuxHPA"
 copyright = "Lux High Precision Audio is free software, released under the GNU General Public License v3.0 or later."
