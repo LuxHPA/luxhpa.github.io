@@ -1,10 +1,8 @@
 # Virtual machine
 
-[Download](installation-stick.md#1-download) the ISO. The machine needs a **bridged** network, UEFI with **Secure Boot off**, and the [requirements](requirements.md) of a PC.
+On Proxmox VE, with the [requirements](requirements.md) of a PC. [Download](installation-stick.md#1-download) the ISO.
 
-## Proxmox VE
-
-### Create the machine
+## Create the machine
 
 1. In the storage of the ISO images open **ISO Images**, press **Upload** and choose the ISO.
 2. Press **Create VM** and fill in the tabs:
@@ -25,7 +23,7 @@
 3. Press **Finish**.
 4. In **Options** set **Start at boot** to **Yes**.
 
-### Install
+## Install
 
 1. Press **Start** and open **Console**.
 
@@ -49,14 +47,14 @@ qm sendkey 100 alt-f2
 | The installation starts again | In **Options → Boot Order** put the disk before the CD/DVD drive |
 | **Network not connected**, or an address of another network | Check **Bridge** and VLAN of the network card |
 
-### A USB DAC
+## A USB DAC
 
 1. In **Hardware** press **Add → USB Device**, choose **Use USB Vendor/Device ID** and the DAC.
 2. Shut the machine down and start it again.
 
 If the sound has interruptions, pass the whole USB controller, as for a [graphics card](#a-graphics-card).
 
-### Disks for an archive
+## Disks for an archive
 
 An [archive](archives.md) needs real disks. If the host already protects its storage, use a larger system disk or a network share for the music.
 
@@ -82,22 +80,8 @@ An [archive](archives.md) needs real disks. If the host already protects its sto
 !!! warning
     The host must leave these disks unused: two systems writing on the same disk destroy its content.
 
-### A graphics card
+## A graphics card
 
 1. In the firmware of the host turn on **VT-d** (Intel), **IOMMU** or **AMD-Vi** (AMD).
 2. Prepare the host as in [PCI Passthrough](https://pve.proxmox.com/wiki/PCI_Passthrough).
 3. With the machine off press **Hardware → Add → PCI Device**, choose **Raw Device** and the card, turn on **All Functions** and **PCI-Express**, and keep **Primary GPU** off.
-
-## VirtualBox
-
-1. Press **New** and set:
-    - **ISO Image**: `luxos-<version>.iso`
-    - **OS**: Linux, Debian (64-bit)
-    - **Install OS Using Unattended Installation**: off
-    - **Disk Size**: 64 GB, or at least 32
-    - **Use EFI**: on
-2. In **Settings → System** check that **Enable Secure Boot** is off.
-3. In **Settings → Network** set **Attached to** to the bridged mode, on the Ethernet card.
-4. For a USB DAC, in **Settings → USB** choose **xHCI** and add a filter for the DAC.
-5. Start the machine and [choose the disk](install.md#choose-the-disk).
-6. At the end remove the ISO in the **Devices** menu, then press **Restart**.
