@@ -9,10 +9,7 @@
 | *Archive … is not protected* | [Replace the disk](archives.md#replace-a-disk) |
 | *Archive … is unavailable* | [Archive unavailable](archives.md#archive-unavailable) |
 | *Disk … reports a fault* | Replace it soon: see its [details](archives.md#details-of-a-disk) |
-| *Disk … at … °C* | Check the fans and the air around the PC |
 | *Check of …* | See [Check](archives.md#check) |
-| *… not updated to …* | Try the [update](services.md#update) again |
-| *Backup to … failed* | Solve the reason shown and choose [Back up now](backup.md#make-a-backup) |
 
 ## SSH
 

@@ -36,8 +36,6 @@ Choose **Back up now**. The services, and the music, stop during the copy.
 
 [![The Backup page after a completed backup, with the destination and the list of the backups](../assets/screenshots/luxos-backup-page.png)](../assets/screenshots/luxos-backup-page.png)
 
-If it reads **Destination not reachable**, check the share or connect the USB disk, then choose **Back up now**.
-
 ## Move a backup
 
 Copy the file, with the same name, into the folder `lux-backups` in the root of the other disk or share.

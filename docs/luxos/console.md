@@ -6,7 +6,7 @@ A screen connected to the PC shows the address of each service.
 
 ![The screen of an appliance with LuxDSP and LMS](../assets/screenshots/luxos-console-screen.png)
 
-With **Network not connected**, check the Ethernet cable and the router, then [configure the network](#configure-the-network).
+With **Network not connected**, [configure the network](#configure-the-network).
 
 ![The screen without a network](../assets/screenshots/luxos-console-no-network.png)
 

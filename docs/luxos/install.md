@@ -24,7 +24,7 @@ You need the [stick](installation-stick.md), Ethernet or a [network file](instal
 |---|---|
 | The PC starts its old system | Put the USB stick first in the boot order of the firmware |
 | The stick is missing or refused | Check that Secure Boot is off, try another USB port, then [write the stick again](installation-stick.md#2-write-the-stick) |
-| **Network not connected** | Check the Ethernet cable, or name and password in the [network file](installation-stick.md#network-file) |
+| **Network not connected** on Wi-Fi | Check name and password in the [network file](installation-stick.md#network-file) |
 | `lux.local` does not open | Use the address with numbers, from a device on the same network |
 
 ## Choose the disk

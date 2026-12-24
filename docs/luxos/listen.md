@@ -60,13 +60,13 @@ If the DAC is missing, see [Device not found](../luxdsp/output.md#device-not-fou
 ## Play
 
 1. In LMS choose the player from the menu at the top left, in Roon from the list of the zones.
-2. Lower the volume, choose an album and play.
+2. Lower the volume and play an album.
 
 ![An album playing in LMS](../assets/screenshots/luxos-listen-lms-playing.png)
 
 ![The player in LuxDSP while it plays](../assets/screenshots/luxos-listen-luxdsp-playing.png)
 
-If there is no sound, check the input of the DAC, then try another **Device** in **Output** of the player.
+If there is no sound, try another **Device** in **Output** of the player.
 
 ## Other players
 

@@ -31,8 +31,8 @@ On the NAS, share the folder with the music, readable by a user (SMB, version 2 
 
 | Message | What to do |
 |---|---|
-| **The server does not answer** | Check that the NAS is on, and use its IP address |
-| **Wrong user or password** | Check the user on the NAS. For NFS, check the permission for the address of the appliance |
+| **The server does not answer** | Use the IP address of the NAS |
+| **Wrong user or password**, with NFS | On the NAS, allow the address of the appliance |
 | **The share is not on the server** | Check the name of the share or the whole exported path, capital letters included |
 
 If the NAS was off when the PC started, turn it on and restart the PC.

@@ -46,7 +46,6 @@ In **Music**, choose **Manage** on the archive.
 
 | Disk | What to do |
 |---|---|
-| **Rebuilding** | Keep the PC on |
 | **Degraded**, **Faulted** | [Replace it](#replace-a-disk) |
 | **Removed**, **Missing**, **Offline** | Check its cables, then [replace it](#replace-a-disk) |
 
@@ -63,11 +62,7 @@ Click a disk, here or in **Status**.
 
 ![Details of a failing disk, with the failed self-test and the reallocated sectors](../assets/screenshots/luxos-archives-disk-fault.png)
 
-| Row | What to look at |
-|---|---|
-| **Health** | **Failing**: replace it. **Too hot**: give it more air. **Unknown**: the disk does not say |
-| **Wear** | For an SSD, how much of its life is used |
-| **Reallocated sectors** | For a hard disk, a number that grows announces a failure |
+With **Health** on **Failing**, or **Reallocated sectors** that grow, [replace the disk](#replace-a-disk).
 
 ## Replace a disk
 

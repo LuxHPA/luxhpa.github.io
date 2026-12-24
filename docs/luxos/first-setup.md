@@ -35,7 +35,6 @@ Press **Next** to keep the connection in use. [Remote access](remote-access.md) 
 
 | Problem | What to do |
 |---|---|
-| **Network not changed** | Check password, address and gateway, then **Apply** again |
 | The Wi-Fi card is missing | See the [supported cards](requirements.md#network) |
 | No address opens | [Reset Ethernet to DHCP](console.md#recovery-menu) from the screen of the PC |
 
@@ -110,7 +109,7 @@ Choose the card or **Processor**. **Check** tries the card. LuxDSP uses it accor
 
 ![The confirmation before erasing the disks of the archive](../assets/screenshots/luxos-setup-erase.png)
 
-If a task fails, the reason is under it: solve it, usually the internet connection, and press **Try again**.
+If a task fails, the reason is under it. **Try again** goes on from there.
 
 ![The setup completed](../assets/screenshots/luxos-setup-done.png)
 

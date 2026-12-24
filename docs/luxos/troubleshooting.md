@@ -8,7 +8,6 @@
 | *network.txt, line …* | [Correct the network file](installation-stick.md#when-the-file-has-a-mistake) |
 | A disk is missing | Check its cables; set its controller to AHCI, HBA or IT mode |
 | *… the stick is damaged* | [Write the stick](installation-stick.md#2-write-the-stick) again, or use another one |
-| *… the disk is faulty* | Use another disk |
 
 ## The address does not open
 
@@ -23,7 +22,6 @@
 | Problem | What to do |
 |---|---|
 | *Docker unreachable*, or services in the **Unknown** state | [Restart Docker](console.md#recovery-menu), then restart the PC |
-| **Not reachable** next to **Available** | Check the internet connection, then **Check for updates** |
 | **Install** is off on a media server | [Change the media server](services.md#change-the-media-server) |
 | After an update the version is still the old one | [When the new version of Lux OS does not work](services.md#when-the-new-version-of-lux-os-does-not-work) |
 
