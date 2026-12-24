@@ -4,27 +4,26 @@
 
 ## CPU, Memory, System data
 
-With an archive **Memory** stays high even at rest: ZFS uses the free memory as a cache.
+If you have an archive, high **Memory** usage is normal: ZFS uses free memory as a cache.
 
-If **System data** is nearly full, move the music of the system disk, in the folder `system-disk` of the [home share](music.md#copy-the-music), to another disk.
+If **System data** is almost full and you keep music on the system disk, move some of it to another disk. You can find it in the `system-disk` folder of the [home share](music.md#copy-the-music).
 
 ## Overview
 
 | Music | Meaning | What to do |
 |---|---|---|
-| **Not protected** | A disk is missing or faulty; the music still plays | [Replace the disk](archives.md#replace-a-disk) |
-| **Restoring protection**, **Adding a disk** | A disk is being filled | Keep the PC on |
+| **Not protected** | A disk is missing or has failed. The music still plays | [Replace the disk](archives.md#replace-a-disk) |
+| **Restoring protection**, **Adding a disk** | Data is being copied to a new disk | Keep the PC on |
 | **Unavailable** | Too many disks are missing | [Archive unavailable](archives.md#archive-unavailable) |
-| **—** in place of the space | The disk or the NAS was missing at the start | Connect it and restart the PC |
+| **—** instead of the space | The disk or NAS was not available when the PC started | Connect it and restart the PC |
 
-Click a disk to open its [details](archives.md#details-of-a-disk).
+Click a disk to see its [details](archives.md#disk-details).
 
 ## Services
 
 | State | What to do |
 |---|---|
-| **Stopped** | Normal during a backup; otherwise restart the PC |
+| **Stopped** | This is normal during a backup. Otherwise, restart the PC |
 | **Unknown** | [Restart Docker](console.md#recovery-menu) |
-| **Not managed** | A container with that name was created by hand |
 
-**Update** shows a newer version: see [Update](services.md#update).
+The **Update** column shows when a [new version](services.md#update) is available.

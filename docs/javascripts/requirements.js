@@ -542,7 +542,7 @@
       ]),
       when(hasServer, group("The music", [
         number("amount", "Size", "TB"),
-        radios("place", "Kept on"),
+        radios("place", "Stored on"),
         when(function (c) { return c.place === "archive"; }, radios("failures", "Disks that can fail"))
       ])),
       when(hasDsp, group("The sound", [

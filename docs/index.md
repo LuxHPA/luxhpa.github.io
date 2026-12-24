@@ -71,11 +71,11 @@ hide:
   <section class="panel" id="luxos">
     <div class="panel-text">
       <h2>Lux OS</h2>
-      <p class="say">An operating system that turns a PC into a music appliance: music archive, media server, LuxDSP and LuxPlayer, managed from the browser.</p>
+      <p class="say">An operating system that turns a PC into a music appliance: music archive, media server, LuxDSP and LuxPlayer, all managed from a browser.</p>
       <dl class="kv">
         <div><dt>Media server</dt><dd>Lyrion Music Server or Roon Server</dd></div>
         <div><dt>Music</dt><dd>Attached disks, a NAS, or a ZFS archive that survives a failed disk</dd></div>
-        <div><dt>Care</dt><dd>Disk health, updates from the browser, scheduled backups</dd></div>
+        <div><dt>Maintenance</dt><dd>Disk health, updates, scheduled backups</dd></div>
         <div><dt>Away from home</dt><dd>Remote access to LuxDSP</dd></div>
         <div><dt>Runs on</dt><dd>64-bit Intel or AMD PC, or a virtual machine</dd></div>
       </dl>

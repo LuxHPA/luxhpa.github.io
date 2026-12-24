@@ -4,34 +4,34 @@
 
 | Problem | What to do |
 |---|---|
-| The PC does not start from the stick | [Start from the stick](install.md#start-from-the-stick) |
-| *network.txt, line …* | [Correct the network file](installation-stick.md#when-the-file-has-a-mistake) |
-| A disk is missing | Check its cables; set its controller to AHCI, HBA or IT mode |
-| *… the stick is damaged* | [Write the stick](installation-stick.md#2-write-the-stick) again, or use another one |
+| The PC does not boot from the stick | [Boot from the stick](install.md#boot-from-the-stick) |
+| *network.txt, line …* | [Correct the network file](installation-stick.md#if-the-file-contains-an-error) |
+| A disk is missing | Check its cables and set its controller to AHCI, HBA or IT mode |
+| *… the stick is damaged* | [Write the ISO to the stick](installation-stick.md#2-write-the-iso-to-the-stick) again, or use another stick |
 
 ## The address does not open
 
 | Problem | What to do |
 |---|---|
-| `lux.local` does not open | After the first setup the name is the one you chose, such as `lux-living-room.local` |
-| The name does not open | Use the address with numbers on the [screen of the PC](console.md), with `http://` in front |
-| The address is right and nothing opens | Leave guest Wi-Fi and VPN, then see the [recovery menu](console.md#recovery-menu) |
+| `lux.local` does not open | After the first setup, use the name you chose, such as `lux-living-room.local` |
+| The name does not work | Use the IP address shown on the [PC screen](console.md), starting with `http://` |
+| The address is correct, but nothing opens | Disconnect from guest Wi-Fi and VPN. If it still does not open, use the [recovery menu](console.md#recovery-menu) |
 
 ## Admin and the services
 
 | Problem | What to do |
 |---|---|
 | *Docker unreachable*, or services in the **Unknown** state | [Restart Docker](console.md#recovery-menu), then restart the PC |
-| **Install** is off on a media server | [Change the media server](services.md#change-the-media-server) |
-| After an update the version is still the old one | [When the new version of Lux OS does not work](services.md#when-the-new-version-of-lux-os-does-not-work) |
+| **Install** is grayed out on a media server | [Change the media server](services.md#change-the-media-server) |
+| After an update, Lux OS is still on the old version | [If the new version of Lux OS does not start](services.md#if-the-new-version-of-lux-os-does-not-start) |
 
 ## Music
 
 | Problem | What to do |
 |---|---|
-| A disk is missing from **Volume** | Its file system is not [accepted](music.md#attached-storage), or it is already in use |
-| A source shows **—** in place of its space | Connect the disk or turn the NAS on, then restart the PC |
-| New albums do not appear | [New music in the media server](music.md#new-music-in-the-media-server) |
+| A disk is not listed in **Volume** | It is already in use, or its file system is not [supported](music.md#attached-storage) |
+| A source shows **—** instead of its space | Connect the disk or turn on the NAS, then restart the PC |
+| New albums do not appear | [Update the library](music.md#update-the-library-after-adding-music) |
 | An archive is **Not protected** | [Replace a disk](archives.md#replace-a-disk) |
 | An archive is **Unavailable** | [Archive unavailable](archives.md#archive-unavailable) |
 
@@ -39,16 +39,16 @@
 
 | Problem | What to do |
 |---|---|
-| The player of the PC does not play | [Activate the player](listen.md#activate-the-player) |
-| LuxDSP reads **Source: disconnected** with Roon | [Set up Roon](listen.md#roon) |
+| The player on the PC does not play | [Activate the player](listen.md#activate-the-player) |
+| LuxDSP shows **Source: disconnected** with Roon | [Set up Roon](listen.md#roon) |
 | The music stops at the same time every week or day | Change the **Time** of the [backup](backup.md#destination) |
-| No sound, or dropouts | [LuxDSP → Troubleshooting](../luxdsp/troubleshooting.md) |
+| There is no sound, or the sound drops out | [LuxDSP → Troubleshooting](../luxdsp/troubleshooting.md) |
 | LuxDroid does not connect | [LuxDroid → Troubleshooting](../luxdroid/troubleshooting.md) |
 
-## Something forgotten
+## Forgotten passwords
 
-| What | What to do |
+| Password | What to do |
 |---|---|
-| The password of the home share | Set a new one with **Manage** in [Home share](music.md#home-share) |
-| The password of SSH | [Turn SSH off and on again](settings.md#ssh) |
-| The password or the authenticator of LuxDSP | [Set them again](../luxdsp/remote-access.md#luxdsp) from home |
+| Home share | In [**Home share**](music.md#home-share), click **Manage** and set a new one |
+| SSH | [Turn SSH off and on again](settings.md#ssh) |
+| LuxDSP password or two-step verification | [Set them up again](../luxdsp/remote-access.md#luxdsp) from home |

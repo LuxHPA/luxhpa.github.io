@@ -1,11 +1,11 @@
 # Virtual machine
 
-On Proxmox VE, with the [requirements](requirements.md) of a PC. [Download](installation-stick.md#1-download) the ISO.
+These steps are for Proxmox VE. The [requirements](requirements.md) are the same as for a PC. [Download the ISO](installation-stick.md#1-download) first.
 
 ## Create the machine
 
-1. In the storage of the ISO images open **ISO Images**, press **Upload** and choose the ISO.
-2. Press **Create VM** and fill in the tabs:
+1. In the storage that holds your ISO images, open **ISO Images**, click **Upload** and select the ISO.
+2. Click **Create VM** and fill in the tabs:
 
     | Tab | Field | Value |
     |---|---|---|
@@ -15,27 +15,27 @@ On Proxmox VE, with the [requirements](requirements.md) of a PC. [Download](inst
     | | **Pre-Enroll keys** | **Off** |
     | | **SCSI Controller** | `VirtIO SCSI single` |
     | **Disks** | **Bus/Device** | `SCSI` |
-    | | **Disk size (GiB)** | 64, or at least 32 |
+    | | **Disk size (GiB)** | 64 (at least 32) |
     | **CPU** | **Type** | `host` |
-    | **Memory** | **Minimum memory** | The same as **Memory** |
-    | **Network** | **Bridge** | The bridge of the home network, usually `vmbr0` |
+    | **Memory** | **Minimum memory** | Same as **Memory** |
+    | **Network** | **Bridge** | The bridge connected to your home network, usually `vmbr0` |
 
-3. Press **Finish**.
-4. In **Options** set **Start at boot** to **Yes**.
+3. Click **Finish**.
+4. In **Options**, set **Start at boot** to **Yes**.
 
 ## Install
 
-1. Press **Start** and open **Console**.
+1. Click **Start** and open **Console**.
 
     ![The console of the virtual machine with the addresses of the installation page](../assets/screenshots/luxos-stick-screen.png)
 
-2. Open `http://lux.local`, or the address with numbers, and [choose the disk](install.md#choose-the-disk).
-3. Press **Restart**: the browser opens the [first setup](first-setup.md).
-4. In **Hardware** open the CD/DVD drive and choose **Do not use any media**.
+2. Open `http://lux.local` or the IP address shown in the console, and [choose the disk](install.md#choose-the-disk).
+3. Click **Restart**. The [first setup](first-setup.md) opens in the browser.
+4. In **Hardware**, open the CD/DVD drive and select **Do not use any media**.
 
 ![The console of the virtual machine after the installation](../assets/screenshots/luxos-console-screen-new.png)
 
-To open the [recovery menu](console.md#recovery-menu) press **Alt+F2** in the console, or from the shell of the host:
+To open the [recovery menu](console.md#recovery-menu), press **Alt+F2** in the console, or run this command on the host, replacing `100` with the ID of your virtual machine:
 
 ```bash
 qm sendkey 100 alt-f2
@@ -43,45 +43,46 @@ qm sendkey 100 alt-f2
 
 | Problem | What to do |
 |---|---|
-| *Access Denied*, or back to the boot manager | Remove the EFI disk and add a new one with **Pre-Enroll keys** off |
-| The installation starts again | In **Options → Boot Order** put the disk before the CD/DVD drive |
-| **Network not connected**, or an address of another network | Check **Bridge** and VLAN of the network card |
+| *Access Denied*, or the boot manager opens again | Remove the EFI disk and add a new one with **Pre-Enroll keys** off |
+| The installation starts again | In **Options → Boot Order**, move the disk above the CD/DVD drive |
+| **Network not connected**, or an address from another network | Check the **Bridge** and the VLAN of the network card |
 
-## A USB DAC
+## USB DAC
 
-1. In **Hardware** press **Add → USB Device**, choose **Use USB Vendor/Device ID** and the DAC.
-2. Shut the machine down and start it again.
+1. In **Hardware**, click **Add → USB Device**, select **Use USB Vendor/Device ID** and choose the DAC.
+2. Shut down the virtual machine and start it again.
 
-If the sound has interruptions, pass the whole USB controller, as for a [graphics card](#a-graphics-card).
+If the sound drops out, pass through the entire USB controller, following the steps for a [graphics card](#graphics-card).
 
 ## Disks for an archive
 
-An [archive](archives.md) needs real disks. If the host already protects its storage, use a larger system disk or a network share for the music.
+An [archive](archives.md) needs physical disks. If the storage of the host is already redundant, use a larger system disk or a network share for the music instead.
 
-**The whole controller**: pass it as a PCI device, as for a [graphics card](#a-graphics-card).
+**To pass through the entire controller**, follow the steps for a [graphics card](#graphics-card).
 
-**Single disks**, from the shell of the host:
+**To pass through single disks**, run these commands on the host:
 
-1. Find their permanent names:
+1. Find the permanent names of the disks:
 
     ```bash
     lsblk -o NAME,SIZE,MODEL,SERIAL
     ls -l /dev/disk/by-id/
     ```
 
-2. Add each disk, with a free `scsi` number and its serial number:
+2. Add each disk, using an unused `scsi` number, its permanent name and its serial number:
 
     ```bash
     qm set 100 -scsi1 /dev/disk/by-id/ata-WDC_WD40EFPX-68C6CN0_WD-WX42D83K1A7N,serial=WD-WX42D83K1A7N
     ```
 
-3. Shut the machine down and start it again.
+3. Shut down the virtual machine and start it again.
 
 !!! warning
-    The host must leave these disks unused: two systems writing on the same disk destroy its content.
+    Do not use these disks on the host. Two systems writing to the same disk will destroy its data.
 
-## A graphics card
+## Graphics card
 
-1. In the firmware of the host turn on **VT-d** (Intel), **IOMMU** or **AMD-Vi** (AMD).
-2. Prepare the host as in [PCI Passthrough](https://pve.proxmox.com/wiki/PCI_Passthrough).
-3. With the machine off press **Hardware → Add → PCI Device**, choose **Raw Device** and the card, turn on **All Functions** and **PCI-Express**, and keep **Primary GPU** off.
+1. In the BIOS settings of the host, turn on **VT-d** (Intel) or **IOMMU** / **AMD-Vi** (AMD).
+2. Prepare the host by following the Proxmox guide to [PCI Passthrough](https://pve.proxmox.com/wiki/PCI_Passthrough).
+3. With the virtual machine shut down, click **Hardware → Add → PCI Device**.
+4. Select **Raw Device** and choose the card. Turn on **All Functions** and **PCI-Express**, and leave **Primary GPU** off.

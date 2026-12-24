@@ -4,67 +4,75 @@
 
 ## New storage
 
-Creates an archive on empty disks: see [Create an archive](archives.md#create-an-archive).
+Use this for new or empty disks. See [Create an archive](archives.md#create-an-archive).
 
 ## Attached storage
 
-A disk with music already on it. File systems: ext2, ext3, ext4, XFS, Btrfs, NTFS, exFAT, FAT32.
+Use this for a disk that already contains music. Supported file systems: ext2, ext3, ext4, XFS, Btrfs, NTFS, exFAT, FAT32.
 
 1. Connect the disk to the PC.
-2. In **Music**, choose **Add**, then **Attached storage**.
-3. Pick the disk in **Volume** and choose **Add**.
+2. In **Music**, click **Add** and select **Attached storage**.
+3. Select the disk in **Volume** and click **Add**.
 
 ![Add music with an attached ext4 disk selected](../assets/screenshots/luxos-music-add-attached.png)
 
-To take it away, choose **Manage**, **Remove** and confirm, then unplug it. The files stay on the disk.
+To remove the disk, click **Manage**, then **Remove**, and confirm. You can then unplug it. The files on it are not deleted.
 
 ## Network share
 
-On the NAS, share the folder with the music, readable by a user (SMB, version 2 or later) or by the address of the appliance (NFS). Then:
+First, share the music folder on the NAS. For SMB, use version 2 or later and give a user read access. For NFS, give read access to the IP address of the appliance.
 
-1. In **Music**, choose **Add**, then **Network share**.
-2. Choose **SMB** or **NFS**.
-3. Fill in **Server**, with **Share**, **User** and **Password** for SMB, or **Exported path** for NFS. For a share open to guests, leave **User** empty.
-4. Choose **Add**.
+1. In **Music**, click **Add** and select **Network share**.
+2. Select **SMB** or **NFS**.
+3. Enter the **Server**. For SMB, also enter the **Share**, **User** and **Password**. If the share allows guests, leave **User** empty. For NFS, enter the **Exported path**.
+4. Click **Add**.
 
 ![Add music with an SMB share](../assets/screenshots/luxos-music-add-share.png)
 
 | Message | What to do |
 |---|---|
 | **The server does not answer** | Use the IP address of the NAS |
-| **Wrong user or password**, with NFS | On the NAS, allow the address of the appliance |
-| **The share is not on the server** | Check the name of the share or the whole exported path, capital letters included |
+| **Wrong user or password** with NFS | On the NAS, allow access from the IP address of the appliance |
+| **The share is not on the server** | Check the share name or the full exported path, including uppercase and lowercase letters |
 
-If the NAS was off when the PC started, turn it on and restart the PC.
+If the NAS was turned off when the PC started, turn it on and restart the PC.
 
 ## Home share
 
-To copy music to the appliance from your computer.
+The home share lets you copy music to the appliance from your computer.
 
 ### Turn it on
 
-1. In **Music**, under **Home share**, choose **Turn on**.
-2. Choose a **User**, in lowercase letters and digits, and a **Password**.
-3. Choose **Save**.
+1. In **Music**, under **Home share**, click **Turn on**.
+2. Choose a **User** name, using only lowercase letters and numbers, and a **Password**.
+3. Click **Save**.
 
 ![User and password of the home share](../assets/screenshots/luxos-music-home-share.png)
 
 ### Open it
 
-| From | How |
-|---|---|
-| Windows | In the address bar of File Explorer, `\\lux-living-room.local\Music` |
-| macOS | In the Finder, **Go → Connect to Server**, `smb://lux-living-room.local/Music` |
-| Linux | In the file manager, `smb://lux-living-room.local/Music` |
-| iPhone, iPad | In **Files**, **Browse**, **More**, **Connect to Server**, `smb://lux-living-room.local/Music` |
+| From | Where | Address |
+|---|---|---|
+| Windows | Address bar of File Explorer | `\\lux-living-room.local\Music` |
+| macOS | Finder, **Go → Connect to Server** | `smb://lux-living-room.local/Music` |
+| Linux | Address bar of the file manager | `smb://lux-living-room.local/Music` |
+| iPhone, iPad | **Files** app, **Browse → More → Connect to Server** | `smb://lux-living-room.local/Music` |
 
-If the name does not open, use the IP address on the [screen of the PC](console.md), such as `\\192.168.1.50\Music`.
+If the name does not work, use the IP address shown on the [PC screen](console.md), such as `\\192.168.1.50\Music`.
 
 ### Copy the music
 
-Copy the albums **inside the folder of a source**: `music` for the archive of that name, the label for an attached disk, `system-disk` for the system disk. The folders of a NAS are read-only here.
+The home share contains one folder for each music source. Copy your albums **into one of these folders**, not next to them:
 
-## New music in the media server
+| Folder | Source |
+|---|---|
+| The name of the archive, such as `music` | Archive |
+| The label of the disk | Attached disk |
+| `system-disk` | System disk |
 
-- **LMS**: in **Settings → Basic Settings** choose **Look for new and changed media files**, then **Rescan**.
-- **Roon** adds it from its watched folders. If something is missing, in **Settings → Storage** choose **Force Rescan** in the menu of the folder.
+Folders from a NAS are read-only here. Copy music to them directly on the NAS.
+
+## Update the library after adding music
+
+- **LMS**: in **Settings → Basic Settings**, choose **Look for new and changed media files**, then click **Rescan**.
+- **Roon** finds new music automatically. If something is missing, go to **Settings → Storage**, open the menu of the folder and choose **Force Rescan**.

@@ -8,25 +8,25 @@
 |---|---|
 | *Archive … is not protected* | [Replace the disk](archives.md#replace-a-disk) |
 | *Archive … is unavailable* | [Archive unavailable](archives.md#archive-unavailable) |
-| *Disk … reports a fault* | Replace it soon: see its [details](archives.md#details-of-a-disk) |
+| *Disk … reports a fault* | Look at the [disk details](archives.md#disk-details) and replace the disk soon |
 | *Check of …* | See [Check](archives.md#check) |
 
 ## SSH
 
-In **Settings → SSH** choose **Turn on**, then paste your **Public key**, or open **Password** and type one of at least 8 characters.
+In **Settings → SSH**, click **Turn on**. Then paste your **Public key**, or select **Password** and enter a password of at least 8 characters.
 
 ![Turn on SSH with a public key](../assets/screenshots/luxos-settings-ssh.png)
 
-Connect with:
+To connect:
 
 ```bash
 ssh lux@lux-living-room.local
 ```
 
-The user `lux` can use `sudo`. The files of the system are replaced at each update, except `/etc` and `/var/lib/lux`.
+The `lux` user can use `sudo`. Every update replaces the system files. Only changes in `/etc` and `/var/lib/lux` are kept.
 
-To change the key or the password, choose **Turn off**, then **Turn on**.
+To change the key or the password, turn SSH off and on again.
 
 ## Time zone
 
-In **Settings → Time zone** choose **Manage**, pick the zone and choose **Apply**.
+In **Settings → Time zone**, click **Manage**, choose your time zone and click **Apply**.

@@ -2,68 +2,68 @@
 
 ## Install
 
-1. Choose **Install** on the card.
-2. Confirm with **Install**.
+1. Click **Install** on the card of the service.
+2. Click **Install** again to confirm.
 
 [![LMS running, with Install off on Roon Server](../assets/screenshots/luxos-services-media-servers.png)](../assets/screenshots/luxos-services-media-servers.png)
 
-Then set it up: [LMS](listen.md#lms), [Roon](listen.md#roon), [LuxPlayer](listen.md#activate-the-player).
+Then set up the service: [LMS](listen.md#lms), [Roon](listen.md#roon), [LuxPlayer](listen.md#activate-the-player).
 
 ## Change the media server
 
-1. [Uninstall](#uninstall) the one in use.
-2. Choose **Install** on the other.
-3. Set it up as in [LMS](listen.md#lms) or [Roon](listen.md#roon).
+1. [Uninstall](#uninstall) the current media server.
+2. Install the other one.
+3. Set up [LMS](listen.md#lms) or [Roon](listen.md#roon).
 
 ## Uninstall
 
-1. Choose **Uninstall** on the card.
-2. Turn **Delete data too** on to delete the data below for good. With it off, the service finds them again when you reinstall it.
-3. Confirm with **Uninstall**.
+1. Click **Uninstall** on the card of the service.
+2. To permanently delete its data as well, turn on **Delete data too**. If you leave it off, the data will still be there when you reinstall the service.
+3. Click **Uninstall** to confirm.
 
 ![Uninstall LMS with Delete data too selected](../assets/screenshots/luxos-services-uninstall-data.png)
 
-| Service | Deleted with **Delete data too** |
+| Service | What **Delete data too** deletes |
 |---|---|
 | **LMS** | Settings, plugins, library, artwork and playlists |
-| **Roon Server** | Program, library, edits, playlists, history, settings, and the backups kept in its data folder |
+| **Roon Server** | Library, edits, playlists, history, settings, and any Roon backups stored in its data folder |
 | **LuxDSP** | Settings, profiles, FIR impulses, players, password and two-step verification |
 
 ## Update
 
-**Check for updates**, at the top of the page, looks for new versions.
+To look for new versions, click **Check for updates** at the top of the page.
 
 ### Services
 
-Choose **Update** on the card and confirm. Updating LuxDSP, LuxPlayer or LMS stops the music. Roon Server is updated from the Roon app.
+Click **Update** on the card of the service and confirm. The music stops while LuxDSP, LuxPlayer or LMS is being updated. To update Roon Server, use the Roon app.
 
 ### Lux OS
 
-Settings, services, archives and music stay.
+An update does not affect your settings, services, archives or music.
 
 ![The Lux OS card with version 0.2.0 available](../assets/screenshots/luxos-updates-available.png)
 
-1. Choose **Update** on the **Lux OS** card and confirm with **Update**. The music goes on playing.
-2. In *Restart Lux OS now?* choose **Restart** or **Later**.
+1. Click **Update** on the **Lux OS** card, then click **Update** again to confirm. The music keeps playing.
+2. When asked *Restart Lux OS now?*, click **Restart** or **Later**. The new version starts after the restart.
 
 ![Restart Lux OS now, with Later and Restart](../assets/screenshots/luxos-updates-restart.png)
 
 ### Lux OS from a file
 
-For an appliance without internet.
+Use this method if the appliance has no internet connection.
 
-1. On a computer, download `luxos-<version>.raucb` from the [releases of Lux OS](https://github.com/LuxHPA/luxos-releases/releases/latest).
-2. Choose **Upload update** on the **Lux OS** card, then **Choose file**. Keep the page open.
-3. Choose **Update**, then **Restart** or **Later**.
+1. On your computer, download `luxos-<version>.raucb` from the [latest release of Lux OS](https://github.com/LuxHPA/luxos-releases/releases/latest).
+2. Click **Upload update** on the **Lux OS** card, then **Choose file**. Keep the page open during the upload.
+3. Click **Update**, then **Restart** or **Later**.
 
 ![The uploaded file checked and ready, with its version and the installed one](../assets/screenshots/luxos-updates-upload-ready.png)
 
 | Message | What to do |
 |---|---|
 | **Not a valid bundle**, **For another system**, **Larger than 4.3 GB** | Download the `.raucb` file again |
-| **Not enough space** | Free the size of the file and 1.1 GB more on the system disk |
-| **Upload interrupted**, **Upload not started** | Reload the page and upload it again |
+| **Not enough space** | Free up space on the system disk: you need the size of the file plus 1.1 GB |
+| **Upload interrupted**, **Upload not started** | Reload the page and upload the file again |
 
-### When the new version of Lux OS does not work
+### If the new version of Lux OS does not start
 
-Keep the PC on: after three failed starts, up to about an hour, the previous version comes back with your data. The **Lux OS** card then reads **B not bootable** next to **Slots**.
+Leave the PC on. After three failed attempts, which can take up to an hour, the previous version starts again with all your data. On the **Lux OS** card, **Slots** then shows **B not bootable** or **A not bootable**.

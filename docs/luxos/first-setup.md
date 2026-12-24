@@ -1,116 +1,117 @@
 # First setup
 
-It opens after the [installation](install.md), at `http://lux.local` or at the address on the screen of the PC. The PC needs the internet to download the services.
+After the [installation](install.md), open `http://lux.local` or the address shown on the PC screen. The PC must be connected to the internet to download the services.
 
 ## 1. Name
 
 ![The Name step](../assets/screenshots/luxos-setup-name.png)
 
-Write **Appliance name**, such as `living-room`, and press **Next**. It gives the address, `lux-living-room.local`, and stays until the next installation.
+Enter an **Appliance name**, such as `living-room`, and click **Next**. The address becomes `lux-living-room.local`. To change the name later, you have to reinstall Lux OS.
 
 ## 2. Network
 
 ![The Network step](../assets/screenshots/luxos-setup-network.png)
 
-Press **Next** to keep the connection in use. [Remote access](remote-access.md) needs a fixed address, set here or reserved in the router.
+Click **Next** to keep the current connection. [Remote access](remote-access.md) requires a fixed IP address, set here or reserved in your router.
 
-### Set a fixed address
+### Set a fixed IP address
 
 ![A static address in the Network step](../assets/screenshots/luxos-setup-network-static.png)
 
-1. Under **Change** choose the **Interface** and **Static**.
-2. Write **Address**, outside the DHCP range of the router, **Prefix length**, usually 24, **Gateway** and **DNS**, usually the address of the router.
-3. Press **Apply** and open the link next to **New address**.
+1. Under **Change**, choose the **Interface** and select **Static**.
+2. Enter the **Address**. It must be outside the DHCP range of your router.
+3. Enter the **Prefix length**, usually 24, and the **Gateway** and **DNS**, usually the IP address of your router.
+4. Click **Apply** and open the link next to **New address**.
 
-### Connect by Wi-Fi
+### Connect to Wi-Fi
 
 ![The Wi-Fi networks found](../assets/screenshots/luxos-setup-network-wifi-list.png)
 
-1. Under **Interface** choose the Wi-Fi card.
-2. Press the search icon and choose your network, or choose **Hidden network** and write its name.
-3. Write the **Password** and press **Apply**.
-4. Open the **New address**.
+1. Under **Interface**, choose the Wi-Fi card.
+2. Click the search icon and choose your network, or choose **Hidden network** and enter its name.
+3. Enter the **Password** and click **Apply**.
+4. Open the link next to **New address**.
 
 ![A hidden Wi-Fi network](../assets/screenshots/luxos-setup-network-wifi-hidden.png)
 
 | Problem | What to do |
 |---|---|
-| The Wi-Fi card is missing | See the [supported cards](requirements.md#network) |
-| No address opens | [Reset Ethernet to DHCP](console.md#recovery-menu) from the screen of the PC |
+| The Wi-Fi card is not listed | See the [supported cards](requirements.md#network) |
+| Neither the old nor the new address opens | [Reset Ethernet to DHCP](console.md#recovery-menu) on the PC |
 
 ## 3. Configuration
 
 ![The Configuration step](../assets/screenshots/luxos-setup-configuration.png)
 
-Choose **New configuration**, or **Restore from backup** to bring back an appliance: see [Restore](backup.md#restore).
+Choose **New configuration**, or **Restore from backup** to [restore a previous installation](backup.md#restore).
 
 ## 4. Services
 
 ![The Services step](../assets/screenshots/luxos-setup-services.png)
 
-Tick what to install: see [Which services to install](overview.md#which-services-to-install). You can [change it later](services.md).
+Select [the services you want to install](overview.md#which-services-to-install). You can [add or remove them later](services.md).
 
 ## 5. Music
 
-Only with LMS or Roon Server.
+This step appears only if you selected LMS or Roon Server.
 
-| Your music | Choose |
+| Where your music is, or will be | Choose |
 |---|---|
-| Is already on disks connected to the PC | **Local disks**, **Disks as they are** |
-| Goes on empty disks | **Local disks**, **New archive** |
-| Goes on the system disk | **Local disks**, **Disks as they are**, **Music folder of the system disk** |
-| Is on a NAS or on another computer | **Network share** |
+| On disks that already contain it | **Local disks**, **Disks as they are** |
+| On new or empty disks | **Local disks**, **New archive** |
+| On the system disk | **Local disks**, **Disks as they are**, **Music folder of the system disk** |
+| On a NAS or another computer | **Network share** |
 
 ### Disks as they are
 
 ![Two disks with music, used as they are](../assets/screenshots/luxos-setup-music-disks.png)
 
-Tick the disks with your music. Nothing is erased.
+Select the disks that contain your music. Nothing is erased.
 
 ### New archive
 
 ![Three disks joined in a new archive with single parity](../assets/screenshots/luxos-setup-music-archive.png)
 
 !!! warning
-    The disks of a new archive are erased, after a confirmation at the end of the setup.
+    The disks you select are erased. You will be asked to confirm at the end of the setup.
 
-1. Tick the disks.
-2. Write the **Archive name**.
-3. Choose the **Mode**: see [Modes](archives.md#modes).
+1. Select the disks.
+2. Enter an **Archive name**.
+3. Choose the [**Mode**](archives.md#modes).
 
 ### Share the music on the home network
 
-With **Local disks** you can turn on the [home share](music.md#home-share), to copy music from your computer. Choose a **User** and a **Password**.
+With **Local disks**, you can turn on the [home share](music.md#home-share) to copy music from your computer. Choose a **User** name and a **Password**.
 
 ### Network share
 
 ![A network share reached](../assets/screenshots/luxos-setup-music-share.png)
 
 1. Choose **SMB** or **NFS**.
-2. Fill in **Server**, with **Share**, **User** and **Password** for SMB, or **Exported path** for NFS.
-3. Press **Test**, then **Next**.
+2. Enter the **Server**. For SMB, also enter the **Share**, **User** and **Password**. For NFS, enter the **Exported path**.
+3. Click **Test**, then **Next**.
 
-If it fails, see [Network share](music.md#network-share).
+If the test fails, see [Network share](music.md#network-share).
 
 ## 6. Graphics card
 
-Only with LuxDSP.
+This step appears only if you selected LuxDSP.
 
 ![The Graphics card step](../assets/screenshots/luxos-setup-graphics.png)
 
-Choose the card or **Processor**. **Check** tries the card. LuxDSP uses it according to [Processing on](../luxdsp/settings.md#processing-on).
+Choose a graphics card or **Processor**. Click **Check** to test the card. You can change when LuxDSP uses it in [Processing on](../luxdsp/settings.md#processing-on).
 
 ## 7. Summary
 
 ![The Summary step](../assets/screenshots/luxos-setup-summary.png)
 
-1. Press **Install**.
-2. With a new archive, check the disks and press **Erase and install**.
+1. Click **Install**.
+2. If you are creating an archive, check the list of disks and click **Erase and install**.
 
 ![The confirmation before erasing the disks of the archive](../assets/screenshots/luxos-setup-erase.png)
 
-If a task fails, the reason is under it. **Try again** goes on from there.
+If a task fails, the reason appears below it. Click **Try again** to continue from that task.
 
 ![The setup completed](../assets/screenshots/luxos-setup-done.png)
 
-Press **Open Lux OS**, then go to [First listening](listen.md).
+Click **Open Lux OS**, then go to [First listening](listen.md).
