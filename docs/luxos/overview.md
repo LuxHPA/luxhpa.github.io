@@ -22,4 +22,4 @@ Lux OS turns a 64-bit PC into a music appliance: music archive, media server, Lu
 | One PC next to the DAC that does everything | LMS or Roon Server, LuxDSP, LuxPlayer |
 | A server with players in other rooms | LMS or Roon Server, LuxDSP |
 | LuxDSP for a media server you already have | LuxDSP, plus LuxPlayer if the DAC is connected to this PC |
-| A player for LuxDSP running on another computer | LuxPlayer |
+| A player for LuxDSP running on another computer | LuxPlayer, on a PC or on a [Raspberry Pi](raspberry-pi.md) |
