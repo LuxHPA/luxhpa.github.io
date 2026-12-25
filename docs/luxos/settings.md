@@ -2,22 +2,20 @@
 
 ## Network
 
-[![A connected Ethernet card and two Wi-Fi cards, one in use](../assets/screenshots/luxos-settings-network.png)](../assets/screenshots/luxos-settings-network.png)
+[![An Ethernet card and two Wi-Fi cards, all connected](../assets/screenshots/luxos-settings-network.png)](../assets/screenshots/luxos-settings-network.png)
 
 To change the Wi-Fi network or the IP address, go to **Settings → Network**, click **Manage** on the card and fill in the same fields as in the [first setup](first-setup.md#set-a-fixed-ip-address). If the new network does not work, Lux OS goes back to the previous one within a minute.
 
-### Choose the Wi-Fi card
+### Add a Wi-Fi card
 
-Lux OS uses one Wi-Fi card at a time.
+![The Wi-Fi network of a new card](../assets/screenshots/luxos-settings-network-wifi.png)
 
-![Use another Wi-Fi card with the same network](../assets/screenshots/luxos-settings-network-wifi.png)
+1. Click **Use** on the card.
+2. Click **Apply** to join the same network as the other card, or choose another network and enter its **Password**.
 
-1. Click **Use** on the card you want.
-2. Click **Apply** to keep the same network, or choose another one and enter its **Password**.
+All the cards stay connected at the same time.
 
-If you unplug this card, Lux OS connects to the same network with another Wi-Fi card.
-
-To use only Ethernet, click **Turn off Wi-Fi**.
+To disconnect a card, click **Turn off Wi-Fi**.
 
 ## Alerts
 

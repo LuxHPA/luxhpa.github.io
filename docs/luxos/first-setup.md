@@ -21,7 +21,7 @@ Click **Next** to keep the current connection. [Remote access](remote-access.md)
 1. Under **Change**, choose the **Interface** and select **Static**.
 2. Enter the **Address**. It must be outside the DHCP range of your router.
 3. Enter the **Prefix length**, usually 24, and the **Gateway** and **DNS**, usually the IP address of your router.
-4. Click **Apply** and open the link next to **New address**.
+4. Click **Apply**. If a **New address** appears, open its link.
 
 ### Connect to Wi-Fi
 
@@ -30,7 +30,7 @@ Click **Next** to keep the current connection. [Remote access](remote-access.md)
 1. Under **Interface**, choose the Wi-Fi card.
 2. Click the search icon and choose your network, or choose **Hidden network** and enter its name.
 3. Enter the **Password** and click **Apply**.
-4. Open the link next to **New address**.
+4. If a **New address** appears, open its link.
 
 ![A hidden Wi-Fi network](../assets/screenshots/luxos-setup-network-wifi-hidden.png)
 
