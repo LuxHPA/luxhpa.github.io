@@ -63,4 +63,4 @@ Then [activate the player](listen.md#activate-the-player) in LuxDSP.
 
 ## Update
 
-Update Lux OS and LuxPlayer from [**Services**](services.md#update), as on a PC. The file to upload by hand is the one named `luxos-rpi`.
+Update Lux OS, which includes Admin, and LuxPlayer from [**Services**](services.md#update), as on a PC. The file to upload by hand is the one named `luxos-rpi`.
