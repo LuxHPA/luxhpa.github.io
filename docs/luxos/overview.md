@@ -11,7 +11,7 @@ Lux OS turns a 64-bit PC into a music appliance: music archive, media server, Lu
 | [LuxPlayer](../luxplayer/install.md) | Plays on the DAC connected to the PC | |
 | LMS | Media server | `http://lux-living-room.local:9000` |
 | Roon Server | Media server; requires a Roon subscription | Roon app |
-| Webserver | Secure access to LuxDSP from the internet | |
+| Webserver | Secure access to LuxDSP from the internet; installed when you turn on [remote access](remote-access.md) | |
 
 `living-room` is the name you choose in the [first setup](first-setup.md#1-name). Only one media server can be installed at a time: LMS or Roon Server.
 
