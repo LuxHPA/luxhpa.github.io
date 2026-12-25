@@ -35,7 +35,7 @@ To look for new versions, click **Check for updates** at the top of the page.
 
 ### Services
 
-Click **Update** on the card of the service and confirm. The music stops while LuxDSP, LuxPlayer or LMS is being updated. To update Roon Server, use the Roon app.
+Click **Update** on the card of the service and confirm. The music stops while LuxDSP, LuxPlayer, LMS or Roon Server is being updated. The **Roon Server** card shows and updates the Docker image. To update Roon itself, use the Roon app.
 
 ### Lux OS
 
