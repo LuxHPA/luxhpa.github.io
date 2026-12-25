@@ -30,3 +30,7 @@ To change the key or the password, turn SSH off and on again.
 ## Time zone
 
 In **Settings → Time zone**, click **Manage**, choose your time zone and click **Apply**.
+
+## CPU temperature
+
+If the temperature in **Status** is missing or wrong, go to **Settings → CPU temperature**, click **Manage**, choose another sensor and click **Apply**.
