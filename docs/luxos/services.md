@@ -52,7 +52,7 @@ An update does not affect your settings, services, archives or music.
 
 Use this method if the appliance has no internet connection.
 
-1. On your computer, download `luxos-<version>.raucb` from the [latest release of Lux OS](https://github.com/LuxHPA/luxos-releases/releases/latest).
+1. On your computer, download `luxos-<version>.raucb` from the [latest release of Lux OS](https://github.com/LuxHPA/luxos/releases/latest).
 2. Click **Upload update** on the **Lux OS** card, then **Choose file**. Keep the page open during the upload.
 3. Click **Update**, then **Restart** or **Later**.
 

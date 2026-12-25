@@ -88,10 +88,10 @@ hide:
       <h2>Download</h2><span>Windows</span><span>macOS</span><span>Linux</span><span>FreeBSD</span><span>Android</span><span>Any system</span>
     </div>
     <div class="grid lux-downloads" id="matrix">
-      <section class="lux-download" data-repo="luxos-releases">
-        <div class="name"><h3>Lux OS</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxos-releases/releases">All releases</a></div>
+      <section class="lux-download" data-repo="luxos">
+        <div class="name"><h3>Lux OS</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxos/releases">All releases</a></div>
         <div class="lux-buttons">
-          <a data-os="any" data-asset="luxos.iso" href="https://github.com/LuxHPA/luxos-releases/releases/latest/download/luxos.iso">x86_64 · ISO</a>
+          <a data-os="any" data-asset="luxos.iso" href="https://github.com/LuxHPA/luxos/releases/latest/download/luxos.iso">x86_64 · ISO</a>
         </div>
       </section>
       <section class="lux-download" data-repo="luxdsp">
