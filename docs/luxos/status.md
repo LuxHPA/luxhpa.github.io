@@ -27,3 +27,7 @@ Click a disk to see its [details](archives.md#disk-details).
 | **Unknown** | [Restart Docker](console.md#recovery-menu) |
 
 The **Update** column shows when a [new version](services.md#update) is available.
+
+## Restart or shut down
+
+At the bottom of the menu, click **Power**, then **Restart** or **Shut down**. On a phone or in a narrow window, both are under **⋮**.
