@@ -12,7 +12,7 @@ Enter an **Appliance name**, such as `living-room`, and click **Next**. The addr
 
 ![The Network step](../assets/screenshots/luxos-setup-network.png)
 
-Click **Next** to keep the current connection. [Remote access](remote-access.md) requires a fixed IP address, set here or reserved in your router.
+Click **Next** to keep the current connection. [Remote access](remote-access.md) requires a fixed IP address, set here or reserved in your router. You can [change the network later](settings.md#network).
 
 ### Set a fixed IP address
 
@@ -37,6 +37,7 @@ Click **Next** to keep the current connection. [Remote access](remote-access.md)
 | Problem | What to do |
 |---|---|
 | The Wi-Fi card is not listed | See the [supported cards](requirements.md#network) |
+| *Network not changed* | Check the password or the IP address. The previous network is still in use |
 | Neither the old nor the new address opens | [Reset Ethernet to DHCP](console.md#recovery-menu) on the PC |
 
 ## 3. Configuration
