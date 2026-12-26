@@ -66,7 +66,7 @@ If you use remote access and the appliance is new, [forward port 443](remote-acc
 You can restore a backup made on a PC on a Raspberry Pi, and the other way round. On a Raspberry Pi:
 
 - **Archives** cannot be used. Before you start, copy the music to a NAS or to a disk with a [supported file system](music.md#attached-storage). If your backups were saved to an archive, choose a new [destination](#destination) after the setup.
-- **Roon Server** is not restored. After the setup, [install LMS](services.md#install) and choose it as the [source](../luxdsp/settings.md#source) in LuxDSP.
+- **Roon Server** is not restored. After the setup, [install LMS](services.md#install) and choose it as the [source](../luxdsp/settings.md#source) in LuxDSP. To keep the Roon database, copy the PC backup to another folder: the backups of the Raspberry Pi do not contain it and replace the older ones.
 
 ### If something goes wrong
 
