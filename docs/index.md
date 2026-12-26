@@ -12,7 +12,7 @@ hide:
   <section class="hero">
     <h1 class="title">Lux</h1>
     <p class="tagline">High Precision Audio</p>
-    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> and Lux OS, an appliance for PC and Raspberry Pi.</p>
+    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> a web controller, and Lux OS, an appliance for PC and Raspberry Pi.</p>
     <p class="licence">Free software, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a></p>
   </section>
   <section class="dsp" id="dsp">
@@ -68,10 +68,23 @@ hide:
       <figure><img src="assets/home/luxdroid-player.jpg" alt="LuxDroid, Player"></figure>
     </div>
   </section>
+  <section class="panel" id="controller">
+    <div class="panel-text">
+      <h2>LuxController</h2>
+      <p class="say">The library and the players of LuxDSP in the browser of a computer: search, queue, playlists and playback controls.</p>
+      <a class="more first" href="luxcontroller/install/">LuxController guide</a>
+    </div>
+    <dl class="kv">
+      <div><dt>Library</dt><dd>Lyrion Music Server or Roon, with its streaming services and radio</dd></div>
+      <div><dt>Players</dt><dd>Every LuxPlayer and LuxDroid of LuxDSP, each with its queue, volume and signal path</dd></div>
+      <div><dt>Runs on</dt><dd>Windows, macOS, Linux, FreeBSD, Docker and Lux OS</dd></div>
+      <div><dt>Where</dt><dd>On the home network, or away from home through a VPN</dd></div>
+    </dl>
+  </section>
   <section class="panel" id="luxos">
     <div class="panel-text">
       <h2>Lux OS</h2>
-      <p class="say">An operating system that turns a PC or a Raspberry Pi into a music appliance: music storage, media server, LuxDSP and LuxPlayer, all managed from a browser.</p>
+      <p class="say">An operating system that turns a PC or a Raspberry Pi into a music appliance: music storage, media server, LuxDSP, LuxController and LuxPlayer, all managed from a browser.</p>
       <dl class="kv">
         <div><dt>Media server</dt><dd>Lyrion Music Server or, on a PC, Roon Server</dd></div>
         <div><dt>Music</dt><dd>Attached disks, a NAS or, on a PC, a ZFS archive that survives a failed disk</dd></div>
@@ -110,6 +123,22 @@ hide:
           <a data-os="linux" data-asset="luxdsp-aarch64.rpm" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-aarch64.rpm">ARM64 · rpm</a>
           <a data-os="freebsd" data-asset="luxdsp-freebsd-x86_64.pkg" href="https://github.com/LuxHPA/luxdsp/releases/latest/download/luxdsp-freebsd-x86_64.pkg">x86_64 · pkg</a>
           <a data-os="any" href="luxdsp/install/docker/">Docker</a>
+        </div>
+      </section>
+      <section class="lux-download" data-repo="luxcontroller">
+        <div class="name"><h3>LuxController</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxcontroller/releases">All releases</a></div>
+        <div class="lux-buttons">
+          <a data-os="windows" data-asset="luxcontroller-windows-x86_64.msi" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-windows-x86_64.msi">x64 · MSI</a>
+          <a data-os="windows" data-asset="luxcontroller-windows-arm64.msi" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-windows-arm64.msi">ARM64 · MSI</a>
+          <a data-os="macos" data-asset="luxcontroller-macos-arm64.dmg" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-macos-arm64.dmg">Apple Silicon · DMG</a>
+          <a data-os="macos" data-asset="luxcontroller-macos-x86_64.dmg" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-macos-x86_64.dmg">Intel · DMG</a>
+          <a data-os="macos" href="luxcontroller/install/#with-homebrew">Homebrew</a>
+          <a data-os="linux" data-asset="luxcontroller-amd64.deb" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-amd64.deb">x86_64 · deb</a>
+          <a data-os="linux" data-asset="luxcontroller-x86_64.rpm" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-x86_64.rpm">x86_64 · rpm</a>
+          <a data-os="linux" data-asset="luxcontroller-arm64.deb" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-arm64.deb">ARM64 · deb</a>
+          <a data-os="linux" data-asset="luxcontroller-aarch64.rpm" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-aarch64.rpm">ARM64 · rpm</a>
+          <a data-os="freebsd" data-asset="luxcontroller-freebsd-x86_64.pkg" href="https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-freebsd-x86_64.pkg">x86_64 · pkg</a>
+          <a data-os="any" href="luxcontroller/install/#with-compose">Docker</a>
         </div>
       </section>
       <section class="lux-download" data-repo="luxplayer">

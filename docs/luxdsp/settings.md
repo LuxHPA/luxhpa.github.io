@@ -27,10 +27,10 @@ Saving the source reconnects every player to the music server ("Source saved, pl
 
 **Control** connects LuxDSP to the music server a second way, as a client of its interface:
 
-- LuxDroid reads the library and the players of the music server through it and sends its commands.
+- LuxDroid and LuxController read the library and the players of the music server through it and send their commands.
 - The volume set on the device of a player goes back to the music server, so the two stay in step.
 
-Without the control, the player follows the volume of the music server one way, and LuxDroid has no library.
+Without the control, the player follows the volume of the music server one way, and LuxDroid and LuxController have no library.
 
 For **LMS** the control uses its web interface:
 
@@ -40,7 +40,7 @@ For **LMS** the control uses its web interface:
 For **Roon** the control talks to the Roon Core on the host of the source:
 
 - **Read profiles** reads the profiles of the Core.
-- **Roon profile** chooses the profile LuxDroid uses for the library, the searches and the plays.
+- **Roon profile** chooses the profile LuxDroid and LuxController use for the library, the searches and the plays.
 
 Once the control is saved, **Control** shows its state:
 

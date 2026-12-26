@@ -14,7 +14,7 @@ LuxDSP reaches Roon as a Squeezebox player. Before the first start, turn on the 
 
 1. Choose the music server: **LMS** or **Roon**.
 2. Enter **Host (name or IP)**, the computer of the music server, and **SlimProto port**, 3483 by default. Choosing the music server fills in 3483; choosing **LMS** on an empty host also fills in 127.0.0.1, for an LMS on the same computer as LuxDSP.
-3. Set **Control**, which is optional: it lets LuxDroid browse the library and keeps the volume of the devices in step with the music server.
+3. Set **Control**, which is optional: it lets LuxDroid and LuxController browse the library and keeps the volume of the devices in step with the music server.
 4. **Next** tries the address from LuxDSP, saves the step when the music server answers and opens the next step. When it does not answer, the step stays open with the cause. **Check** tries the address alone and answers "Source reachable in … ms", or "Source unreachable" with the cause. The fields and the states of **Control** are described in [Settings → Source](settings.md#source).
 
 ## 2. DSP engine

@@ -7,11 +7,11 @@
 
 [![LMS running, with Install off on Roon Server](../assets/screenshots/luxos-services-media-servers.png)](../assets/screenshots/luxos-services-media-servers.png)
 
-Then set up the service: [LMS](listen.md#lms), [Roon](listen.md#roon), [LuxPlayer](listen.md#activate-the-player).
+Then set up the service: [LMS](listen.md#lms), [Roon](listen.md#roon), [LuxPlayer](listen.md#activate-the-player), [LuxController](listen.md#luxcontroller).
 
 ## Open
 
-Click **Open** on the card of LuxDSP or LMS. The button appears when the service is **Running**.
+Click **Open** on the card of LuxDSP, LuxController or LMS. The button appears when the service is **Running**.
 
 ## Change the media server
 
@@ -32,6 +32,7 @@ Click **Open** on the card of LuxDSP or LMS. The button appears when the service
 | **LMS** | Settings, plugins, library, artwork and playlists |
 | **Roon Server** | Library, edits, playlists, history, settings, and any Roon backups stored in its data folder |
 | **LuxDSP** | Settings, profiles, FIR impulses, players, password and two-step verification |
+| **LuxController** | The LuxDSP chosen in its settings |
 
 ## Restart
 

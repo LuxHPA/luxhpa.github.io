@@ -6,6 +6,7 @@
 |---|---|
 | Name, music sources, home share, schedule, alerts | **Your music** |
 | LuxDSP: settings, profiles, FIR impulses, players | Network settings, graphics card, sound card, SSH |
+| LuxController: settings | |
 | LMS: settings, playlists, plugins | LMS: library and artwork, which are scanned again |
 | Roon Server: the whole database | |
 | Remote access: settings and certificate | |

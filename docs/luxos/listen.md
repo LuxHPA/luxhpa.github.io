@@ -68,6 +68,12 @@ If the DAC is not listed, see [Device not found](../luxdsp/output.md#device-not-
 
 If there is no sound, try another **Device** in the **Output** settings of the player.
 
+## LuxController
+
+1. With Roon, open **Settings → Source** in LuxDSP and set [**Control**](../luxdsp/settings.md#control).
+2. In Admin, go to **Services** and click **Open** on the **LuxController** card.
+3. Choose the player and [play an album](../luxcontroller/library.md#play).
+
 ## Other players
 
 - **Another PC or Raspberry Pi with Lux OS**: install only LuxPlayer.
