@@ -1,10 +1,10 @@
 # First listening
 
-Connect the DAC to the PC and turn it on. The addresses you need are shown on the [PC screen](console.md#the-screen).
+Connect the DAC to the appliance and turn it on.
 
 ## LMS
 
-Open `http://lux-living-room.local:9000`:
+In Admin, go to **Services** and click **Open** on the **LMS** card:
 
 1. **Plugins**: click **Next**.
 2. **Local Music Folder**: leave `/music` and click **Next**.
@@ -31,7 +31,7 @@ Until you complete step 3, LuxDSP shows **Source: disconnected**:
 
 ## LuxDSP
 
-Open `http://lux-living-room.local:8790`:
+In Admin, go to **Services** and click **Open** on the **LuxDSP** card:
 
 1. **Source**: click **Next**. If your media server is on another computer, choose **LMS** or **Roon** and enter the address of that computer.
 
@@ -45,7 +45,7 @@ Open `http://lux-living-room.local:8790`:
 
 ## Activate the player
 
-In LuxDSP, open **Players**. The player on this PC has the same name as the appliance:
+In LuxDSP, open **Players**. LuxPlayer on the appliance appears with the name of the appliance:
 
 ![LuxPlayer waiting to be activated](../assets/screenshots/luxos-listen-luxdsp-activate.png)
 
@@ -70,7 +70,7 @@ If there is no sound, try another **Device** in the **Output** settings of the p
 
 ## Other players
 
-- **Another PC with Lux OS**: install only LuxPlayer.
+- **Another PC or Raspberry Pi with Lux OS**: install only LuxPlayer.
 - **A computer**: install [LuxPlayer](../luxplayer/install.md).
 - **An Android phone**: install [LuxDroid](#luxdroid).
 
@@ -79,5 +79,5 @@ Then [activate](#activate-the-player) each player in LuxDSP.
 ## LuxDroid
 
 1. [Install LuxDroid](../luxdroid/install.md).
-2. Enter the IP address of LuxDSP, such as `http://192.168.1.50:8790`.
+2. Enter the IP address of LuxDSP, such as `http://192.168.1.50:8790`. The IP address of the appliance is in **Settings → Network** in Admin.
 3. To listen away from home, turn on [remote access](remote-access.md), enter its `https://` address in [Source](../luxdroid/settings.md#source) and [sign in](../luxdroid/settings.md#sign-in).

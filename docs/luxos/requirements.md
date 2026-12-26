@@ -7,6 +7,8 @@ hide:
 
 # Requirements
 
+These are the requirements for a PC. For a Raspberry Pi, see [Raspberry Pi](raspberry-pi.md).
+
 <div id="lux-req" class="lux-req" hidden></div>
 
 ## Every PC

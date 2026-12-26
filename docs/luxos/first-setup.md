@@ -1,6 +1,6 @@
 # First setup
 
-After the [installation](install.md), open `http://lux.local` or the address shown on the PC screen. The PC must be connected to the internet to download the services.
+After the [installation on a PC](install.md), or after you [turn on the Raspberry Pi](raspberry-pi.md#3-turn-it-on), open `http://lux.local` or the address shown on the [screen of the appliance](console.md#the-screen). The appliance must be connected to the internet to download the services.
 
 ## 1. Name
 
@@ -38,7 +38,7 @@ Click **Next** to keep the current connection. [Remote access](remote-access.md)
 |---|---|
 | The Wi-Fi card is not listed | See the [supported cards](requirements.md#network) |
 | *Network not changed* | Check the password or the IP address. The previous network is still in use |
-| Neither the old nor the new address opens | [Reset Ethernet to DHCP](console.md#recovery-menu) on the PC |
+| Neither the old nor the new address opens | [Reset Ethernet to DHCP](console.md#recovery-menu) on the appliance |
 
 ## 3. Configuration
 
@@ -59,9 +59,11 @@ This step appears only if you selected LMS or Roon Server.
 | Where your music is, or will be | Choose |
 |---|---|
 | On disks that already contain it | **Local disks**, **Disks as they are** |
-| On new or empty disks | **Local disks**, **New archive** |
+| On new or empty disks | **Local disks**, **New archive** (PC only). On a Raspberry Pi, [format them first](music.md#new-storage) |
 | On the system disk | **Local disks**, **Disks as they are**, **Music folder of the system disk** |
 | On a NAS or another computer | **Network share** |
+
+On a Raspberry Pi, **Local disks** shows the list of [disks as they are](#disks-as-they-are) directly.
 
 ### Disks as they are
 
@@ -96,13 +98,25 @@ If the test fails, see [Network share](music.md#network-share).
 
 ## 6. Graphics card
 
-This step appears only if you selected LuxDSP.
+This step appears only if you selected LuxDSP and the PC has a [supported graphics card](requirements.md#graphics-card).
 
 ![The Graphics card step](../assets/screenshots/luxos-setup-graphics.png)
 
 Choose a graphics card or **Processor**. Click **Check** to test the card. You can change when LuxDSP uses it in [Processing on](../luxdsp/settings.md#processing-on).
 
-## 7. Summary
+## 7. Sound card
+
+This step appears only on a Raspberry Pi, if you selected LuxPlayer.
+
+| Output | Choose |
+|---|---|
+| Sound card (HAT) | The maker, then the **Model** |
+| USB DAC or headphone jack | **None (USB or headphone jack)** |
+| HDMI | **HDMI** |
+
+![A sound card detected and already selected](../assets/screenshots/luxos-setup-sound-card.png)
+
+## 8. Summary
 
 ![The Summary step](../assets/screenshots/luxos-setup-summary.png)
 
@@ -115,4 +129,6 @@ If a task fails, the reason appears below it. Click **Try again** to continue fr
 
 ![The setup completed](../assets/screenshots/luxos-setup-done.png)
 
-Click **Open Lux OS**, then go to [First listening](listen.md).
+Click **Open Lux OS**. If you chose a sound card or HDMI, the Raspberry Pi restarts instead. When it is on again, open its new address, such as `http://lux-living-room.local`.
+
+Then go to [First listening](listen.md).

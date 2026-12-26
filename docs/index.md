@@ -12,7 +12,7 @@ hide:
   <section class="hero">
     <h1 class="title">Lux</h1>
     <p class="tagline">High Precision Audio</p>
-    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> and Lux OS, an appliance for PC.</p>
+    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> and Lux OS, an appliance for PC and Raspberry Pi.</p>
     <p class="licence">Free software, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a></p>
   </section>
   <section class="dsp" id="dsp">
@@ -71,13 +71,13 @@ hide:
   <section class="panel" id="luxos">
     <div class="panel-text">
       <h2>Lux OS</h2>
-      <p class="say">An operating system that turns a PC into a music appliance: music archive, media server, LuxDSP and LuxPlayer, all managed from a browser.</p>
+      <p class="say">An operating system that turns a PC or a Raspberry Pi into a music appliance: music storage, media server, LuxDSP and LuxPlayer, all managed from a browser.</p>
       <dl class="kv">
-        <div><dt>Media server</dt><dd>Lyrion Music Server or Roon Server</dd></div>
-        <div><dt>Music</dt><dd>Attached disks, a NAS, or a ZFS archive that survives a failed disk</dd></div>
+        <div><dt>Media server</dt><dd>Lyrion Music Server or, on a PC, Roon Server</dd></div>
+        <div><dt>Music</dt><dd>Attached disks, a NAS or, on a PC, a ZFS archive that survives a failed disk</dd></div>
         <div><dt>Maintenance</dt><dd>Disk health, updates, scheduled backups</dd></div>
         <div><dt>Away from home</dt><dd>Remote access to LuxDSP</dd></div>
-        <div><dt>Runs on</dt><dd>64-bit Intel or AMD PC, or a virtual machine</dd></div>
+        <div><dt>Runs on</dt><dd>64-bit Intel or AMD PC, virtual machine, Raspberry Pi 3, 4, 5 and Zero 2 W</dd></div>
       </dl>
       <a class="more first" href="luxos/overview/">Lux OS guide</a>
     </div>
@@ -92,6 +92,7 @@ hide:
         <div class="name"><h3>Lux OS</h3><p class="lux-release" data-release>Latest release</p><a class="lux-all-releases" href="https://github.com/LuxHPA/luxos/releases">All releases</a></div>
         <div class="lux-buttons">
           <a data-os="any" data-asset="luxos.iso" href="https://github.com/LuxHPA/luxos/releases/latest/download/luxos.iso">x86_64 · ISO</a>
+          <a data-os="any" data-asset="luxos-rpi.img.xz" href="https://github.com/LuxHPA/luxos/releases/latest/download/luxos-rpi.img.xz">Raspberry Pi · IMG</a>
         </div>
       </section>
       <section class="lux-download" data-repo="luxdsp">

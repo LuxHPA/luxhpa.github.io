@@ -2,7 +2,7 @@
 
 ## The screen
 
-If you connect a screen to the PC or the Raspberry Pi, it shows the address of each service. **Starting** means that the service does not answer yet. Its address appears when it is ready.
+If you connect a screen to the appliance, it shows the address of each service. **Starting** means that the service does not answer yet. Its address appears when it is ready.
 
 On a Raspberry Pi, turn on the screen first. If it stays black, restart the Raspberry Pi.
 
@@ -21,7 +21,7 @@ Connect a keyboard and press **Alt+F2** to open the menu. Press **Alt+F1** to go
 | Problem | Choose |
 |---|---|
 | Admin does not open after you changed the IP address or the router | **Reset Ethernet to DHCP** |
-| The screen shows an address, but Admin does not open | **Restart Docker** (PC only), then **Reboot** |
+| The screen shows an address, but Admin does not open | **Restart Docker**, then **Reboot** |
 | You need a fixed IP address or Wi-Fi | [**Configure network**](#configure-the-network) |
 
 ![The confirmation of the reset](../assets/screenshots/luxos-console-reset-ethernet.png)

@@ -9,6 +9,10 @@
 
 Then set up the service: [LMS](listen.md#lms), [Roon](listen.md#roon), [LuxPlayer](listen.md#activate-the-player).
 
+## Open
+
+Click **Open** on the card of LuxDSP or LMS. The button appears when the service is **Running**.
+
 ## Change the media server
 
 1. [Uninstall](#uninstall) the current media server.
@@ -69,7 +73,7 @@ An update does not affect your settings, services, archives or music.
 
 Use this method if the appliance has no internet connection.
 
-1. On your computer, download `luxos-<version>.raucb` from the [latest release of Lux OS](https://github.com/LuxHPA/luxos/releases/latest).
+1. On your computer, download `luxos-<version>.raucb`, or `luxos-rpi-<version>.raucb` for a Raspberry Pi, from the [latest release of Lux OS](https://github.com/LuxHPA/luxos/releases/latest).
 2. Click **Upload update** on the **Lux OS** card, then **Choose file**. Keep the page open during the upload.
 3. Click **Update**, then **Restart** or **Later**.
 
@@ -77,10 +81,10 @@ Use this method if the appliance has no internet connection.
 
 | Message | What to do |
 |---|---|
-| **Not a valid bundle**, **For another system**, **Larger than 4.3 GB** | Download the `.raucb` file again |
+| **Not a valid bundle**, **For another system**, **Larger than 4.3 GB** | Download the `.raucb` file for your PC or Raspberry Pi again |
 | **Not enough space** | Free up space on the system disk: you need the size of the file plus 1.1 GB |
 | **Upload interrupted**, **Upload not started** | Reload the page and upload the file again |
 
 ### If the new version of Lux OS does not start
 
-Leave the PC on. After three failed attempts, which can take up to an hour, the previous version starts again with all your data. On the **Lux OS** card, **Slots** then shows **B not bootable** or **A not bootable**.
+Leave the appliance on. The previous version starts again with all your data: on a PC after three failed attempts, which can take up to an hour, and on a Raspberry Pi after one, which can take about 15 minutes. On the **Lux OS** card, **Slots** then shows **B not bootable** or **A not bootable**.

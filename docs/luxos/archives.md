@@ -1,6 +1,6 @@
 # Archives
 
-An archive combines one or more disks using ZFS. With two or more disks, the music keeps playing even if one of them fails.
+An archive combines one or more disks using ZFS. With two or more disks, the music keeps playing even if one of them fails. Archives are available only on a PC.
 
 !!! warning "Keep a second copy of your music"
     An archive protects you from a failed disk, but not from deleted files, theft or fire.

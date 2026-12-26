@@ -1,6 +1,6 @@
 # Status
 
-[![The Status page with the load of the PC, the Overview and the table of the services](../assets/screenshots/luxos-status-page.png)](../assets/screenshots/luxos-status-page.png)
+[![The Status page with the load of the appliance, the Overview and the table of the services](../assets/screenshots/luxos-status-page.png)](../assets/screenshots/luxos-status-page.png)
 
 ## CPU, Memory, System data
 
@@ -15,7 +15,7 @@ If **System data** is almost full and you keep music on the system disk, move so
 | **Not protected** | A disk is missing or has failed. The music still plays | [Replace the disk](archives.md#replace-a-disk) |
 | **Restoring protection**, **Adding a disk** | Data is being copied to a new disk | Keep the PC on |
 | **Unavailable** | Too many disks are missing | [Archive unavailable](archives.md#archive-unavailable) |
-| **—** instead of the space | The disk or NAS was not available when the PC started | Connect it and restart the PC |
+| **—** instead of the space | The disk or NAS was not available when the appliance started | Connect it and restart the appliance |
 
 Click a disk to see its [details](archives.md#disk-details).
 

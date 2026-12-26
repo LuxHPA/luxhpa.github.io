@@ -18,10 +18,10 @@ nav = [
       { "Installation stick" = "luxos/installation-stick.md" },
       { "Install on a PC" = "luxos/install.md" },
       { "Virtual machine" = "luxos/virtual-machine.md" },
+      { "Raspberry Pi" = "luxos/raspberry-pi.md" },
       { "First setup" = "luxos/first-setup.md" },
       { "First listening" = "luxos/listen.md" },
       { "Screen and recovery" = "luxos/console.md" },
-      { "Raspberry Pi" = "luxos/raspberry-pi.md" },
     ] },
     { "Admin" = [
       { "Status" = "luxos/status.md" },

@@ -4,13 +4,16 @@
 
 ## New storage
 
-Use this for new or empty disks. See [Create an archive](archives.md#create-an-archive).
+For new or empty disks:
+
+- On a PC, [create an archive](archives.md#create-an-archive).
+- On a Raspberry Pi, format the disk on your computer, for example as exFAT, then add it as [attached storage](#attached-storage).
 
 ## Attached storage
 
 Use this for a disk that already contains music. Supported file systems: ext2, ext3, ext4, XFS, Btrfs, NTFS, exFAT, FAT32.
 
-1. Connect the disk to the PC.
+1. Connect the disk to the appliance.
 2. In **Music**, click **Add** and select **Attached storage**.
 3. Select the disk in **Volume** and click **Add**.
 
@@ -35,7 +38,7 @@ First, share the music folder on the NAS. For SMB, use version 2 or later and gi
 | **Wrong user or password** with NFS | On the NAS, allow access from the IP address of the appliance |
 | **The share is not on the server** | Check the share name or the full exported path, including uppercase and lowercase letters |
 
-If the NAS was turned off when the PC started, turn it on and restart the PC.
+If the NAS was turned off when the appliance started, turn it on and restart the appliance.
 
 ## Home share
 
@@ -58,7 +61,7 @@ The home share lets you copy music to the appliance from your computer.
 | Linux | Address bar of the file manager | `smb://lux-living-room.local/Music` |
 | iPhone, iPad | **Files** app, **Browse → More → Connect to Server** | `smb://lux-living-room.local/Music` |
 
-If the name does not work, use the IP address shown on the [PC screen](console.md), such as `\\192.168.1.50\Music`.
+If the name does not work, use the IP address shown on the [screen of the appliance](console.md), such as `\\192.168.1.50\Music`.
 
 ### Copy the music
 

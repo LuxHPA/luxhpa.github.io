@@ -1,13 +1,18 @@
 # Raspberry Pi
 
-On a Raspberry Pi, Lux OS runs only [LuxPlayer](../luxplayer/install.md): it plays the music that LuxDSP sends from another computer.
+This guide also applies to a Raspberry Pi, with these differences:
+
+| | On a Raspberry Pi |
+|---|---|
+| Media server | LMS |
+| Music | On the microSD card, on attached disks or on a NAS |
+| LuxDSP | Runs on the processor |
 
 You need:
 
 - A Raspberry Pi 3, 4, 5 or Zero 2 W
-- A microSD card of at least 4 GB
-- A sound card (HAT), a USB DAC, or a device connected to HDMI or to the headphone jack
-- LuxDSP running on the same network, or on [another network](services.md#luxdsp-on-another-network)
+- A microSD card
+- For LuxPlayer: a sound card (HAT), a USB DAC, or a device connected to HDMI or to the headphone jack
 
 ## 1. Write the card
 
@@ -25,42 +30,25 @@ If your computer asks to format the card, choose **Cancel**.
 
 With an Ethernet cable, go to the next step.
 
-1. Plug the card back into your computer and open the `LUXPLAYER` drive.
+1. Plug the card back into your computer and open the `LUXOS` drive.
 2. Make a copy of `network.txt.example` and name it `network.txt`.
 3. Open it in a text editor and enter the `ssid` and `password` of your network. See [all settings](installation-stick.md#all-settings).
 4. Save the file and eject the card.
 
 If the Raspberry Pi does not connect, correct `network.txt` on the card. When this file changes, it replaces the network set in Admin.
 
-## 3. First setup
+## 3. Turn it on
 
-1. With the power off, attach the sound card and insert the microSD card.
-2. Turn on the Raspberry Pi and open `http://lux.local` on another device.
-3. Enter an **Appliance name**, such as `kitchen`, and click **Next**. The address becomes `lux-kitchen.local`.
-4. Check the [**Network**](first-setup.md#2-network) and click **Next**.
-5. Choose the **Sound card**:
-
-    | Output | Choose |
-    |---|---|
-    | Sound card (HAT) | The maker, then the **Model** |
-    | USB DAC or headphone jack | **None (USB or headphone jack)** |
-    | HDMI | **HDMI** |
-
-    ![A sound card detected and already selected](../assets/screenshots/luxos-setup-sound-card.png)
-
-6. Click **Next**, then **Apply**. If you chose a sound card or HDMI, the Raspberry Pi restarts.
-
-Then [activate the player](listen.md#activate-the-player) in LuxDSP.
+1. With the power off, insert the microSD card and, if you have one, attach the sound card.
+2. Turn on the Raspberry Pi and continue with the [first setup](first-setup.md).
 
 ## Change the sound card
 
+If you installed LuxPlayer after the first setup and the sound card is already attached, start from step 2.
+
 1. Turn off the Raspberry Pi from **Power**, unplug it and replace the card.
 2. Turn it on and go to **Settings → Sound card**.
-3. Click **Manage**, choose the new card and click **Apply**.
+3. Click **Manage**, choose the [output](first-setup.md#7-sound-card) and click **Apply**.
 4. Confirm the restart.
 
 ![The choice of the sound card](../assets/screenshots/luxos-settings-sound-card.png)
-
-## Update
-
-Update Lux OS, which includes Admin, and LuxPlayer from [**Services**](services.md#update), as on a PC. The file to upload by hand is the one named `luxos-rpi`.

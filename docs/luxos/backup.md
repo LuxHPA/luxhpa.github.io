@@ -5,7 +5,7 @@
 | Included | Not included |
 |---|---|
 | Name, music sources, home share, schedule, alerts | **Your music** |
-| LuxDSP: settings, profiles, FIR impulses, players | Network settings, graphics card, SSH |
+| LuxDSP: settings, profiles, FIR impulses, players | Network settings, graphics card, sound card, SSH |
 | LMS: settings, playlists, plugins | LMS: library and artwork, which are scanned again |
 | Roon Server: the whole database | |
 | Remote access: settings and certificate | |
@@ -17,9 +17,9 @@
 
 | Destination | Protects you if |
 |---|---|
-| **Network share** with write access | The PC fails or is lost |
-| **USB disk** | The PC fails |
-| **Archive** on the appliance | The system disk fails |
+| **Network share** with write access | The appliance fails or is lost |
+| **USB disk** | The appliance fails |
+| **Archive** on the appliance (PC only) | The system disk fails |
 
 1. In **Backup**, under **Destination**, click **Add**.
 2. Choose a destination and fill in the fields.
@@ -46,20 +46,27 @@ On the other disk or share, create a folder named `lux-backups` at the top level
     The installation erases the disk you choose. Check its serial number, so that you do not erase your music or your backup.
 
 1. Connect the disks that contain your music and, if you use one, the USB disk with the backup.
-2. [Install](install.md) the latest version of Lux OS.
+2. Install the latest version of Lux OS on the [PC](install.md) or on the [Raspberry Pi](raspberry-pi.md).
 3. In the [first setup](first-setup.md), complete **Name** and **Network**. The name you enter is then replaced by the one in the backup.
 4. In **Configuration**, select **Restore from backup**.
 5. Under **Destination**, choose where the backup is, fill in the fields and click **Search**.
 6. In **Backup**, choose the backup to restore and click **Next**.
 7. If the **Music** step appears, some music sources were not found. Connect them or choose new ones.
-8. In **Graphics card**, choose a card or **Processor**.
+8. If the [**Graphics card**](first-setup.md#6-graphics-card) or [**Sound card**](first-setup.md#7-sound-card) step appears, make your choice.
 9. In **Summary**, click **Install**.
 
 [![Restore from backup, with the backup found on the USB disk](../assets/screenshots/luxos-backup-restore.png)](../assets/screenshots/luxos-backup-restore.png)
 
 ![The progress of a restore, up to Setup complete](../assets/screenshots/luxos-backup-restore-progress.png)
 
-If you use remote access and the PC is new, [forward port 443](remote-access.md#router) to its IP address.
+If you use remote access and the appliance is new, [forward port 443](remote-access.md#router) to its IP address.
+
+### Between a PC and a Raspberry Pi
+
+You can restore a backup made on a PC on a Raspberry Pi, and the other way round. On a Raspberry Pi:
+
+- **Archives** cannot be used. Before you start, copy the music to a NAS or to a disk with a [supported file system](music.md#attached-storage). If your backups were saved to an archive, choose a new [destination](#destination) after the setup.
+- **Roon Server** is not restored. After the setup, [install LMS](services.md#install) and choose it as the [source](../luxdsp/settings.md#source) in LuxDSP.
 
 ### If something goes wrong
 

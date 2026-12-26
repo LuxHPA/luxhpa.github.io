@@ -1,6 +1,6 @@
 # Docker
 
-The image `ghcr.io/luxhpa/luxdsp` runs LuxDSP on Linux amd64, with sox_ng2 and the web interface.
+The image `ghcr.io/luxhpa/luxdsp` runs LuxDSP on Linux amd64 and arm64, with sox_ng2 and the web interface.
 
 ## Compose file
 
