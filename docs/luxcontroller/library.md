@@ -28,7 +28,7 @@ Then choose what to do in the bar at the top of the list.
 - **Create**: click **New playlist** in **Playlists**.
 - **Add music**: drag it onto the playlist in the navigation, or choose **Add to playlist** in its **More options**.
 - **Change the order**: drag the tracks in the playlist.
-- **Take tracks out**: select them and choose **Remove** in **More options**.
+- **Take tracks out**: select them and press ++delete++.
 - **Rename** and **Delete** are in the **More options** of the playlist.
 
 !!! warning

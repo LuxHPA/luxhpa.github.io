@@ -25,5 +25,5 @@ Click **Queue** in the bar.
 - **Add music**: drag it from a list onto the bar.
 - **Keep the queue**: click **Save as a playlist**.
 - **Move tracks**: drag them.
-- **Remove tracks**: select them and choose **Remove** in **More options**.
+- **Remove tracks**: select them and press ++delete++.
 - **Empty it**: click **Clear**. The track that plays stays.
