@@ -7,7 +7,7 @@ You need:
 - A Raspberry Pi 3, 4, 5 or Zero 2 W
 - A microSD card of at least 4 GB
 - A sound card (HAT), a USB DAC, or a device connected to HDMI or to the headphone jack
-- LuxDSP running on the same network
+- LuxDSP running on the same network, or on [another network](services.md#luxdsp-on-another-network)
 
 ## 1. Write the card
 

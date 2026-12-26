@@ -44,6 +44,14 @@ The `lux` user can use `sudo`. Every update replaces the system files. Only chan
 
 To change the key or the password, turn SSH off and on again.
 
+To read the logs since the last start, run `sudo journalctl -b`. For a single service, run:
+
+```bash
+sudo docker logs --tail 100 lms
+```
+
+The services are `luxdsp`, `lms`, `roonserver` and `caddy`.
+
 ## Time zone
 
 In **Settings → Time zone**, click **Manage**, choose your time zone and click **Apply**.

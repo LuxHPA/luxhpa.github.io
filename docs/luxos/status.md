@@ -23,7 +23,7 @@ Click a disk to see its [details](archives.md#disk-details).
 
 | State | What to do |
 |---|---|
-| **Stopped** | This is normal during a backup. Otherwise, restart the PC |
+| **Stopped** | This is normal during a backup. Otherwise, [restart the service](services.md#restart) |
 | **Unknown** | [Restart Docker](console.md#recovery-menu) |
 
 The **Update** column shows when a [new version](services.md#update) is available.

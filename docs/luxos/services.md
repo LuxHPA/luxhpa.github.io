@@ -29,6 +29,23 @@ Then set up the service: [LMS](listen.md#lms), [Roon](listen.md#roon), [LuxPlaye
 | **Roon Server** | Library, edits, playlists, history, settings, and any Roon backups stored in its data folder |
 | **LuxDSP** | Settings, profiles, FIR impulses, players, password and two-step verification |
 
+## Restart
+
+1. Click **Restart** on the card of the service.
+2. Click **Restart** again to confirm. The music stops.
+
+If the service is stopped, **Restart** starts it.
+
+## LuxDSP on another network
+
+LuxPlayer finds LuxDSP by itself when both are on the same network. If LuxDSP is on another network or VLAN:
+
+1. Click **Manage** on the **LuxPlayer** card and choose **Address**.
+2. Enter the **Address** of LuxDSP. Change the **Port** only if you changed it in LuxDSP.
+3. Click **Apply**.
+
+![The address of LuxDSP for LuxPlayer](../assets/screenshots/luxos-services-luxdsp-server.png)
+
 ## Update
 
 To look for new versions, click **Check for updates** at the top of the page.

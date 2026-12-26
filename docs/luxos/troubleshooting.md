@@ -22,6 +22,7 @@
 | Problem | What to do |
 |---|---|
 | *Docker unreachable*, or services in the **Unknown** state | [Restart Docker](console.md#recovery-menu), then restart the PC |
+| A service does not respond | [Restart it](services.md#restart) |
 | **Install** is grayed out on a media server | [Change the media server](services.md#change-the-media-server) |
 | After an update, Lux OS is still on the old version | [If the new version of Lux OS does not start](services.md#if-the-new-version-of-lux-os-does-not-start) |
 
