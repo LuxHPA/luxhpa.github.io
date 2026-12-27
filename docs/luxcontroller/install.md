@@ -134,6 +134,9 @@ On Lux OS, install LuxController from [Services](../luxos/services.md#install).
 1. On Windows and macOS, open **LuxController**. On other systems, open `http://<computer>:8791` in a browser, where `<computer>` is the name or IP address of the computer running LuxController.
 2. LuxController finds LuxDSP on the network automatically. If it shows **LuxDSP not found** or **More than one LuxDSP found**, [choose LuxDSP](settings.md#choose-luxdsp).
 3. Choose a player from the list that opens. Each browser or app remembers its own choice.
+
+    ![The list of players above the Choose a player button](../assets/screenshots/luxcontroller-choose-player.png)
+
 4. Find something to play in the [library](library.md).
 
 ## Play on this computer

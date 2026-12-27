@@ -100,14 +100,15 @@ hide:
     <div class="panel-text">
       <h2>LuxController</h2>
       <p class="say">Your library and players on the big screen. Search, build playlists, manage the queue and control playback from a web browser or from the Windows and macOS app, which can also play on that computer.</p>
+      <dl class="kv">
+        <div><dt>Library</dt><dd>Lyrion Music Server or Roon, including streaming services and radio</dd></div>
+        <div><dt>Players</dt><dd>Every player connected to LuxDSP, each with its own queue, volume and signal path</dd></div>
+        <div><dt>Runs on</dt><dd>Windows, macOS, Linux, FreeBSD, Docker and Lux OS</dd></div>
+        <div><dt>Where</dt><dd>At home, or away from home over a VPN</dd></div>
+      </dl>
       <a class="more first" href="luxcontroller/install/">LuxController guide</a>
     </div>
-    <dl class="kv">
-      <div><dt>Library</dt><dd>Lyrion Music Server or Roon, including streaming services and radio</dd></div>
-      <div><dt>Players</dt><dd>Every player connected to LuxDSP, each with its own queue, volume and signal path</dd></div>
-      <div><dt>Runs on</dt><dd>Windows, macOS, Linux, FreeBSD, Docker and Lux OS</dd></div>
-      <div><dt>Where</dt><dd>At home, or away from home over a VPN</dd></div>
-    </dl>
+    <figure class="shot"><img src="assets/screenshots/luxcontroller-home.png" alt="The Home page of LuxController"></figure>
   </section>
   <section class="panel" id="luxos">
     <div class="panel-text">

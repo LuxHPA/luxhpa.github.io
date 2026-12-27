@@ -11,6 +11,8 @@ What you see depends on your music server: LMS and Roon offer different lists, s
 - **Filter** narrows a list to the items that match your text.
 - To sort a list, click the current sort order, such as **Title**, and choose another. In **Tracks**, click a column heading; click it again to reverse the order.
 
+[![The Home page with recently played, recently added and favorite albums](../assets/screenshots/luxcontroller-home.png)](../assets/screenshots/luxcontroller-home.png)
+
 ## Play
 
 - **An album, artist, genre or playlist**: open it and click **Play now** or **Shuffle**.
@@ -23,6 +25,8 @@ What you see depends on your music server: LMS and Roon offer different lists, s
 - **Albums**: click the circle on each cover.
 
 Then choose an action from the bar at the top of the list.
+
+[![Three albums selected, with the action bar above the covers](../assets/screenshots/luxcontroller-select.png)](../assets/screenshots/luxcontroller-select.png)
 
 ## Playlists
 

@@ -9,6 +9,8 @@ This setting applies to every browser that uses this LuxController. On Windows a
 3. For **Address**, enter the IP address of LuxDSP on your home network, such as `192.168.1.10`. Change the **Port** only if you changed it in LuxDSP.
 4. Click **Save**.
 
+![Settings with the address of LuxDSP](../assets/screenshots/luxcontroller-settings.png)
+
 To open the LuxDSP admin pages, click **LuxDSP**, above **Settings** in the menu.
 
 ## Language and theme
