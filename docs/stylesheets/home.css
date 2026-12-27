@@ -78,6 +78,17 @@
 .lux-home .licence { margin: 12px 0 0; font-size: 13px; color: var(--t3); }
 .lux-home .licence a { color: var(--t2); border-bottom: 1px solid var(--line); }
 
+/* What each product is for, one row each, linked to its section */
+.lux-home .roles { margin: 0 0 64px 112px; }
+.lux-home .role { display: grid; grid-template-columns: 72px 230px minmax(0, 1fr); gap: 20px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule); }
+.lux-home .role img { display: block; width: 72px; height: 72px; border-radius: 16px; }
+.lux-home .role-name b { display: block; font-size: 18px; line-height: 24px; font-weight: 650; }
+.lux-home .role-name span { display: block; font-size: 13px; line-height: 18px; color: var(--t2); }
+.lux-home .role-what { font-size: 15px; line-height: 23px; }
+.lux-home .role:hover b { color: var(--accent); }
+.lux-home .needs { margin: 0; padding: 16px 0 0; border-top: 1px solid var(--rule); font-size: 15px; line-height: 23px; color: var(--t2); }
+.lux-home .needs b { font-weight: 600; color: var(--t1); }
+
 /* LuxDSP: the block the stem flows into */
 .lux-home .dsp { margin-left: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 24px 28px; }
 .lux-home h2 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -.01em; color: var(--t1); }
@@ -149,6 +160,10 @@
   .lux-home .hero { padding: 32px 0 64px; }
   .lux-home .title { font-size: 52px; }
   .lux-home .tagline { font-size: 12px; }
+  .lux-home .roles { margin: 0 0 56px 22px; }
+  .lux-home .role { grid-template-columns: 60px minmax(0, 1fr); gap: 8px 14px; }
+  .lux-home .role img { width: 60px; height: 60px; border-radius: 13px; }
+  .lux-home .role-what { grid-column: 1 / -1; }
   .lux-home .dsp { margin-left: 22px; grid-template-columns: 1fr; gap: 24px; padding: 24px 18px; }
   .lux-home h2 { font-size: 24px; line-height: 30px; }
   .lux-home .kv div,

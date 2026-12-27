@@ -12,19 +12,47 @@ hide:
   <section class="hero">
     <h1 class="title">Lux</h1>
     <p class="tagline">High Precision Audio</p>
-    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> a controller, and Lux OS, an appliance for PC and Raspberry Pi.</p>
+    <p class="lede">Play music from Lyrion Music Server or Roon on your DACs, with the upsampling, conversion and filters you choose.</p>
     <p class="licence">Free software, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a></p>
+  </section>
+  <section class="roles" id="products">
+    <a class="role" href="#dsp">
+      <img src="assets/home/icons/luxdsp.svg" alt="">
+      <span class="role-name"><b>LuxDSP</b><span>The server</span></span>
+      <span class="role-what">Receives music from Lyrion Music Server or Roon, processes it and streams it to your players.</span>
+    </a>
+    <a class="role" href="#players">
+      <img src="assets/home/icons/luxplayer.svg" alt="">
+      <span class="role-name"><b>LuxPlayer</b><span>The player</span></span>
+      <span class="role-what">Plays through a DAC connected to a computer, streamer or Raspberry Pi.</span>
+    </a>
+    <a class="role" href="#droid">
+      <img src="assets/home/icons/luxdroid.svg" alt="">
+      <span class="role-name"><b>LuxDroid</b><span>Player and controller for Android</span></span>
+      <span class="role-what">Plays on your phone or through a USB DAC connected to it, and controls your other players.</span>
+    </a>
+    <a class="role" href="#controller">
+      <img src="assets/home/icons/luxcontroller.svg" alt="">
+      <span class="role-name"><b>LuxController</b><span>The controller</span></span>
+      <span class="role-what">Lets you browse your music and control your players from a web browser or from the Windows and macOS app. The app is also a player.</span>
+    </a>
+    <a class="role" href="#luxos">
+      <img src="assets/home/icons/luxos.svg" alt="">
+      <span class="role-name"><b>Lux OS</b><span>The all-in-one system</span></span>
+      <span class="role-what">Turns a PC or Raspberry Pi into a music appliance with a media server, LuxDSP, LuxPlayer and LuxController.</span>
+    </a>
+    <p class="needs"><b>What you need:</b> LuxDSP and at least one player: LuxPlayer, LuxDroid or the LuxController app. Or install Lux OS and choose the services you want on a single machine.</p>
   </section>
   <section class="dsp" id="dsp">
     <div>
       <h2>LuxDSP</h2>
-      <p class="say">It sits between the music server and the players: upsampling, DSD conversion, equalizer and FIR convolution, on the CPU or on a GPU with Vulkan. Each player gets its own output and DSP profile, set from the browser.</p>
+      <p class="say">The audio engine between your music server and your players. It handles upsampling, DSD conversion, equalization and FIR convolution, on the CPU or on a Vulkan GPU. Each player has its own output settings and DSP profile, which you set in a web browser.</p>
       <dl class="kv">
         <div><dt>Sources</dt><dd>PCM 44.1 to 768 kHz, DSD64 to DSD1024</dd></div>
         <div><dt>Output</dt><dd>Bit-perfect, or converted to PCM, DSD or Opus</dd></div>
         <div><dt>Filters</dt><dd>Equalizer, FIR convolution, equalizer curve, biquad, gain, delay, crossfeed; up to 64 per profile</dd></div>
         <div><dt>CPU</dt><dd>64-bit float, or double-double (about 106 bits)</dd></div>
-        <div><dt>GPU with Vulkan</dt><dd>32-bit float, 64-bit float or double-double</dd></div>
+        <div><dt>Vulkan GPU</dt><dd>32-bit float, 64-bit float or double-double</dd></div>
       </dl>
       <span class="readout">PCM 44.1 kHz 16-bit → DSD256</span><a class="more" href="luxdsp/players/">LuxDSP guide</a>
     </div>
@@ -43,7 +71,7 @@ hide:
     <div class="grid band">
       <div class="lp">
         <h2>LuxPlayer</h2>
-        <p>Command-line player for computers and streamers. It finds LuxDSP on the network and plays on the DAC chosen in LuxDSP, declaring the rates and DSD formats the DAC takes. With hardware or fixed volume the samples reach the DAC unchanged.</p>
+        <p>A command-line player for computers and streamers. It finds LuxDSP on the network, reports the sample rates and DSD formats your DAC supports, and plays through the DAC you select in LuxDSP. With hardware or fixed volume, the DAC receives exactly what LuxDSP sends.</p>
         <div class="cmd">luxplayer</div>
         <a class="more" href="luxplayer/install/">LuxPlayer guide</a>
       </div>
@@ -52,45 +80,45 @@ hide:
   <section class="panel" id="droid">
     <div class="panel-text">
       <h2>LuxDroid</h2>
-      <p class="say">Player and remote for Android. It plays what LuxDSP sends and browses the library of Lyrion Music Server or Roon: search, queue and playback controls.</p>
+      <p class="say">A player and remote control for Android. Browse and search your Lyrion Music Server or Roon library, manage the queue, and play on your phone or on any other player.</p>
       <dl class="kv">
-        <div><dt>USB DAC</dt><dd>Custom USB bit-perfect driver</dd></div>
-        <div><dt>Other outputs</dt><dd>Built-in DAC, Bluetooth and the other devices of Android, through nine Android drivers</dd></div>
-        <div><dt>In the car</dt><dd>Android Auto: browse, search by voice, playback controls</dd></div>
-        <div><dt>LuxDSP</dt><dd>Output, profiles and the signal path of the phone, inside the app</dd></div>
-        <div><dt>Away from home</dt><dd>Remote access to LuxDSP, Opus on the mobile network</dd></div>
+        <div><dt>USB DAC</dt><dd>Custom bit-perfect USB driver</dd></div>
+        <div><dt>Other outputs</dt><dd>Built-in DAC, Bluetooth and any other Android audio device, with a choice of nine Android drivers</dd></div>
+        <div><dt>In the car</dt><dd>Android Auto, with browsing, voice search and playback controls</dd></div>
+        <div><dt>LuxDSP</dt><dd>Output settings, profiles and signal path, right in the app</dd></div>
+        <div><dt>Away from home</dt><dd>Remote access to LuxDSP, with Opus streaming over mobile data</dd></div>
       </dl>
       <a class="more first" href="luxdroid/home/">LuxDroid guide</a>
     </div>
     <div class="screens">
       <figure><img src="assets/home/luxdroid-home.jpg" alt="LuxDroid, Home"></figure>
-      <figure class="lit"><img src="assets/home/luxdroid-signal-path.jpg" alt="LuxDroid, signal path of the phone"></figure>
+      <figure class="lit"><img src="assets/home/luxdroid-signal-path.jpg" alt="LuxDroid, signal path"></figure>
       <figure><img src="assets/home/luxdroid-player.jpg" alt="LuxDroid, Player"></figure>
     </div>
   </section>
   <section class="panel" id="controller">
     <div class="panel-text">
       <h2>LuxController</h2>
-      <p class="say">The library and the players of LuxDSP in the browser, or in an app for Windows and macOS that also plays: search, queue, playlists and playback controls.</p>
+      <p class="say">Your library and players on the big screen. Search, build playlists, manage the queue and control playback from a web browser or from the Windows and macOS app, which can also play on that computer.</p>
       <a class="more first" href="luxcontroller/install/">LuxController guide</a>
     </div>
     <dl class="kv">
-      <div><dt>Library</dt><dd>Lyrion Music Server or Roon, with its streaming services and radio</dd></div>
-      <div><dt>Players</dt><dd>Every LuxPlayer and LuxDroid of LuxDSP, each with its queue, volume and signal path</dd></div>
+      <div><dt>Library</dt><dd>Lyrion Music Server or Roon, including streaming services and radio</dd></div>
+      <div><dt>Players</dt><dd>Every player connected to LuxDSP, each with its own queue, volume and signal path</dd></div>
       <div><dt>Runs on</dt><dd>Windows, macOS, Linux, FreeBSD, Docker and Lux OS</dd></div>
-      <div><dt>Where</dt><dd>On the home network, or away from home through a VPN</dd></div>
+      <div><dt>Where</dt><dd>At home, or away from home over a VPN</dd></div>
     </dl>
   </section>
   <section class="panel" id="luxos">
     <div class="panel-text">
       <h2>Lux OS</h2>
-      <p class="say">An operating system that turns a PC or a Raspberry Pi into a music appliance: music storage, media server, LuxDSP, LuxController and LuxPlayer, all managed from a browser.</p>
+      <p class="say">An operating system that turns a PC or Raspberry Pi into a music appliance: music storage, media server, LuxDSP, LuxController and LuxPlayer, all managed from a web browser.</p>
       <dl class="kv">
         <div><dt>Media server</dt><dd>Lyrion Music Server or, on a PC, Roon Server</dd></div>
-        <div><dt>Music</dt><dd>Attached disks, a NAS or, on a PC, a ZFS archive that survives a failed disk</dd></div>
-        <div><dt>Maintenance</dt><dd>Disk health, updates, scheduled backups</dd></div>
+        <div><dt>Music</dt><dd>Attached disks, a NAS or, on a PC, a ZFS archive that keeps playing if a disk fails</dd></div>
+        <div><dt>Maintenance</dt><dd>Disk health monitoring, updates and scheduled backups</dd></div>
         <div><dt>Away from home</dt><dd>Remote access to LuxDSP</dd></div>
-        <div><dt>Runs on</dt><dd>64-bit Intel or AMD PC, virtual machine, Raspberry Pi 3, 4, 5 and Zero 2 W</dd></div>
+        <div><dt>Runs on</dt><dd>64-bit Intel and AMD PCs, virtual machines, Raspberry Pi 3, 4, 5 and Zero 2 W</dd></div>
       </dl>
       <a class="more first" href="luxos/overview/">Lux OS guide</a>
     </div>
