@@ -1,16 +1,19 @@
 # Install and first run
 
-LuxController is the web controller of Lux High Precision Audio: from the browser of a computer you choose the music and control the players of LuxDSP. It runs on any computer of the home network, the one of LuxDSP included, and serves its pages on port 8791 to every browser of that network.
+With LuxController you choose the music and control the players of LuxDSP.
+
+- On **Windows** and **macOS** it is an app with its own window, for the computer it runs on. It also plays on that computer, which appears among the players of LuxDSP.
+- On **Linux**, **FreeBSD**, **Docker** and **Lux OS** it serves its pages on port 8791 to every browser of the home network.
 
 !!! note "Home network or VPN"
-    LuxController answers the browsers of the home network, without a sign-in. Away from home, open it through a VPN to your home that gives the computer a private address, such as `10.0.0.2` or `192.168.1.20`.
+    LuxController reaches LuxDSP, and the browsers reach LuxController, on the home network, without a sign-in. Away from home, use a VPN to your home that gives the computer a private address, such as `10.0.0.2` or `192.168.1.20`.
 
 ## Before you start
 
 In LuxDSP:
 
 1. Set **Control** in [Settings → Source](../luxdsp/settings.md#control): LuxController reads the library through it.
-2. [Activate a player](../luxdsp/output.md#activate-a-player).
+2. To play on another device, [activate its player](../luxdsp/output.md#activate-a-player).
 
 ## Install
 
@@ -19,11 +22,9 @@ In LuxDSP:
     1. Download [`luxcontroller-windows-x86_64.msi`](https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-windows-x86_64.msi) for x64, or [`luxcontroller-windows-arm64.msi`](https://github.com/LuxHPA/luxcontroller/releases/latest/download/luxcontroller-windows-arm64.msi) for ARM64.
     2. Open the MSI. When Microsoft Defender SmartScreen shows "Windows protected your PC", choose **More info**, then **Run anyway**.
     3. Accept the request of User Account Control.
-    4. Open **LuxController** from the Start menu. Its icon appears in the notification area.
+    4. Open **LuxController** from the Start menu.
 
-    A left click on the icon opens the pages. A right click opens the menu, where **Quit** stops LuxController. To start it at every sign-in, put a shortcut to it in the Startup folder, as for [LuxDSP](../luxdsp/install/windows.md#start-with-windows).
-
-    To update, choose **Quit** and open the new MSI. To uninstall, choose **Quit** and remove **LuxController** in **Settings → Apps → Installed apps**.
+    To update, close LuxController and open the new MSI. To uninstall, close it and remove **LuxController** in **Settings → Apps → Installed apps**.
 
 === "macOS"
 
@@ -44,11 +45,11 @@ In LuxDSP:
     3. Open **LuxController** from Applications. When macOS says that it cannot verify the app, choose **Done**.
     4. In **System Settings → Privacy & Security**, under **Security**, choose **Open Anyway**, then **Open Anyway** again, and confirm with your password or Touch ID.
 
-    To update, choose **Quit** in the menu of the icon and drag the app of the new disk image onto **Applications**. To remove it, choose **Quit** and move the app to the Trash.
+    To update, close LuxController and drag the app of the new disk image onto **Applications**. To remove it, close it and move the app to the Trash.
 
-    #### The menu bar
+    #### The local network
 
-    When macOS asks to let LuxController find devices on the local network, allow it: that is how it reaches LuxDSP. The icon of LuxController in the menu bar opens a menu with **Open LuxController**, which opens the pages, and **Quit**, which stops it. To start it at every login, add **LuxController** in **System Settings → General → Login Items & Extensions**, under **Open at Login**.
+    When macOS asks to let LuxController find devices on the local network, allow it: that is how it reaches LuxDSP.
 
 === "Linux"
 
@@ -130,7 +131,16 @@ On Lux OS, install LuxController from [Services](../luxos/services.md#install).
 
 ## First run
 
-1. Open `http://<computer>:8791` in a browser, with the name or the IP address of the computer that runs LuxController.
+1. On Windows and macOS open **LuxController**. For the other installations open `http://<computer>:8791` in a browser, with the name or the IP address of the computer that runs LuxController.
 2. LuxController finds LuxDSP on the network by itself. If it shows **LuxDSP not found** or **More than one LuxDSP found**, [choose LuxDSP](settings.md#choose-luxdsp).
-3. Choose a player in the list that opens. Each browser remembers its own.
+3. Choose a player in the list that opens. Each browser, and each app, remembers its own.
 4. Choose the music in the [library](library.md).
+
+## Play on this computer
+
+On Windows and macOS the computer appears in [Players](../luxdsp/players.md) of LuxDSP as *To activate*, under its name:
+
+1. In LuxDSP, [activate it](../luxdsp/output.md#activate-a-player) and choose its audio device.
+2. In LuxController, choose it among the players.
+
+The computer plays while LuxController is open: closing the window stops the music on it. To use LuxController only as a controller, turn off [**Play on this computer**](settings.md#play-on-this-computer). For a computer without a screen there is [LuxPlayer](../luxplayer/install.md).

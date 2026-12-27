@@ -19,7 +19,25 @@
 | **No players** | [Activate a player](../luxdsp/output.md#activate-a-player) in LuxDSP and check that it is on |
 | *… does not appear on …* | With Roon, turn the player on in **Settings → Audio** of Roon |
 
-## The pages
+## This computer as a player
+
+On Windows and macOS.
+
+| Problem | What to do |
+|---|---|
+| The computer is not in **Players** of LuxDSP | Turn on [**Play on this computer**](settings.md#play-on-this-computer) and check that LuxController uses [that LuxDSP](settings.md#choose-luxdsp) |
+| The computer is not among the players of LuxController | [Activate it](../luxdsp/output.md#activate-a-player) in LuxDSP |
+| LuxDSP shows the computer as *To configure* after another program used the DAC | Close that program, then turn **Play on this computer** off and on |
+
+## The app for Windows and macOS
+
+| Problem | What to do |
+|---|---|
+| The app asks for **Microsoft Edge WebView2 Runtime** | Install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) of Microsoft, then open LuxController again |
+| **Could not start the server** or **Server stopped** | Close LuxController and open it again. The log is `luxcontroller.log`, in `%LOCALAPPDATA%\LuxController` on Windows and in `~/Library/Application Support/LuxController` on macOS |
+| On macOS LuxDSP is not found or not reachable | Turn on **LuxController** in **System Settings → Privacy & Security → Local Network** |
+
+## The pages in a browser
 
 | Problem | What to do |
 |---|---|
