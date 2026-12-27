@@ -66,7 +66,7 @@ Remote access lets you listen away from home with [LuxDroid](listen.md#luxdroid)
 
 ## Protect LuxDSP
 
-In LuxDSP, open **Settings → Remote access** and set up a [password and two-step verification](../luxdsp/remote-access.md#luxdsp). **Remote sign-in** must show *Open*. You do not need to set up a proxy: Lux OS already includes one.
+In LuxDSP, open **Settings → Remote access** and set up a [password and two-step verification](../luxdsp/remote-access.md#luxdsp). **Remote sign-in** must show *Open*.
 
 ## Turn on remote access
 

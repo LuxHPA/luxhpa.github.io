@@ -69,7 +69,7 @@ On a Raspberry Pi, **Local disks** shows the list of [disks as they are](#disks-
 
 ![Two disks with music, used as they are](../assets/screenshots/luxos-setup-music-disks.png)
 
-Select the disks that contain your music. Nothing is erased.
+Select the disks that contain your music. The files stay on them.
 
 ### New archive
 

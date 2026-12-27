@@ -19,7 +19,7 @@ Use this for a disk that already contains music. Supported file systems: ext2, e
 
 ![Add music with an attached ext4 disk selected](../assets/screenshots/luxos-music-add-attached.png)
 
-To remove the disk, click **Manage**, then **Remove**, and confirm. You can then unplug it. The files on it are not deleted.
+To remove the disk, click **Manage**, then **Remove**, and confirm. You can then unplug it. The files stay on it.
 
 ## Network share
 
@@ -65,7 +65,7 @@ If the name does not work, use the IP address shown on the [screen of the applia
 
 ### Copy the music
 
-The home share contains one folder for each music source. Copy your albums **into one of these folders**, not next to them:
+The home share contains one folder for each music source. Copy your albums **into one of these folders**:
 
 | Folder | Source |
 |---|---|

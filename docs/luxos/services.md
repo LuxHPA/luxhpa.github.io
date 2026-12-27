@@ -61,7 +61,7 @@ Click **Update** on the card of the service and confirm. The music stops while L
 
 ### Lux OS
 
-An update does not affect your settings, services, archives or music.
+An update keeps your settings, services, archives and music.
 
 ![The Lux OS card with version 0.2.0 available](../assets/screenshots/luxos-updates-available.png)
 
