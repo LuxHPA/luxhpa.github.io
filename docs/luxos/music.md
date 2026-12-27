@@ -19,7 +19,7 @@ Use this for a disk that already contains music. Supported file systems: ext2, e
 
 ![Add music with an attached ext4 disk selected](../assets/screenshots/luxos-music-add-attached.png)
 
-To remove the disk, click **Manage**, then **Remove**, and confirm. You can then unplug it. The files stay on it.
+To remove the disk, click **Manage**, then **Remove**, and confirm. You can then unplug it.
 
 ## Network share
 

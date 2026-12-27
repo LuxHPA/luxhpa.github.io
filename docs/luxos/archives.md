@@ -31,7 +31,7 @@ Then [copy the music](music.md#copy-the-music).
 
 ## Use an existing archive
 
-You can use an archive from another Lux OS installation, or a ZFS pool from another system, without losing the music on it.
+You can use an archive from another Lux OS installation or a ZFS pool from another system.
 
 1. If the pool comes from another system, export it there first.
 2. Connect all its disks to the PC.
@@ -51,7 +51,7 @@ In **Music**, click **Manage** next to the archive.
 
 ## Check
 
-Every archive is checked on the 1st of each month. To start a check yourself, click **Check now**. The result may appear in [Alerts](settings.md#alerts):
+Every archive is checked on the 1st of each month. To start a check manually, click **Check now**. The result may appear in [Alerts](settings.md#alerts):
 
 - *Check of music: … repaired*: the damaged files have been repaired. If this happens again, look at the [disk details](#disk-details).
 - *Check of music: … errors*: some files could not be repaired. Copy them again from your second copy and look at the [disk details](#disk-details).
@@ -77,7 +77,7 @@ The new disk must be at least as large as the failed one.
 
 ![Replace a disk, with the failed one and the new one](../assets/screenshots/luxos-archives-replace.png)
 
-Keep the PC on until the archive shows **Protected**. You can keep listening in the meantime.
+Keep the PC on until the archive shows **Protected**.
 
 [![Restoring protection, with the percentage and the time left](../assets/screenshots/luxos-archives-rebuild.png)](../assets/screenshots/luxos-archives-rebuild.png)
 

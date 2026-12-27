@@ -37,7 +37,7 @@ Click **Next** to keep the current connection. [Remote access](remote-access.md)
 | Problem | What to do |
 |---|---|
 | The Wi-Fi card is not listed | See the [supported cards](requirements.md#network) |
-| *Network not changed* | Check the password or the IP address. The previous network is still in use |
+| *Network not changed* | Check the password or the IP address. |
 | Neither the old nor the new address opens | [Reset Ethernet to DHCP](console.md#recovery-menu) on the appliance |
 
 ## 3. Configuration
@@ -69,7 +69,7 @@ On a Raspberry Pi, **Local disks** shows the list of [disks as they are](#disks-
 
 ![Two disks with music, used as they are](../assets/screenshots/luxos-setup-music-disks.png)
 
-Select the disks that contain your music. The files stay on them.
+Select the disks that contain your music.
 
 ### New archive
 
@@ -129,6 +129,6 @@ If a task fails, the reason appears below it. Click **Try again** to continue fr
 
 ![The setup completed](../assets/screenshots/luxos-setup-done.png)
 
-Click **Open Lux OS**. If you chose a sound card or HDMI, the Raspberry Pi restarts instead. When it is on again, open its new address, such as `http://lux-living-room.local`.
+Click **Open Lux OS**. If you chose a sound card or HDMI, the Raspberry Pi restarts instead. After the restart, open its new address, such as `http://lux-living-room.local`.
 
 Then go to [First listening](listen.md).

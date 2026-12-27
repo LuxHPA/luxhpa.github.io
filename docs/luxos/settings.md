@@ -13,8 +13,6 @@ To change the Wi-Fi network or the IP address, go to **Settings → Network**, c
 1. Click **Use** on the card.
 2. Click **Apply** to join the same network as the other card, or choose another network and enter its **Password**.
 
-All the cards stay connected at the same time.
-
 To disconnect a card, click **Turn off Wi-Fi**.
 
 ## Alerts
@@ -40,7 +38,7 @@ To connect:
 ssh lux@lux-living-room.local
 ```
 
-The `lux` user can use `sudo`. Every update replaces the system files. Only changes in `/etc` and `/var/lib/lux` are kept.
+The `lux` user can use `sudo`. Updates overwrite any changes you make outside `/etc` and `/var/lib/lux`.
 
 To change the key or the password, turn SSH off and on again.
 

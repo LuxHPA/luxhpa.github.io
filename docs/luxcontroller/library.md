@@ -1,36 +1,36 @@
 # Library
 
-What you see depends on the music server: LMS and Roon offer different lists, orders and searches.
+What you see depends on your music server: LMS and Roon offer different lists, sort orders and search results.
 
-## Find the music
+## Find music
 
-- **Home** shows the albums and the playlists to start from. **See all** opens the whole list of a row.
-- **Library** holds **Artists**, **Albums**, **Tracks**, **Genres**, **Favorites**, **Added** and **Played**.
-- **Playlists**, **Services** and **Radio** have a page of their own.
-- **Search**, at the top of every page, searches the library and the streaming services. ++ctrl+k++, or ++cmd+k++ on a Mac, goes to it.
-- **Filter** shows only the items of the list that match the text.
-- To change the order of a list, click the name of the current one, such as **Title**. In **Tracks**, click the heading of a column; click it again to reverse the order.
+- **Home** suggests albums and playlists. **See all** opens the full list for a row.
+- **Library** contains **Artists**, **Albums**, **Tracks**, **Genres**, **Favorites**, **Added** and **Played**.
+- **Playlists**, **Services** and **Radio** have their own pages.
+- **Search**, at the top of every page, searches your library and streaming services. Press ++ctrl+k++, or ++cmd+k++ on a Mac, to jump to it.
+- **Filter** narrows a list to the items that match your text.
+- To sort a list, click the current sort order, such as **Title**, and choose another. In **Tracks**, click a column heading; click it again to reverse the order.
 
 ## Play
 
-- **An album, an artist, a genre or a playlist**: open it and click **Play now** or **Shuffle**.
-- **A track**: double-click it. In an album or a playlist, the tracks after it follow.
-- **Anything else you can do with an item**, such as **Play next**, **Add to queue** or **Start radio**: click **More options**, or right-click it.
+- **An album, artist, genre or playlist**: open it and click **Play now** or **Shuffle**.
+- **A track**: double-click it. In an album or playlist, the tracks that follow it play next.
+- **Other actions**, such as **Play next**, **Add to queue** or **Start radio**: click **More options**, or right-click the item.
 
-## Select more than one
+## Select multiple items
 
-- **Tracks**: hold ++ctrl++, or ++cmd++ on a Mac, and click each one, or hold ++shift++ and click the last of a range.
+- **Tracks**: hold ++ctrl++, or ++cmd++ on a Mac, and click each track. To select a range, click the first track, then hold ++shift++ and click the last one.
 - **Albums**: click the circle on each cover.
 
-Then choose what to do in the bar at the top of the list.
+Then choose an action from the bar at the top of the list.
 
 ## Playlists
 
 - **Create**: click **New playlist** in **Playlists**.
-- **Add music**: drag it onto **Playlists**, wait for the list to open and drop it on the playlist, or choose **Add to playlist** in its **More options**.
-- **Change the order**: drag the tracks in the playlist.
-- **Take tracks out**: select them and press ++delete++.
-- **Rename** and **Delete** are in the **More options** of the playlist.
+- **Add music**: drag it onto **Playlists**, wait for the list to open and drop it on a playlist. You can also choose **Add to playlist** from **More options**.
+- **Reorder**: drag the tracks within the playlist.
+- **Remove tracks**: select them and press ++delete++.
+- **Rename or delete**: open the playlist's **More options**.
 
 !!! warning
-    **Delete** deletes the playlist from the music server for good.
+    **Delete** permanently removes the playlist from the music server.

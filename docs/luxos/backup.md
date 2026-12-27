@@ -35,11 +35,11 @@ With Roon Server, each backup takes 7 to 11 GB per 100,000 tracks.
 
 Click **Back up now**. The services stop during the backup, and so does the music.
 
-[![The Backup page after a completed backup, with the destination and the list of the backups](../assets/screenshots/luxos-backup-page.png)](../assets/screenshots/luxos-backup-page.png)
+[![The Backup page after a completed backup, with the destination and the list of backups](../assets/screenshots/luxos-backup-page.png)](../assets/screenshots/luxos-backup-page.png)
 
 ## Move a backup
 
-On the other disk or share, create a folder named `lux-backups` at the top level. Copy the backup file into it without renaming it.
+On the other disk or share, create a folder named `lux-backups` at the top level. Copy the backup file into it and keep its original name.
 
 ## Restore
 
@@ -48,7 +48,7 @@ On the other disk or share, create a folder named `lux-backups` at the top level
 
 1. Connect the disks that contain your music and, if you use one, the USB disk with the backup.
 2. Install the latest version of Lux OS on the [PC](install.md) or on the [Raspberry Pi](raspberry-pi.md).
-3. In the [first setup](first-setup.md), complete **Name** and **Network**. The name you enter is then replaced by the one in the backup.
+3. In the [first setup](first-setup.md), complete **Name** and **Network**. The name in the backup later replaces the one you enter.
 4. In **Configuration**, select **Restore from backup**.
 5. Under **Destination**, choose where the backup is, fill in the fields and click **Search**.
 6. In **Backup**, choose the backup to restore and click **Next**.
@@ -64,7 +64,7 @@ If you use remote access and the appliance is new, [forward port 443](remote-acc
 
 ### Between a PC and a Raspberry Pi
 
-You can restore a backup made on a PC on a Raspberry Pi, and the other way round. On a Raspberry Pi:
+You can restore a backup made on a PC on a Raspberry Pi, and vice versa. On a Raspberry Pi:
 
 - **Archives** cannot be used. Before you start, copy the music to a NAS or to a disk with a [supported file system](music.md#attached-storage). If your backups were saved to an archive, choose a new [destination](#destination) after the setup.
 - **Roon Server** is not restored. After the setup, [install LMS](services.md#install) and choose it as the [source](../luxdsp/settings.md#source) in LuxDSP. To keep the Roon database, copy the PC backup to another folder: the backups of the Raspberry Pi do not contain it and replace the older ones.

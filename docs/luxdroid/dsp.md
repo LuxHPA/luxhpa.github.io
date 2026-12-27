@@ -1,25 +1,25 @@
 # DSP
 
-The **DSP** tab shows the administration of LuxDSP, the same pages a browser opens, for the LuxDSP of [Settings → Source](settings.md#source). They are described in the LuxDSP guide: [Players](../luxdsp/players.md) to assign a profile to the phone, [Output](../luxdsp/output.md) for its conversions, [Profiles](../luxdsp/profiles.md) and [Filters](../luxdsp/filters.md) to edit them (on a phone screen, see [On a phone](../luxdsp/profiles.md#on-a-phone)), [Signal path](../luxdsp/signal-path.md) and [Diagnostics](../luxdsp/diagnostics.md).
+The **DSP** tab shows the same LuxDSP admin pages you see in a browser, for the LuxDSP set in [Settings → Source](settings.md#source). The LuxDSP guide describes them: [Players](../luxdsp/players.md) to assign a profile to the phone, [Output](../luxdsp/output.md) to set its conversions, [Profiles](../luxdsp/profiles.md) and [Filters](../luxdsp/filters.md) to edit them (on a phone screen, see [On a phone](../luxdsp/profiles.md#on-a-phone)), [Signal path](../luxdsp/signal-path.md) and [Diagnostics](../luxdsp/diagnostics.md).
 
-What differs on the phone:
+On the phone:
 
-- The pages open with the session of the app, signed in through the proxy when the address of **Source** goes through it, and follow the theme and the language of the app.
-- They load the first time the tab shows, and again when the address of LuxDSP changes. Pages that failed to load, as with LuxDSP unreachable, load again the next time the tab shows.
-- Back closes an open dialog first, then goes to the previous page inside a section, and from the page of a section returns to the tab you came from.
+- The pages use the app's sign-in, theme and language.
+- If the pages fail to load, for example because LuxDSP is unreachable, open the tab again to retry.
+- **Back** closes the open dialog, then goes to the previous page and finally to the tab you came from.
 
-## Signal path of the phone
+## The phone's signal path
 
-The signal line of the [player](player.md), with the format the phone plays, opens the [signal path](../luxdsp/signal-path.md) of the phone. Its last step, **This phone · Android**, takes the place of the **Device** step, and on a driver of Android of the **Volume** step too: the output and the driver, the underruns, and a line that tells how the phone plays.
+In the [player](player.md), tap the format to open the phone's [signal path](../luxdsp/signal-path.md). The last step, **This phone · Android**, replaces the **Device** step and, with an Android driver, the **Volume** step as well. It shows the output, the driver, any underruns and how the phone is playing:
 
-- *Exclusive* or *Shared*: whether the driver holds the output for itself or shares it with Android.
-- The format; *Requested … → granted …* when the driver got another format than the one asked.
-- The volume: **Android volume** with the position of the media volume of Android, such as *Android volume 4/15*, and *Muted* while the app muted it, on a driver of Android; otherwise *Hardware volume*, *Software volume* or *Fixed volume*.
+- *Exclusive* or *Shared*: whether the driver has exclusive use of the output or shares it with other Android apps.
+- The format, or *Requested … → granted …* if Android granted a different format from the one requested.
+- The volume. With an Android driver, this is the Android media volume, such as *Android volume 4/15*, or *Muted* if you muted it in the app. With the USB driver, it is *Hardware volume*, *Software volume* or *Fixed volume*.
 
 ## Android System WebView too old
 
-The pages need Android System WebView 114 or later. With an older one the tab shows, in place of the pages:
+The pages need Android System WebView 114 or later. With an older version, the tab shows this message:
 
 > **The LuxDSP pages need Android System WebView 114 or later; this phone has version N. Update Android System WebView from the Play Store.**
 
-Update it from the Play Store, then close LuxDroid with [Settings → Exit](settings.md#exit) and open it again: the app reads the WebView version as it opens.
+Update it from the Play Store, close LuxDroid with [Settings → Exit](settings.md#exit), then open it again.

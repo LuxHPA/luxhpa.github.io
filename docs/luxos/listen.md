@@ -72,7 +72,7 @@ If there is no sound, try another **Device** in the **Output** settings of the p
 
 1. With Roon, open **Settings → Source** in LuxDSP and set [**Control**](../luxdsp/settings.md#control).
 2. In LuxAdmin, go to **Services** and click **Open** on the **LuxController** card.
-3. Choose the player and [play an album](../luxcontroller/library.md#play).
+3. Choose a player and [play an album](../luxcontroller/library.md#play).
 
 ## Other players
 

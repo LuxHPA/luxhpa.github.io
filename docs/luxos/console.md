@@ -2,7 +2,7 @@
 
 ## The screen
 
-If you connect a screen to the appliance, it shows the address of each service. **Starting** means that the service does not answer yet. Its address appears when it is ready.
+If you connect a screen to the appliance, it shows the address of each service. A service shows **Starting** until it is ready.
 
 On a Raspberry Pi, turn on the screen first. If it stays black, restart the Raspberry Pi.
 
@@ -36,7 +36,7 @@ Connect a keyboard and press **Alt+F2** to open the menu. Press **Alt+F1** to go
 
 1. In **Edit a connection**, choose the connection under **Ethernet**, then **Edit...**.
 
-    ![The list of the connections](../assets/screenshots/luxos-console-network-connections.png){ width="420" }
+    ![The list of connections](../assets/screenshots/luxos-console-network-connections.png){ width="420" }
 
 2. Next to **IPv4 CONFIGURATION**, change **Automatic** to **Manual**, then choose **Show**.
 3. Enter the IP address in **Addresses**, such as `192.168.1.50/24`. In **Gateway** and **DNS servers**, enter the IP address of your router.
@@ -63,9 +63,9 @@ If no network appears, see the [supported cards](requirements.md#network).
 
 ## Enable SSH
 
-1. Choose **Enable SSH** and enter a password of at least 8 characters twice.
+1. Choose **Enable SSH** and enter the same password of at least 8 characters in both fields.
 
-    ![The password of SSH](../assets/screenshots/luxos-console-ssh.png)
+    ![The SSH password](../assets/screenshots/luxos-console-ssh.png)
 
 2. On your computer, open a terminal and run one of the commands shown on the screen. The user name is `lux`.
 

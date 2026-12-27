@@ -1,6 +1,6 @@
 # Status
 
-[![The Status page with the load of the appliance, the Overview and the table of the services](../assets/screenshots/luxos-status-page.png)](../assets/screenshots/luxos-status-page.png)
+[![The Status page with the system load, the overview and the list of services](../assets/screenshots/luxos-status-page.png)](../assets/screenshots/luxos-status-page.png)
 
 ## CPU, Memory, System data
 

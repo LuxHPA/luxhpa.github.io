@@ -43,7 +43,7 @@ If the service is stopped, **Restart** starts it.
 
 ## LuxDSP on another network
 
-LuxPlayer finds LuxDSP by itself when both are on the same network. If LuxDSP is on another network or VLAN:
+LuxPlayer finds LuxDSP automatically when both are on the same network. If LuxDSP is on another network or VLAN:
 
 1. Click **Manage** on the **LuxPlayer** card and choose **Address**.
 2. Enter the **Address** of LuxDSP. Change the **Port** only if you changed it in LuxDSP.
@@ -61,11 +61,9 @@ Click **Update** on the card of the service and confirm. The music stops while L
 
 ### Lux OS
 
-An update keeps your settings, services, archives and music.
-
 ![The Lux OS card with version 0.2.0 available](../assets/screenshots/luxos-updates-available.png)
 
-1. Click **Update** on the **Lux OS** card, then click **Update** again to confirm. The music keeps playing.
+1. Click **Update** on the **Lux OS** card, then click **Update** again to confirm.
 2. When asked *Restart Lux OS now?*, click **Restart** or **Later**. The new version starts after the restart.
 
 ![Restart Lux OS now, with Later and Restart](../assets/screenshots/luxos-updates-restart.png)

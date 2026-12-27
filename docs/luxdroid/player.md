@@ -16,7 +16,7 @@ The wings under the title carry the waveform of the track: the bars of what has 
 
 ## Signal line
 
-The line under the wings shows the time played and the length of the track, the format that arrives from the music server, and the format the phone plays with its output, such as *32/48 · Speaker*. A tap on the line opens the [signal path of the phone](dsp.md#signal-path-of-the-phone).
+The line under the wings shows the time played and the length of the track, the format that arrives from the music server, and the format the phone plays with its output, such as *32/48 · Speaker*. A tap on the line opens the [phone's signal path](dsp.md#the-phones-signal-path).
 
 ## Controls
 
