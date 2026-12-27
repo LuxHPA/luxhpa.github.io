@@ -28,7 +28,7 @@ Remote access lets you listen away from home with [LuxDroid](listen.md#luxdroid)
     2. [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the **Zone - DNS - Edit** and **Zone - Zone - Read** permissions for all zones.
     3. Copy your [Account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/).
 
-    | Field in Admin | Value |
+    | Field in LuxAdmin | Value |
     |---|---|
     | **Public name** | `music.example.org` |
     | **Provider** | **Cloudflare** |
@@ -43,7 +43,7 @@ Remote access lets you listen away from home with [LuxDroid](listen.md#luxdroid)
 
     Sign in to [Duck DNS](https://www.duckdns.org/), add a name and copy your **token**.
 
-    | Field in Admin | Value |
+    | Field in LuxAdmin | Value |
     |---|---|
     | **Public name** | `mymusic.duckdns.org` |
     | **Provider** | **Duck DNS** |
@@ -55,7 +55,7 @@ Remote access lets you listen away from home with [LuxDroid](listen.md#luxdroid)
 === "Other providers"
 
     1. Create the name with your provider.
-    2. In Admin, fill in the fields for your provider. The first group is for dynamic DNS. The second group is for the certificate and is explained in the [acme.sh documentation](https://github.com/acmesh-official/acme.sh/wiki/dnsapi).
+    2. In LuxAdmin, fill in the fields for your provider. The first group is for dynamic DNS. The second group is for the certificate and is explained in the [acme.sh documentation](https://github.com/acmesh-official/acme.sh/wiki/dnsapi).
 
     If your provider is not listed under **DNS provider**, set **Certificate check** to **TLS on port 443**.
 
@@ -70,7 +70,7 @@ In LuxDSP, open **Settings → Remote access** and set up a [password and two-st
 
 ## Turn on remote access
 
-1. In Admin, open **Settings → Remote access** and click **Configure**.
+1. In LuxAdmin, open **Settings → Remote access** and click **Configure**.
 2. Fill in the form and click **Turn on**. This can take a few minutes.
 
 ![The Remote access form filled in for Cloudflare](../assets/screenshots/luxos-remote-access-form.png)

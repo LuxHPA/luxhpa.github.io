@@ -17,7 +17,7 @@
 | The name does not work | Use the IP address shown on the [screen of the appliance](console.md), starting with `http://` |
 | The address is correct, but nothing opens | Disconnect from guest Wi-Fi and VPN. If it still does not open, use the [recovery menu](console.md#recovery-menu) |
 
-## Admin and the services
+## LuxAdmin and the services
 
 | Problem | What to do |
 |---|---|

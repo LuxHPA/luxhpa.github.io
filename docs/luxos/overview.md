@@ -6,7 +6,7 @@ Lux OS turns a 64-bit PC or a [Raspberry Pi](raspberry-pi.md) into a music appli
 
 | Service | What it does | Address |
 |---|---|---|
-| Admin | Manages Lux OS | `http://lux-living-room.local` |
+| LuxAdmin | Manages Lux OS | `http://lux-living-room.local` |
 | [LuxDSP](../luxdsp/overview.md) | Processes the audio and sends it to the players | `http://lux-living-room.local:8790` |
 | [LuxPlayer](../luxplayer/install.md) | Plays on the DAC connected to the appliance | |
 | [LuxController](../luxcontroller/install.md) | Plays the library on the players of LuxDSP, from the browser of a computer | `http://lux-living-room.local:8791` |

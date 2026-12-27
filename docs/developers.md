@@ -8,7 +8,7 @@ Each component of Lux High Precision Audio lives in its own repository under [gi
 | [luxcontroller](https://github.com/LuxHPA/luxcontroller) | LuxController, the web controller, and its packages | [luxcontroller(8)](https://github.com/LuxHPA/luxcontroller/blob/master/docs/luxcontroller.pdf) |
 | [luxplayer](https://github.com/LuxHPA/luxplayer) | LuxPlayer, the command-line player, and its service files | [luxplayer(1)](https://github.com/LuxHPA/luxplayer/blob/master/docs/luxplayer.pdf) |
 | [luxdroid](https://github.com/LuxHPA/luxdroid) | LuxDroid, the Android app | |
-| [luxos](https://github.com/LuxHPA/luxos) | Lux OS, the appliance: the system image, its installer and Admin | |
+| [luxos](https://github.com/LuxHPA/luxos) | Lux OS, the appliance: the system image, its installer and LuxAdmin | |
 | [luxprotocol](https://github.com/LuxHPA/luxprotocol) | The protocol between LuxDSP and the players, with its full specification | [PROTOCOL.md](https://github.com/LuxHPA/luxprotocol/blob/master/docs/PROTOCOL.md) |
 | [luxoutput](https://github.com/LuxHPA/luxoutput) | The audio output library in Rust, with its C interface, the .NET binding and the Android drivers | |
 | [luxapi](https://github.com/LuxHPA/luxapi) | The types of the HTTP API and of the live hub, shared by LuxDSP, its admin, LuxController and LuxDroid | |

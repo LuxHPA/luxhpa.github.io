@@ -35,7 +35,7 @@ With an Ethernet cable, go to the next step.
 3. Open it in a text editor and enter the `ssid` and `password` of your network. See [all settings](installation-stick.md#all-settings).
 4. Save the file and eject the card.
 
-If the Raspberry Pi does not connect, correct `network.txt` on the card. When this file changes, it replaces the network set in Admin.
+If the Raspberry Pi does not connect, correct `network.txt` on the card. When this file changes, it replaces the network set in LuxAdmin.
 
 ## 3. Turn it on
 

@@ -43,7 +43,7 @@
       tolerance: 1.05,
       // Estimate: room of the recommended size
       spare: 1,
-      // Measured: system, Docker, Admin and Webserver at rest
+      // Measured: system, Docker, LuxAdmin and Webserver at rest
       base: 0.56,
       // Measured: at rest, and what a stream adds while it plays
       dspIdle: 0.1,

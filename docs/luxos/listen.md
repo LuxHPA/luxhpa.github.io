@@ -4,7 +4,7 @@ Connect the DAC to the appliance and turn it on.
 
 ## LMS
 
-In Admin, go to **Services** and click **Open** on the **LMS** card:
+In LuxAdmin, go to **Services** and click **Open** on the **LMS** card:
 
 1. **Plugins**: click **Next**.
 2. **Local Music Folder**: leave `/music` and click **Next**.
@@ -31,7 +31,7 @@ Until you complete step 3, LuxDSP shows **Source: disconnected**:
 
 ## LuxDSP
 
-In Admin, go to **Services** and click **Open** on the **LuxDSP** card:
+In LuxAdmin, go to **Services** and click **Open** on the **LuxDSP** card:
 
 1. **Source**: click **Next**. If your media server is on another computer, choose **LMS** or **Roon** and enter the address of that computer.
 
@@ -71,7 +71,7 @@ If there is no sound, try another **Device** in the **Output** settings of the p
 ## LuxController
 
 1. With Roon, open **Settings → Source** in LuxDSP and set [**Control**](../luxdsp/settings.md#control).
-2. In Admin, go to **Services** and click **Open** on the **LuxController** card.
+2. In LuxAdmin, go to **Services** and click **Open** on the **LuxController** card.
 3. Choose the player and [play an album](../luxcontroller/library.md#play).
 
 ## Other players
@@ -85,5 +85,5 @@ Then [activate](#activate-the-player) each player in LuxDSP.
 ## LuxDroid
 
 1. [Install LuxDroid](../luxdroid/install.md).
-2. Enter the IP address of LuxDSP, such as `http://192.168.1.50:8790`. The IP address of the appliance is in **Settings → Network** in Admin.
+2. Enter the IP address of LuxDSP, such as `http://192.168.1.50:8790`. The IP address of the appliance is in **Settings → Network** in LuxAdmin.
 3. To listen away from home, turn on [remote access](remote-access.md), enter its `https://` address in [Source](../luxdroid/settings.md#source) and [sign in](../luxdroid/settings.md#sign-in).
