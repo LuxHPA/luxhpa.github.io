@@ -74,5 +74,5 @@ You can restore a backup made on a PC on a Raspberry Pi, and vice versa. On a Ra
 | Message | What to do |
 |---|---|
 | **No backups found** | Make sure the file is in the `lux-backups` folder and still has its original name |
-| **This backup comes from Lux OS …, newer than this one** | Install the latest version of Lux OS |
+| **This backup was made with Lux OS …, which is newer than this version** | Install the latest version of Lux OS |
 | *… is not on this appliance* | Connect the disk that contains that source and click **Try again** |

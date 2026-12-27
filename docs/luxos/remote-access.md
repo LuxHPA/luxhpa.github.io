@@ -35,7 +35,7 @@ Remote access lets you listen away from home with [LuxDroid](listen.md#luxdroid)
     | **User** | The word `token` |
     | **Password** | Your API token |
     | **Zone** | `example.org` |
-    | **Certificate check** | **DNS** |
+    | **Certificate validation** | **DNS** |
     | **DNS provider** | **Cloudflare**, then **API Token · Account ID** |
     | **API Token**, **Account ID** | The same token, and your Account ID |
 
@@ -48,7 +48,7 @@ Remote access lets you listen away from home with [LuxDroid](listen.md#luxdroid)
     | **Public name** | `mymusic.duckdns.org` |
     | **Provider** | **Duck DNS** |
     | **Password** | Your token |
-    | **Certificate check** | **DNS** |
+    | **Certificate validation** | **DNS** |
     | **DNS provider** | **DuckDNS.org** |
     | **API Token** | The same token |
 
@@ -57,7 +57,7 @@ Remote access lets you listen away from home with [LuxDroid](listen.md#luxdroid)
     1. Create the name with your provider.
     2. In LuxAdmin, fill in the fields for your provider. The first group is for dynamic DNS. The second group is for the certificate and is explained in the [acme.sh documentation](https://github.com/acmesh-official/acme.sh/wiki/dnsapi).
 
-    If your provider is not listed under **DNS provider**, set **Certificate check** to **TLS on port 443**.
+    If your provider is not listed under **DNS provider**, set **Certificate validation** to **TLS on port 443**.
 
 ## Router
 

@@ -29,7 +29,7 @@ For an FIR impulse, the graph shows a curve for each path from an input channel 
 
 The analysis rate affects:
 
-- **Computed headroom**, which is calculated at this rate. During playback, each player uses the headroom for its own working rate.
+- **Calculated headroom**, which is calculated at this rate. During playback, each player uses the headroom for its own working rate.
 - **Biquads**, whose frequencies shift with the rate because the coefficients are fixed.
 - **Equalizer bands**, which are skipped if they are at or above half the rate.
 

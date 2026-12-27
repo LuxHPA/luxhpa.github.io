@@ -9,7 +9,7 @@ The **Players** page shows the players connected to LuxDSP, what they are playin
 Each connected player has a card with its name. You name a LuxPlayer when you activate it in [Output](output.md#activate-a-player). Until then, the card shows its computer's host name. LuxDroid provides its own name.
 
 - The mark before the name shows whether the player is connected to the music server.
-- The playback state follows the name: *Stopped*, *Filling the buffer*, *Playing*, *Paused*, *Start scheduled*, *Skipping*, *Ending the track* or *Error*.
+- The playback state follows the name: *Stopped*, *Buffering*, *Playing*, *Paused*, *Scheduled*, *Skipping*, *Finishing the track* or *Error*.
 - *waiting for a free stream* means that all of the server's processing chains are in use. The track starts when one becomes free. To change how many can run, use **Concurrent processing chains** in [Settings](settings.md#processing).
 - During playback, a waveform shows the part of the track played so far, with the left channel above the line and the right channel below.
 - **Source** is the format received from the music server. **Output** is the format LuxDSP sends to the player. A bit-perfect output is marked **Bit-perfect**.
@@ -56,8 +56,8 @@ If something prevents the player from playing, the card shows a message, with th
 
 - **Player**: the name, identifier, version, operating system, host name, control and audio addresses, music server connection and **Uptime**.
 - **Device**: the output backend and the device in use. **Read error** shows any error that occurred while reading the device's capabilities.
-- **Device formats** and **Player accepts**: the formats the device supports, and the formats available to LuxDSP with the current device settings. The options in **Output** come from **Player accepts**. If the device supports DSD but the player does not offer it, the **Native DSD** or **DoP** row shows why. To fix it, change [DSD](output.md#dsd) or [Volume](output.md#volume) in **Output**. DSD does not work with software volume.
-- **Start options**: the device settings in use, including **DSD output**, **Rates**, **Access**, **Volume** and **Follows the music server volume**. If that last setting shows *One way · music server control off*, LuxDSP is not set up to control the music server. The player follows the server's volume, but volume changes made on the device are not sent back.
+- **Device formats** and **Accepted formats**: the formats the device supports, and the formats available to LuxDSP with the current device settings. The options in **Output** come from **Accepted formats**. If the device supports DSD but the player does not offer it, the **Native DSD** or **DoP** row shows why. To fix it, change [DSD](output.md#dsd) or [Volume](output.md#volume) in **Output**. DSD does not work with software volume.
+- **Startup options**: the device settings in use, including **DSD output**, **Rates**, **Access**, **Volume** and **Follows the music server volume**. If that last setting shows *One way · music server control off*, LuxDSP is not set up to control the music server. The player follows the server's volume, but volume changes made on the device are not sent back.
 - **Buffers**: the player buffer, the requested and actual device buffer and period, the largest audio block, the units in the buffer and the device delay.
 - **Current output**: during playback, the format opened on the device, whether the operating system resamples it (**System resampling**), the access mode and the volume control in use.
 

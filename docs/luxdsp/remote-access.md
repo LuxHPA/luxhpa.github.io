@@ -131,7 +131,7 @@ Then, from your home network, open [Settings → Remote access](settings.md#remo
 1. On the **Password** row, click the pencil. Enter the password in **New password** and **Repeat the password**, then click **Save**.
 2. On the **Two-step verification** row, click the pencil. A QR code and a secret appear.
 3. Scan the QR code with an authenticator app, or type the secret into the app.
-4. Enter the code from the app in **Code of the authenticator** and click **Turn on**.
+4. Enter the code from the app in **Authenticator code** and click **Turn on**.
 
 When **Password** and **Two-step verification** are both *Set*, **Remote sign-in** shows *Open*. While it shows *Closed*, nobody can sign in remotely.
 
@@ -145,7 +145,7 @@ If you forget the password or lose the authenticator, set them again from your h
 
 ## Signing in
 
-In a browser, enter your **Password** and **Authenticator code** on the **Sign in to LuxDSP** page. In LuxDroid, enter the same two in the [app settings](../luxdroid/settings.md#sign-in). If either one is wrong, LuxDSP shows *The password or the code is not correct, or the code was already used.*
+In a browser, enter your **Password** and **Authenticator code** on the **Sign in to LuxDSP** page. In LuxDroid, enter the same two in the [app settings](../luxdroid/settings.md#sign-in). If either one is wrong, LuxDSP shows *The password or code is incorrect, or the code has already been used.*
 
 A device remains signed in as long as it connects to LuxDSP at least once every 30 days.
 

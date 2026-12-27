@@ -58,14 +58,14 @@ This step appears only if you selected LMS or Roon Server.
 
 | Where your music is, or will be | Choose |
 |---|---|
-| On disks that already contain it | **Local disks**, **Disks as they are** |
+| On disks that already contain it | **Local disks**, **Keep disks as they are** |
 | On new or empty disks | **Local disks**, **New archive** (PC only). On a Raspberry Pi, [format them first](music.md#new-storage) |
-| On the system disk | **Local disks**, **Disks as they are**, **Music folder of the system disk** |
+| On the system disk | **Local disks**, **Keep disks as they are**, **Music folder on the system disk** |
 | On a NAS or another computer | **Network share** |
 
-On a Raspberry Pi, **Local disks** shows the list of [disks as they are](#disks-as-they-are) directly.
+On a Raspberry Pi, **Local disks** shows the list of [disks](#keep-disks-as-they-are) directly.
 
-### Disks as they are
+### Keep disks as they are
 
 ![Two disks with music, used as they are](../assets/screenshots/luxos-setup-music-disks.png)
 
@@ -82,7 +82,7 @@ Select the disks that contain your music.
 2. Enter an **Archive name**.
 3. Choose the [**Mode**](archives.md#modes).
 
-### Share the music on the home network
+### Share music on the home network
 
 With **Local disks**, you can turn on the [home share](music.md#home-share) to copy music from your computer. Choose a **User** name and a **Password**.
 

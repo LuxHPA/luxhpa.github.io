@@ -31,7 +31,7 @@ What the volume keys do depends on the output and driver:
 - **LuxDroid USB driver**: the keys, and the volume buttons on the DAC, change the player volume in steps. While LuxDroid is on the screen, the keys work even if the music is paused. While the screen is off, they work only during playback. This requires **Play silence on Android audio** and, on some phones, **Android 12+ volume fix**.
 - **DAC with a fixed volume**: the keys have no effect, and Android shows a fixed volume.
 
-To set the steps, the volume range and the alignment with the music server, go to [Settings → Volume](settings.md#volume).
+To set the steps, the volume range and syncing with the music server, go to [Settings → Volume](settings.md#volume).
 
 ## Calls and other apps
 

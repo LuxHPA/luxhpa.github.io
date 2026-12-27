@@ -21,7 +21,7 @@ An exported file contains the profile's name, headroom and filters, in the `luxh
 To import a profile:
 
 1. Click **Import** and choose a `.json` file of up to 5 MiB.
-2. Check the name, headroom and number of filters in **Import a profile**. If the profile has a problem, such as a value out of range, the dialog shows "The profile needs fixing before it can be saved:" with the reason.
+2. Check the name, headroom and number of filters in **Import a profile**. If the profile has a problem, such as a value out of range, the dialog shows "Fix the profile before saving it:" with the reason.
 3. Click **Open in the editor**, fix any problem and save the profile.
 
 If an FIR convolution shows *Impulse unavailable*, its impulse is not in this server's library. Choose another one.
@@ -59,23 +59,23 @@ Adjacent equalizer bands form one equalizer and share a response graph. **Add ba
 
 Headroom is a gain applied before the filters. Lowering it prevents clipping when a filter boosts some frequencies.
 
-- If **Automatic headroom** is on, LuxDSP calculates the peak gain of the whole chain at the track's working rate. If the peak is above 0 dB, LuxDSP lowers the level by that amount, rounded down to 0.01 dB. The editor shows the **Computed headroom** for the selected **Analysis rate**.
+- If **Automatic headroom** is on, LuxDSP calculates the peak gain of the whole chain at the track's working rate. If the peak is above 0 dB, LuxDSP lowers the level by that amount, rounded down to 0.01 dB. The editor shows the **Calculated headroom** for the selected **Analysis rate**.
 - If **Automatic headroom** is off, set **Gain before the filters (dB)** yourself, from −60 to +24 dB.
 
 The **Headroom** row shows the gain you set, or *Automatic* with the calculated value.
 
 ### Save and leave
 
-Click **Save**, at the end of the title row. If the name is missing, you see "Enter a name for the profile." If a filter has a value out of range, you see "«…» has values the server does not accept." and that filter opens.
+Click **Save**, at the end of the title row. If the name is missing, you see "Enter a name for the profile." If a filter has a value out of range, you see "“…” has values the server does not accept." and that filter opens.
 
-When the profile is saved, the message "Profile saved and applied" appears and every player that uses it gets the new version, as described in [Players](players.md#assign-a-dsp-profile). If you made more changes while it was saving, the message is "Profile saved, newer changes still unsaved". Save again to keep them.
+When the profile is saved, the message "Profile saved and applied" appears and every player that uses it gets the new version, as described in [Players](players.md#assign-a-dsp-profile). If you made more changes while it was saving, the message is "Profile saved, but newer changes are not saved yet". Save again to keep them.
 
 If the profile was changed elsewhere after you opened it, for example in another browser, it cannot be saved and **Reload** appears. Reloading opens the version on the server and discards your changes, after you confirm.
 
-If you leave the editor or choose **Sign out** with unsaved changes, LuxDSP asks *Discard the changes?* Choose **Keep** to stay in the editor or **Discard** to leave without saving. If you close or reload the page, the browser asks for confirmation. You can visit the FIR library, for example with **Open the FIR library** in an FIR convolution, and return to your unsaved changes.
+If you leave the editor or choose **Sign out** with unsaved changes, LuxDSP asks *Discard changes?* Choose **Keep** to stay in the editor or **Discard** to leave without saving. If you close or reload the page, the browser asks for confirmation. You can visit the FIR library, for example with **Open the FIR library** in an FIR convolution, and return to your unsaved changes.
 
 ## On a phone
 
-On a narrow screen, the editor shows the overall response with the chain below it. Tap a filter or **Headroom** to open its settings on a separate screen. There you can also use **Add band** (for an equalizer), **Remove the filter** and **Save**. To return to the chain, tap **Back to the filters** or use the phone's back gesture.
+On a narrow screen, the editor shows the overall response with the chain below it. Tap a filter or **Headroom** to open its settings on a separate screen. There you can also use **Add band** (for an equalizer), **Remove the filter** and **Save**. To return to the chain, tap **Back to filters** or use the phone's back gesture.
 
 ![The profile editor on a phone, with the settings of a filter](../assets/screenshots/luxdsp-profile-editor-phone.webp)

@@ -59,8 +59,8 @@ Click an impulse in the library to see its details.
 - To rename the impulse, edit its name and click **Save** or press Enter.
 - The graph shows the magnitude and phase of each path for the variant selected in **Variant**. See [Response graph](response-graph.md).
 - **Imported** is the date and time of the import.
-- **File channels** shows the channels in the file, and **Channel mapping** shows how they apply to the audio, such as "input 1 → output 2" or *every channel*.
-- **Profiles that use it** lists the profiles that contain this impulse.
+- **File channels** shows the channels in the file, and **Channel mapping** shows how they apply to the audio, such as "input 1 → output 2" or *all channels*.
+- **Used by profiles** lists the profiles that contain this impulse.
 
 **Variants** shows each variant's sample rate, length and origin, either "Uploaded (file name)" or "Generated from …". **Peak** is the position of the main peak relative to the center of the impulse, in samples and ms. LuxDSP compensates for this offset.
 
@@ -68,16 +68,16 @@ To add a variant for another sample rate, click **Add a variant from a file**. F
 
 ## Missing rates
 
-**Missing rates** lists the reference rates for which the impulse has no variant. The reference rates are 44.1, 48, 88.2, 96, 176.4, 192, 352.8, 384, 705.6 and 768 kHz. Select the rates you need and click **Generate … variants**. If the impulse has them all, the section shows "Every reference rate covered". You can also do this from an FIR convolution in the profile editor.
+**Missing rates** lists the reference rates for which the impulse has no variant. The reference rates are 44.1, 48, 88.2, 96, 176.4, 192, 352.8, 384, 705.6 and 768 kHz. Select the rates you need and click **Generate … variants**. If the impulse has them all, the section shows "All reference rates covered". You can also do this from an FIR convolution in the profile editor.
 
 Each variant is generated from the uploaded variant with the closest rate, using a linear-phase filter that prevents aliasing. Its response is preserved up to 98.2% of the Nyquist frequency of the lower of the two rates, and its gain is the same. The number of taps increases or decreases with the rate. A variant that would exceed 8,388,608 taps per channel cannot be generated.
 
 ## Delete
 
-- **Delete the variant at …** deletes one variant. You can generate a generated variant again later. Until you do, profiles that use the impulse do not play at that rate. You cannot delete the last uploaded variant unless you delete the whole impulse.
-- **Delete the impulse** deletes the impulse and all its variants. First, remove it from every profile listed in **Profiles that use it**.
+- **Delete the variant at …** deletes one variant. You can recreate a generated variant later. Until you do, profiles that use the impulse do not play at that rate. You cannot delete the last uploaded variant unless you delete the whole impulse.
+- **Delete the impulse** deletes the impulse and all its variants. First, remove it from every profile listed in **Used by profiles**.
 
 !!! warning
-    Deletion cannot be undone.
+    This cannot be undone.
 
-If the impulse is being used for playback or to generate variants, it cannot be deleted and you see "The impulse is in use by a preparation, a playback or a generation." Try again later.
+If the impulse is being used for playback or to generate variants, it cannot be deleted and you see "The impulse is being prepared, played or generated." Try again later.

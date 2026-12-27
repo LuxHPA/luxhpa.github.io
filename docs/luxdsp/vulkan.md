@@ -63,4 +63,4 @@ If the computer has more than one suitable GPU, a discrete GPU is used before an
 
 LuxDSP checks the engine at startup. In [Settings → DSP engine](settings.md#dsp-engine), **SoX Vulkan** shows the **State**, the **GPU**, its **Vulkan API** version, whether it has **FP64**, and whether each profile is *Available* or *Unavailable*, with the reason. You can choose the *Available* profiles in **Processing on**.
 
-After you install a loader or a driver, click **Check**. If you see "Different result: restart LuxDSP to adopt it", restart LuxDSP to use the new component.
+After you install a loader or a driver, click **Check**. If you see "Different result: restart LuxDSP to use it", restart LuxDSP to use the new component.

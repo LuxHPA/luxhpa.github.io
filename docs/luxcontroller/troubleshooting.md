@@ -7,7 +7,7 @@
 | **LuxDSP not found** | Check that LuxDSP is running. If it is on another network or VLAN, [enter its address](settings.md#choose-luxdsp) |
 | **More than one LuxDSP found** | [Enter the address](settings.md#choose-luxdsp) of the one you want to use |
 | **LuxDSP not reachable** | Check that LuxDSP is running and that the address in [Settings](settings.md#choose-luxdsp) is correct |
-| **LuxDSP asks for a sign-in** | In [Settings](settings.md#choose-luxdsp), enter the home network address of LuxDSP, which replaces the address of its reverse proxy |
+| **LuxDSP requires sign-in** | In [Settings](settings.md#choose-luxdsp), enter the home network address of LuxDSP, which replaces the address of its reverse proxy |
 
 ## Music server and players
 

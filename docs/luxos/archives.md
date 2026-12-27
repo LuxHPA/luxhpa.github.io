@@ -83,7 +83,7 @@ Keep the PC on until the archive shows **Protected**.
 
 | Problem | What to do |
 |---|---|
-| **No free disk as large as this one** | The new disk is too small or not connected properly |
+| **No free disk is large enough** | The new disk is too small or not connected properly |
 | The disk is **Failing**, but there is no **Replace** button | Continue from step 2. **Replace** appears after you remove the disk |
 | You removed the wrong disk | Shut down the PC, put the disk back and remove the right one |
 

@@ -16,7 +16,7 @@ If the player needs access to a USB DAC, **Request access** replaces the switch.
 |---|---|
 | *No source* | No LuxDSP is set. Enter its address in **Source**. |
 | *Waiting for the output* | The output selected in **Output** is not connected, or the phone has no output that can play. |
-| *Waiting for the access to the DAC* | The driver needs USB access to the DAC. Tap **Request access**. |
+| *Waiting for access to the DAC* | The driver needs USB access to the DAC. Tap **Request access**. |
 | *LuxDroid needs access to the local network* | LuxDSP is on the local network, and LuxDroid needs permission to connect to it. Allow access when the app asks. If you denied it, turn the player on again or tap the message in [Home](home.md) to be asked again. If Android no longer shows the request, tapping the message opens the app's Android settings. The player starts within a few seconds after you allow access. If it does not, open LuxDroid: Android may have suspended it in the background. |
 | *Starting* | The player is starting. |
 | *Stopped* | The player is off. |
@@ -53,7 +53,7 @@ You stay signed in as long as the app connects to LuxDSP at least once every 30 
 |---|---|
 | **Wrong password or code** | The password or the code is wrong, or the code was already used. Enter the password again with the next code from your authenticator app. |
 | **Too many attempts: try again in a few minutes** | Wait a few minutes. |
-| **Remote sign-in is closed: set the password and the two-step verification, or reopen it, from home** | On your home network, open [Settings → Remote access](../luxdsp/settings.md#remote-access) in LuxDSP. Set the password and two-step verification. If they are already set and there were too many failed attempts, tap **Reopen**. See [Remote access](../luxdsp/remote-access.md). |
+| **Remote sign-in is closed: set the password and two-step verification, or reopen it, from home** | On your home network, open [Settings → Remote access](../luxdsp/settings.md#remote-access) in LuxDSP. Set the password and two-step verification. If they are already set and there were too many failed attempts, tap **Reopen**. See [Remote access](../luxdsp/remote-access.md). |
 
 ## Output
 
@@ -104,15 +104,15 @@ Increase it if your DAC cuts off the beginning of the music each time a stream s
 
 ### Close when idle
 
-**Seconds idle before the output closes** sets how long the player waits after playback stops before it releases the output to other apps. The output opens again with the next track. With **0**, the default, the output stays open while the player is on.
+**Idle seconds before the output closes** sets how long the player waits after playback stops before it releases the output to other apps. The output opens again with the next track. With **0**, the default, the output stays open while the player is on.
 
 ## Volume
 
-By default, the phone sets the volume and ignores volume changes made on the music server. To keep the two in sync, turn on **Align the volume with the music server**. The other options depend on the output.
+By default, the phone sets the volume and ignores volume changes made on the music server. To keep the two in sync, turn on **Sync the volume with the music server**. The other options depend on the output.
 
 ### On the Android output
 
-- **Align the volume with the music server**: keeps the Android media volume and the music server volume in sync, in both directions. Default: off.
+- **Sync the volume with the music server**: keeps the Android media volume and the music server volume in sync, in both directions. Default: off.
 
 The player plays at full scale, including DSD if the driver supports it, and the Android media volume sets the level.
 
@@ -121,13 +121,13 @@ The player plays at full scale, including DSD if the driver supports it, and the
 
 The volume bar shows the position of the media volume, such as 4/15. The player's volume bar and the music server can raise it to one position below the maximum. To reach the maximum, use the volume keys.
 
-When the volumes are aligned, LuxDroid converts between positions and the music server's 0 to 100 scale. For example, position 7 of 15 corresponds to 47. A volume set on the music server is rounded down to the nearest position.
+When the volumes are in sync, LuxDroid converts between positions and the music server's 0 to 100 scale. For example, position 7 of 15 corresponds to 47. A volume set on the music server is rounded down to the nearest position.
 
 ### On a USB DAC
 
 The phone's volume keys and the buttons on the DAC change the player volume in steps. The player starts at the lowest step.
 
-- **Align the volume with the music server**: keeps the player volume and the music server volume in sync. The player uses the step nearest to the volume set on the music server, between **Minimum volume** and **Maximum volume**, and sends changes made with the keys or on the DAC back to the music server. If the music server uses a fixed output level, the player plays at full scale. Default: off.
+- **Sync the volume with the music server**: keeps the player volume and the music server volume in sync. The player uses the step nearest to the volume set on the music server, between **Minimum volume** and **Maximum volume**, and sends changes made with the keys or on the DAC back to the music server. If the music server uses a fixed output level, the player plays at full scale. Default: off.
 - **Volume key steps**: the number of steps above the minimum: 15, 30, 60 or 100. With more steps, each key press makes a smaller change. Default: 15.
 - **Minimum volume** and **Maximum volume**: the volume at the lowest and highest steps, from 0 to 100. The minimum must be lower than the maximum. Defaults: 0 and 100. If your amplifier is already loud at half volume, lower the maximum to get finer control and keep the keys from going too loud.
 - **Control (DACs with hardware volume)**: Default: **Hardware**.
@@ -233,7 +233,7 @@ With an Android driver, the test lowers the Android media volume to its minimum 
 
 ### Dump
 
-If an output does not play, tap **Export the dump** and attach the file to your problem report. The dump is a text file with details about the phone, its audio policy, and each output with its specifications and drivers. If a driver is unavailable, the dump gives the reason.
+If an output does not play, tap **Export dump** and attach the file to your problem report. The dump is a text file with details about the phone, its audio policy, and each output with its specifications and drivers. If a driver is unavailable, the dump gives the reason.
 
 ## Exit
 

@@ -36,7 +36,7 @@ You need the [installation stick](installation-stick.md), an Ethernet connection
 
 ![The confirmation before erasing the disk](../assets/screenshots/luxos-install-confirm.png)
 
-If a disk is missing, check its cables, set its controller to AHCI in the BIOS settings, then click **Read the disks again**.
+If a disk is missing, check its cables, set its controller to AHCI in the BIOS settings, then click **Reload disks**.
 
 ## Installation
 
@@ -50,7 +50,7 @@ If a step fails, the reason appears below it:
 |---|---|
 | **Preparation** | Correct `network.txt` and boot from the stick again |
 | **System**, **System verification** | [Download the ISO again](installation-stick.md#1-download) and write it to the stick |
-| Any other step | Click **Back to the disks** and try again, or use another disk |
+| Any other step | Click **Back to disks** and try again, or use another disk |
 
 ## Restart
 

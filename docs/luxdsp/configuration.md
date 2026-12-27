@@ -30,7 +30,7 @@ For on/off variables, use `true`, `yes` or `1`, and `false`, `no` or `0`.
 - A level for the whole server. From least to most detailed: `off`, `error`, `warn`, `info`, `debug`.
 - `target=level`, for one part of the server. The targets are `luxdsp` for LuxDSP itself, and `microsoft` and `system` for the .NET libraries, which log only errors by default.
 
-For example, `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, [Diagnostics](diagnostics.md) shows *Set when the server started*.
+For example, `info` or `luxdsp=debug,microsoft=warn`. While the variable is set, [Diagnostics](diagnostics.md) shows *Set at server startup*.
 
 ## Remote access password
 

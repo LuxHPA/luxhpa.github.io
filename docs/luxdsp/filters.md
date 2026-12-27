@@ -35,7 +35,7 @@ An FIR convolution applies an impulse from the [FIR library](fir-impulses.md), s
 - **Variants**: lists the impulse's sample rates, each marked *Uploaded* or *Generated*. Select one to see its response in the graph.
 - **Missing rates**: generates variants for the reference rates that the impulse lacks. See [Missing rates](fir-impulses.md#missing-rates).
 
-During playback, the filter uses the variant that matches the track's working rate. If there is none, playback stops with "The impulse «…» of the profile has no variant at …".
+During playback, the filter uses the variant that matches the track's working rate. If there is none, playback stops with "The profile's impulse “…” has no variant at …".
 
 FIR filters delay the audio. LuxDSP keeps the channels aligned and adds silence after the track so that the end is not cut off. The [signal path](signal-path.md#the-processing-chain) shows the FIR latency.
 

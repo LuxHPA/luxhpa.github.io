@@ -22,9 +22,9 @@ The player opens the device and appears in the music server. The conversion sett
 When the player is active, the button changes to **Save**. After you save:
 
 - **A new name** is sent to the music server. LMS shows it the next time the player connects. Roon uses it only if the zone has no name.
-- **New device settings** apply immediately if the player is stopped. If it is playing, LuxDSP asks **Stop the playback?**, because applying them stops the music. The volume then starts at the minimum until the music server sends its own.
+- **New device settings** apply immediately if the player is stopped. If it is playing, LuxDSP asks **Stop playback?**, because applying them stops the music. The volume then starts at the minimum until the music server sends its own.
 
-If the player rejects the settings, the section shows the reason, such as "The volume control is missing" or "The player does not have this output", and the player keeps its previous settings.
+If the player rejects the settings, the section shows the reason, such as "The volume control is missing" or "The player does not support this output", and the player keeps its previous settings.
 
 The **Conversion** section shows *Inactive* and is locked until the device is set up, and whenever the **Device** section has unsaved changes.
 
@@ -136,8 +136,8 @@ If the music server sets a fixed output level for the player, the player plays a
 
 | Backend | Modes |
 |---|---|
-| ALSA | *DoP*, *DoP 24 bit*, *DoP 24 bit packed*; *Native*, *Native, 8 bit*, *Native, 16 bit LE*, *Native, 16 bit BE*, *Native, 32 bit LE*, *Native, 32 bit BE* |
-| WASAPI | *DoP* (32-bit), *DoP 24 bit*; both with exclusive access |
+| ALSA | *DoP*, *DoP 24-bit*, *DoP 24-bit packed*; *Native*, *Native, 8-bit*, *Native, 16-bit LE*, *Native, 16-bit BE*, *Native, 32-bit LE*, *Native, 32-bit BE* |
+| WASAPI | *DoP* (32-bit), *DoP 24-bit*; both with exclusive access |
 | ASIO | *DoP*, *Native* |
 | CoreAudio | *DoP*, with exclusive access |
 | OSS | *DoP*, on a device set up for bit-perfect playback (see [Exclusive access](#exclusive-access), FreeBSD) |
@@ -153,7 +153,7 @@ To choose the DSD rate and the modulator, see [DSD output](#dsd-output) below.
 
 ## Sample rates
 
-By default, the player can use every rate the device supports, shown as *All of the device*.
+By default, the player can use every rate the device supports, shown as *All supported rates*.
 
 - **Highest rate** limits the player to the standard rates up to the one you choose.
 - **Rates**, in the advanced options, limits the player to the exact rates you choose, up to 20. It turns off **Highest rate**.
@@ -176,7 +176,7 @@ The standard rates are 8000, 11025, 12000, 16000, 22500, 24000, 32000, 44100, 48
 | Real-time priority | ALSA on Linux | The priority of the output thread, from 1 to 99. Default 45 |
 | Pause on rate change | all | A pause in ms when the rate changes, for DACs that need time to lock onto a new rate. Half falls before the output opens at the new rate, counted from when the previous output closed, and half after |
 | Pause on PCM/DSD switch | all | A pause in ms when playback switches between PCM and DSD |
-| Close the device when idle after | all | Closes the device after this many seconds without playback, so other applications can use it. The device opens again with the next track. *Never* keeps it open |
+| Close the device when idle for | all | Closes the device after this many seconds without playback, so other applications can use it. The device opens again with the next track. *Never* keeps it open |
 | Rates | all | The rates the player can use. See [Sample rates](#sample-rates) |
 
 ## Device not found
@@ -189,18 +189,18 @@ If the device disappears during playback, the music stops. The player remains ac
 
 If the player rejects its saved settings when it starts, it is marked *To configure* with the reason:
 
-- *To configure · the volume control is missing*, or *To configure · the player does not have this output* if, for example, this build has no ASIO support: choose other settings and save.
+- *To configure · the volume control is missing*, or *To configure · the player does not support this output* if, for example, this build has no ASIO support: choose other settings and save.
 - *To configure · the device cannot be read*: another application may have exclusive use of the device. The player tries again every 5 seconds and returns automatically when the device is free.
 
 ## How the conversion works
 
 The options you see depend on the rates, bit depths and DSD rates the player supports with its current device settings (see [Player information](players.md#player-information)). An option appears only if it works for every source of that type, from 44.1 to 768 kHz for PCM and from DSD64 to DSD1024 for DSD.
 
-If something needs correcting, it is listed under "To fix before saving:" with the field it refers to. **Save** is available once the list is empty.
+If something needs correcting, it is listed under "Fix before saving:" with the field it refers to. **Save** is available once the list is empty.
 
-A change to the device or its settings can make a saved option unavailable. The dialog then shows "The saved configuration no longer fits the formats the player declares: the player does not play the tracks these issues concern until you change it." The option is marked "… (unavailable)" with the message "The player no longer accepts this value: choose another." Choose another option and save.
+A change to the device or its settings can make a saved option unavailable. The dialog then shows "The saved configuration no longer matches the formats the player supports. The player does not play the affected tracks until you change it." The option is marked "… (unavailable)" with the message "The player no longer accepts this value: choose another." Choose another option and save.
 
-You can change the settings only while the player is connected. Otherwise the fields are read-only and the dialog shows "The player is not connected: the choices depend on the formats it declares when it connects."
+You can change the settings only while the player is connected. Otherwise the fields are read-only and the dialog shows "The player is not connected. The options depend on the formats it supports, which LuxDSP reads when it connects."
 
 Changes apply as soon as you save, even during playback.
 
@@ -247,8 +247,8 @@ The [signal path](signal-path.md) shows an **Opus encoder** step, such as *Opus 
 
 ### Rate
 
-- **Same as the source**: the track's original rate. If the track is above **Highest rate**, it plays at the player's highest rate in the same family, up to the limit. Available only in **PCM sources**.
-- **Highest of the source family**: the player's highest rate in the same family as the source, up to the limit. In **DSD sources**, this option is called **Highest of the 44.1 kHz family**, which is the family DSD rates belong to.
+- **Same as source**: the track's original rate. If the track is above **Highest rate**, it plays at the player's highest rate in the same family, up to the limit. Available only in **PCM sources**.
+- **Highest in the source family**: the player's highest rate in the same family as the source, up to the limit. In **DSD sources**, this option is called **Highest in the 44.1 kHz family**, which is the family DSD rates belong to.
 - **Player maximum**: the player's highest rate, up to the limit, regardless of the source family.
 - **A fixed rate**, such as 96 kHz: every source plays at that rate.
 
@@ -263,7 +263,7 @@ There are two rate families:
 
 ### Depth
 
-**Player maximum** uses the highest bit depth the player supports at the output rate. You can also choose a fixed depth that the player supports, such as 24 bit.
+**Player maximum** uses the highest bit depth the player supports at the output rate. You can also choose a fixed depth that the player supports, such as 24-bit.
 
 ### Dither
 
@@ -288,9 +288,9 @@ Dither adds a small amount of noise before the bit depth is reduced, so that rou
 
 The Shibata A and B filters use the shaper coefficients from Naoki Shibata's SSRC package. A filter appears in the list only if it covers the output rate of every source in the section.
 
-### Dither only where needed
+### Dither only when needed
 
-**Dither only where needed** applies the chosen dither and noise shaping only where the signal needs it, such as fades in a source that is already dithered. Detection is not always accurate, and the noise in a fade may rise and fall with the signal. This option requires a dither other than **None**.
+**Dither only when needed** applies the chosen dither and noise shaping only where the signal needs it, such as fades in a source that is already dithered. Detection is not always accurate, and the noise in a fade may rise and fall with the signal. This option requires a dither other than **None**.
 
 ## DSD output
 
@@ -298,7 +298,7 @@ If the dialog shows no DSD options, the player has no DSD output. Choose a mode 
 
 ### DSD rate
 
-- **Same as the source**: the track's original DSD rate or, if the player does not support it, the next lower rate it supports. Available only in **DSD sources**.
+- **Same as source**: the track's original DSD rate or, if the player does not support it, the next lower rate it supports. Available only in **DSD sources**.
 - **Player maximum**: the player's highest DSD rate.
 - **A fixed DSD rate**: every source plays at that rate.
 

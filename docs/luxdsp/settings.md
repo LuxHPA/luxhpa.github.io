@@ -17,7 +17,7 @@ LuxDSP receives music from your music server over SlimProto, the Squeezebox prot
     |---|---|
     | "The connection was refused." | The computer answers, but nothing is listening on that port. |
     | "The address cannot be reached." | There is no network route to the computer. |
-    | "No answer in time." | The computer is off, or a firewall is blocking the connection. |
+    | "No response in time." | The computer is off, or a firewall is blocking the connection. |
     | "The connection failed." | Another network error occurred. |
 
 5. Set [**Control**](#control) and click **Save**.
@@ -25,7 +25,7 @@ LuxDSP receives music from your music server over SlimProto, the Squeezebox prot
 !!! warning
     Saving the source reconnects every player to the music server and stops the tracks that are playing.
 
-If someone changed the settings in another browser in the meantime, LuxDSP shows "The settings changed on the server meanwhile: check the address and save again."
+If someone changed the settings in another browser in the meantime, LuxDSP shows "The settings have changed on the server: check the address and save again."
 
 ### Control
 
@@ -102,4 +102,4 @@ This section shows the result of the check LuxDSP runs on SoX at startup.
 Click **Check** to run the check again, for example after installing a driver:
 
 - "Check passed, same result as at startup": nothing has changed.
-- "Different result: restart LuxDSP to adopt it": the engine or the GPU has changed. Restart LuxDSP to use it.
+- "Different result: restart LuxDSP to use it": the engine or the GPU has changed. Restart LuxDSP to use it.

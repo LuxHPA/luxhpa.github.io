@@ -23,13 +23,13 @@ To filter the list, use:
 - **Player**: shows the lines about one player, or **All**.
 - **Text**: shows the lines whose origin or message contains the text.
 
-The server keeps the last 2,000 lines in memory, with up to 16 KiB per message. The page shows up to 1,000 of them. Both numbers appear in "Last … lines · server keeps …".
+The server keeps the last 2,000 lines in memory, with up to 16 KiB per message. The page shows up to 1,000 of them. Both numbers appear in "Last … lines · the server keeps …".
 
-### Level the server records
+### Server log level
 
-**Level the server records** sets how much detail the server logs. Choose a level and click **Apply**. The change takes effect immediately and is kept after a restart. The .NET libraries used by the server log only errors, whatever level you choose.
+**Server log level** sets how much detail the server logs. Choose a level and click **Apply**. The change takes effect immediately and is kept after a restart. The .NET libraries used by the server log only errors, whatever level you choose.
 
-You can also set the level during installation with the `LUXDSP_LOG_LEVEL` variable (see [Configuration](configuration.md#log-level)). In that case, the field shows *Set when the server started*. If you choose another level and click **Apply**, it lasts until the server restarts, when the variable applies again.
+You can also set the level during installation with the `LUXDSP_LOG_LEVEL` variable (see [Configuration](configuration.md#log-level)). In that case, the field shows *Set at server startup*. If you choose another level and click **Apply**, it lasts until the server restarts, when the variable applies again.
 
 If the `LUXDSP_LOG_FILE` variable is set, the server also writes its log and the player logs to that file. When the file exceeds 5 MiB, it is renamed with `.1` at the end and a new one is started. The two files use up to 10 MiB of disk space.
 
@@ -43,7 +43,7 @@ To view a player's log:
 
 1. Choose the player in **Player**. If no players are connected, the tab shows "No player connected."
 2. Read the lines. Each one shows the **Time**, **Level**, **Component** (the part of the player that wrote it) and **Message**. For LuxDroid, lines from the app and its output library have the component `droid`.
-3. To change how much detail the player logs, choose a level in **Level the player records** and click **Apply**. The level takes effect immediately and is saved for that player. The default is *Info*.
+3. To change how much detail the player logs, choose a level in **Player log level** and click **Apply**. The level takes effect immediately and is saved for that player. The default is *Info*.
 
 Until it connects, LuxPlayer uses the level set by its [-d option](../luxplayer/other-options.md#log-d-and-f), and LuxDroid uses *Debug*. LuxDroid also keeps the last 512 lines written while its player is not running, starting from when the app opens, and sends them when the player connects.
 

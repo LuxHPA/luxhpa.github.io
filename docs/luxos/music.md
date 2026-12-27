@@ -34,9 +34,9 @@ First, share the music folder on the NAS. For SMB, use version 2 or later and gi
 
 | Message | What to do |
 |---|---|
-| **The server does not answer** | Use the IP address of the NAS |
+| **The server is not responding** | Use the IP address of the NAS |
 | **Wrong user or password** with NFS | On the NAS, allow access from the IP address of the appliance |
-| **The share is not on the server** | Check the share name or the full exported path, including uppercase and lowercase letters |
+| **The share does not exist on the server** | Check the share name or the full exported path, including uppercase and lowercase letters |
 
 If the NAS was turned off when the appliance started, turn it on and restart the appliance.
 
