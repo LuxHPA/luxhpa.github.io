@@ -1,95 +1,105 @@
 # Settings
 
-**Settings** connects LuxDSP to the music server, sets how the server processes audio and shows the state of the DSP engine. The address and port of the server and the reverse proxy of the remote access are set at installation, in [Configuration](configuration.md).
+In **Settings** you connect LuxDSP to your music server, choose how audio is processed and check the DSP engine. The address and port of LuxDSP and the reverse proxy for remote access are startup settings: see [Configuration](configuration.md).
 
 ![The Settings page with the source connected and its control on](../assets/screenshots/luxdsp-settings.png)
 
 ## Source
 
-LuxDSP takes the music from the music server over SlimProto, the protocol of Squeezebox players: for each LuxPlayer or LuxDroid that connects, the server connects to the music server as a Squeezebox player.
+LuxDSP receives music from your music server over SlimProto, the Squeezebox protocol. Each LuxPlayer or LuxDroid that connects to LuxDSP appears on the music server as a Squeezebox player.
 
-1. Choose the music server: **LMS** or **Roon**.
-2. Enter **Host (name or IP)**, the address of the computer that runs the music server, and **SlimProto port**, from 1 to 65535. Choosing the music server fills in port 3483 when the port is empty; choosing **LMS** on an empty host also fills in 127.0.0.1, for an LMS on the same computer.
-3. **Check** tries to reach the address from the server and answers "Source reachable in … ms", or "Source unreachable" with the cause:
+1. Choose your music server: **LMS** or **Roon**.
+2. In **Host (name or IP)**, enter the name or address of the computer running the music server. If you choose **LMS** while this field is empty, LuxDSP fills in 127.0.0.1, for LMS on the same computer.
+3. In **SlimProto port**, enter a port from 1 to 65535. If the field is empty, choosing a music server fills in 3483.
+4. Click **Check** to test the connection. The result is "Source reachable in … ms", or "Source unreachable" with the cause:
 
     | Cause | Meaning |
     |---|---|
-    | "The connection was refused." | The host answers, and nothing listens on that port. |
-    | "The address cannot be reached." | The network has no route to the host. |
-    | "No answer in time." | The host stays silent: it is off, or a firewall drops the connection. |
-    | "The connection failed." | Another network error. |
+    | "The connection was refused." | The computer answers, but nothing is listening on that port. |
+    | "The address cannot be reached." | There is no network route to the computer. |
+    | "No answer in time." | The computer is off, or a firewall is blocking the connection. |
+    | "The connection failed." | Another network error occurred. |
 
-4. Set **Control**, described below, and choose **Save**.
+5. Set [**Control**](#control) and click **Save**.
 
-Saving the source reconnects every player to the music server ("Source saved, players reconnecting"), so the tracks in progress stop. When another browser saved the settings in the meantime, the save fails with "The settings changed on the server meanwhile: check the address and save again."
+!!! warning
+    Saving the source reconnects every player to the music server and stops the tracks that are playing.
+
+If someone changed the settings in another browser in the meantime, LuxDSP shows "The settings changed on the server meanwhile: check the address and save again."
 
 ### Control
 
-**Control** connects LuxDSP to the music server a second way, as a client of its interface:
+**Control** gives LuxDSP access to the library and the players of your music server.
 
-- LuxDroid and LuxController read the library and the players of the music server through it and send their commands.
-- The volume set on the device of a player goes back to the music server, so the two stay in step.
+- LuxDroid and LuxController need it to browse your library and control your players.
+- When you change the volume on a device, the music server is updated. If **Control** is not set, the volume is only sent from the music server to the player.
 
-Without the control, the player follows the volume of the music server one way, and LuxDroid and LuxController have no library.
+For **LMS**, fill in:
 
-For **LMS** the control uses its web interface:
+- **LMS web port**: the port of the LMS web interface, 9000 by default.
+- **LMS user** and **LMS password**: your LMS credentials, if password protection is on in LMS. Enter both or neither. If a password is already saved, the field shows *Set*: leave it empty to keep that password, or enter a new one.
 
-- **LMS web port**: the port of the LMS web interface, 9000 at first.
-- **LMS user** and **LMS password**: the credentials of LMS when its password protection is on. Write both or neither. Once a password is stored the field reads *Set*: leave it empty to keep it, or write a new one.
+For **Roon**, LuxDSP connects to the Roon Core on the host you entered as the source:
 
-For **Roon** the control talks to the Roon Core on the host of the source:
+1. Click **Read profiles** to load the profiles from the Roon Core.
+2. In **Roon profile**, choose the profile that LuxDroid and LuxController use to browse, search and play.
 
-- **Read profiles** reads the profiles of the Core.
-- **Roon profile** chooses the profile LuxDroid and LuxController use for the library, the searches and the plays.
+After you save, **Control** shows its state:
 
-Once the control is saved, **Control** shows its state:
-
-- *Connected*: the control works.
+- *Connected*: the control is working.
 - *The music server rejected the credentials*: correct **LMS user** and **LMS password**.
-- *Music server unreachable*: the server cannot reach the interface of the music server; check the host and, for LMS, the web port.
+- *Music server unreachable*: check the host and, for LMS, the web port.
 
 ## Processing
 
-**Processing** sets how SoX processes the audio of every player. Its **Save** works once a source is saved.
+These settings apply to every player. You can save them once you have saved a source.
 
 !!! warning
-    Saving **Processing** restarts the playback of every player, so the tracks in progress stop.
+    Saving **Processing** restarts playback on every player and stops the tracks that are playing.
 
 ### Processing on
 
-**Processing on** chooses where and in which arithmetic SoX computes the chain. The list always holds five entries; the server checks at startup which ones it can run, and the others read "… (unavailable)". The Vulkan entries need the Vulkan components described in [Vulkan](vulkan.md).
+**Processing on** sets where SoX processes the audio and with what precision. LuxDSP checks at startup which options the computer can run and marks the others "… (unavailable)". The Vulkan options need the components listed in [Vulkan dependencies](vulkan.md).
 
-- **CPU**: the chain runs on the CPU in 64-bit floating point, the arithmetic of SoX.
-- **CPU reference (double-double)**: the chain runs on the CPU in double-double arithmetic, a pair of 64-bit numbers that carries about 106 bits. The rate conversion designs its filters in double-double too.
-- **Vulkan · fast**: the FFT convolutions (FIR convolution and equalizer curve) and the rate conversion run on the GPU in 32-bit floating point, about 20 bits, with an error against the CPU chain around −120 dB. The other filters stay on the CPU.
-- **Vulkan · precise**: the same, in 64-bit floating point where the GPU has it, and in pairs of 32-bit numbers on a GPU without it.
-- **Vulkan · reference**: the same, in double-double arithmetic, pairs of 64-bit numbers. It needs a GPU with 64-bit floating point; the filters that stay on the CPU compute as in **CPU reference (double-double)**.
+- **CPU**: processes on the CPU in 64-bit floating point.
+- **CPU reference (double-double)**: processes on the CPU in double-double arithmetic, which uses pairs of 64-bit numbers for about 106 bits of precision. The sample rate conversion filters are also designed in double-double.
+- **Vulkan · fast**: runs the FFT convolutions (FIR convolution and equalizer curve) and the sample rate conversion on the GPU in 32-bit floating point, with about 20 bits of precision. The difference from CPU processing is around −120 dB. The other filters run on the CPU.
+- **Vulkan · precise**: runs the same filters on the GPU in 64-bit floating point. If the GPU does not support it, pairs of 32-bit numbers are used.
+- **Vulkan · reference**: runs the same filters on the GPU in double-double arithmetic. The other filters run on the CPU as in **CPU reference (double-double)**. This option needs a GPU with 64-bit floating point.
 
-The entry decides the rate conversion qualities offered in [Output](output.md#sample-rate-conversion-quality), and the Vulkan entries let a player use the **SDM Vulkan, MASH-2 (GPU)** modulator. Among the GPUs fit for the entry, SoX takes a discrete one before an integrated one.
+This choice determines which [sample rate conversion qualities](output.md#sample-rate-conversion-quality) are available. The Vulkan options also make the **SDM Vulkan, MASH-2 (GPU)** modulator available. If the computer has more than one suitable GPU, SoX uses a discrete GPU before an integrated one.
 
 ### Buffer, chains and threads
 
-- **Buffer (samples)**: the size of the blocks SoX processes, from 32 to 1,073,741,824 samples across all channels. Empty leaves the *SoX default*, 8,192. A larger buffer makes SoX slower to stop or skip.
-- **Concurrent processing chains**: how many streams play at the same time across all players, from 1 to 64, 4 at first. A player that starts a track while every chain is busy waits, and its card reads *waiting for a free stream*.
-- **Multi-threaded**: SoX spreads the channels of most filters over several threads of the CPU. It gains most with a larger buffer, such as 131,072, and it is designed for one SoX at a time.
+- **Buffer (samples)**: the size of the blocks SoX processes, from 32 to 1,073,741,824 samples across all channels. Leave it empty for the *SoX default*, 8,192. With a larger buffer, SoX takes longer to stop or skip.
+- **Concurrent processing chains**: how many streams can play at the same time across all players, from 1 to 64. The default is 4. If all chains are busy, the next player waits and its card shows *waiting for a free stream*.
+- **Multi-threaded**: processes the channels of most filters in parallel on several CPU threads. It is most effective with a larger buffer, such as 131,072, and with one stream playing at a time.
 
 ## Players
 
-**Players** shows the timing of the players, set at installation (see [Configuration](configuration.md)):
+This section shows the player connection settings. To change the first two, see [Configuration](configuration.md).
 
-- **Heartbeat**: the time between two heartbeats the server sends to a player.
-- **Player disconnected after**: the silence after which the server closes the connections of a player; it keeps its session 60 s for the player to resume (see [Connection and reconnection](../luxplayer/other-options.md#connection-and-reconnection)).
-- **Connected players**: how many players are connected now.
+- **Heartbeat**: how often LuxDSP sends a heartbeat to each player.
+- **Connection lost after**: how long a player can be silent before LuxDSP closes its connection. The player then has 60 seconds to resume its session: see [Connection and reconnection](../luxplayer/other-options.md#connection-and-reconnection).
+- **Connected players**: the number of players currently connected.
 
 ## Remote access
 
-**Remote access** shows **Password** and **Two-step verification**, set from the home network only; **Remote sign-in**, open or closed, with **Reopen** after too many wrong passwords or codes; and **Signed-in devices**, with **Revoke** on each and **Revoke all**. See [Remote access](remote-access.md).
+Set the **Password** and **Two-step verification** from your home network. **Remote sign-in** shows whether signing in from outside is open or closed. After too many wrong passwords or codes it closes, and **Reopen** opens it again. Under **Signed-in devices**, use **Revoke** to sign out one device or **Revoke all** to sign out all of them. See [Remote access](remote-access.md).
 
 ## DSP engine
 
-**DSP engine** shows what the server found when it checked SoX at startup.
+This section shows the result of the check LuxDSP runs on SoX at startup.
 
-- **SoX CPU**: **State** (*Ready* or *Unavailable*), **Version**, whether **CPU reference (double-double)** is available, **Verified effects** (the SoX effects the server verified) and **Readable formats** (the file formats SoX reads and writes). When the engine lacks something, "The engine cannot process audio: …" names it.
-- **SoX Vulkan**: **State**, **GPU** (the device), **Vulkan API**, **FP64** (whether the GPU has 64-bit floating point) and one row for each Vulkan profile, *Available* or *Unavailable* with the reason.
+- **SoX CPU** shows:
+    - **State**: *Ready* or *Unavailable*. If something is missing, "The engine cannot process audio: …" shows what it is.
+    - **Version**.
+    - Whether **CPU reference (double-double)** is available.
+    - **Verified effects**: the SoX effects that passed the check.
+    - **Readable formats**: the file formats SoX can read and write.
+- **SoX Vulkan** shows the **State**, the **GPU**, the **Vulkan API** version, **FP64** (whether the GPU supports 64-bit floating point), and whether each Vulkan profile is *Available* or *Unavailable*, with the reason.
 
-**Check** runs the checks again. "Check passed, same result as at startup" means nothing changed. "Different result: restart LuxDSP to adopt it" means the engine or the GPU changed since startup, for example after installing a driver: the server keeps the result of its startup until it restarts.
+Click **Check** to run the check again, for example after installing a driver:
+
+- "Check passed, same result as at startup": nothing has changed.
+- "Different result: restart LuxDSP to adopt it": the engine or the GPU has changed. Restart LuxDSP to use it.

@@ -1,60 +1,72 @@
 # Response graph
 
-The response graph shows how a filter, a group of equalizer bands or a whole profile changes the signal at each frequency. The server computes it from the same SoX chain it plays, at the rate you choose, so the curve is the response of the filters as they run. The graph appears in the settings of each filter, on the **Overall response** tab of the [profile editor](profiles.md#the-editor), above the chain on a [phone](profiles.md#on-a-phone) and in the detail of an [FIR impulse](fir-impulses.md#the-impulse-detail).
+The response graph shows how a filter, a group of equalizer bands or a whole profile changes the signal at each frequency. The server calculates it with the same SoX processing it uses for playback, at the sample rate you choose.
+
+You can find the graph in:
+
+- the settings of each filter;
+- the **Overall response** tab of the [profile editor](profiles.md#the-editor) or, [on a phone](profiles.md#on-a-phone), above the chain;
+- the details of an [FIR impulse](fir-impulses.md#impulse-details).
 
 ![The Overall response tab of a profile with an equalizer and an FIR convolution](../assets/screenshots/luxdsp-overall-response.png)
 
 ## Reading the graph
 
-- The frequency runs on a logarithmic scale, from 20 Hz to 20 kHz, or to half the analysis rate when that is lower.
-- The solid curves are the magnitude, in dB.
-- The dashed curves are the phase, from −180° to +180°.
+- The frequency scale is logarithmic, from 20 Hz to 20 kHz, or to half the analysis rate if that is lower.
+- Solid curves show the magnitude, in dB.
+- Dashed curves show the phase, from −180° to +180°.
 
-Two views share the graph:
+You can choose between two views:
 
-- **L + R** draws one curve for each output channel, so a filter on one channel shows apart from the other.
-- **Overall** draws the mean of the output channels. A chain that changes nothing stays at 0 dB.
+- **L + R** shows a curve for each output channel. Use it to see filters that apply to only one channel.
+- **Overall** shows the average of the output channels.
 
-The detail of an FIR impulse draws one curve for each path of the impulse, from one input channel to one output channel. **Paths shown** chooses which; a path that carries no signal reads *No signal*.
+For an FIR impulse, the graph shows a curve for each path from an input channel to an output channel. Use **Paths shown** to choose which paths to display. A path with no signal is marked *No signal*.
 
 ## Analysis rate
 
-**Analysis rate** sets the rate the server computes the response at: 44.1, 48, 88.2, 96, 176.4, 192, 352.8, 384, 705.6 or 768 kHz, 48 kHz at first. Choose the working rate of a player to see the response it plays. The same rate computes the **Computed headroom** of the profile, while each player gets the headroom of its own working rate.
+**Analysis rate** is the sample rate used to calculate the response: 44.1, 48, 88.2, 96, 176.4, 192, 352.8, 384, 705.6 or 768 kHz. The default is 48 kHz. To see the response a player produces, choose its working rate.
 
-The rate also matters for the filters themselves: a biquad has the same coefficients at every rate, so its frequencies move with the rate, and an equalizer band at or above half the rate is left out of the chain. The graph of an FIR convolution follows the variant chosen in **Variants** of the filter, and reads "Variant at …" with its rate.
+The analysis rate affects:
 
-A response that takes more than 10 seconds to compute stops with "The response analysis took more than 10 seconds.". An FIR convolution without an impulse has no response: the overall graph waits for an impulse in every FIR filter.
+- **Computed headroom**, which is calculated at this rate. During playback, each player uses the headroom for its own working rate.
+- **Biquads**, whose frequencies shift with the rate because the coefficients are fixed.
+- **Equalizer bands**, which are skipped if they are at or above half the rate.
+
+For an FIR convolution, the graph uses the variant selected in the filter's **Variants** and shows "Variant at …" with its rate.
+
+If the calculation takes more than 10 seconds, it stops with "The response analysis took more than 10 seconds." The overall response is available only when every FIR convolution has an impulse.
 
 ## Zoom and pan
 
-**Magnitude** zooms the dB scale out and in; **Frequency** zooms the frequency scale out and in and pans it to lower or higher frequencies. Each scale zooms by 1.5 times a step, up to five steps. **Reset** returns both scales to the whole graph. On a phone the same commands sit in one menu of the graph.
+Use **Magnitude** to zoom the dB scale, and **Frequency** to zoom the frequency scale or pan it to lower or higher frequencies. Each scale has up to five zoom steps of 1.5×. **Reset** shows the whole graph again. On a phone, these controls are in the graph's menu.
 
 ## Gestures
 
 ### The reading cursor
 
-- Move the mouse or the pen over the graph to read the value of each curve at that frequency: the frequency, then the magnitude and phase of each curve.
-- A click pins the cursor; another click elsewhere moves it.
-- With the graph focused:
-    - the arrows move the cursor;
-    - Home and End jump to the ends of the visible range;
-    - Esc removes the cursor.
+- Move the mouse or pen over the graph to see the frequency and the magnitude and phase of each curve at that point.
+- Click to pin the cursor. Click elsewhere to move it.
+- When the graph has keyboard focus:
+    - use the arrow keys to move the cursor;
+    - press Home or End to go to either end of the visible range;
+    - press Esc to remove the cursor.
 
 ### Points
 
-In an equalizer and in an equalizer curve, every band and knot is a point on the graph.
+In an equalizer or an equalizer curve, each band or knot is a point on the graph.
 
 - Drag a point to move it.
-- With a point focused, the left and right arrows change its frequency, and the up and down arrows change its gain where the shape has one.
+- When a point has keyboard focus, press the left and right arrow keys to change its frequency, and the up and down arrow keys to change its gain, if its shape has one.
 
 ### Wheel
 
-- The wheel zooms the frequency scale around the pointer.
-- Shift and the wheel zoom the magnitude scale.
-- Over the selected equalizer band, the wheel changes its Q: up raises it.
+- Scroll to zoom the frequency scale around the pointer.
+- Hold Shift and scroll to zoom the magnitude scale.
+- Scroll over the selected equalizer band to change its Q. Scroll up to increase it.
 
 ### Touch
 
-- Pinching over the selected equalizer band changes its Q; elsewhere it zooms the scale along the direction of the fingers.
-- Two fingers moving together pan the graph.
-- A double tap, or a double click, resets the zoom.
+- Pinch over the selected equalizer band to change its Q. Pinch elsewhere to zoom the scale in the direction of your fingers.
+- Drag with two fingers to pan the graph.
+- Double-tap, or double-click, to reset the zoom.

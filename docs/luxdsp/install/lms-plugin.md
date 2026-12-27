@@ -1,44 +1,49 @@
 # LMS plugin
 
-The LuxDSP plugin installs LuxDSP next to Lyrion Music Server (LMS) 9.0 or later and runs it as long as LMS runs. It also carries the conversion rules with which LMS sends the files to LuxDSP as they are.
+The LuxDSP plugin installs LuxDSP on the computer running Lyrion Music Server (LMS) and starts it with LMS. It also adds the conversion rules that let LMS send your music files to LuxDSP in their original format. It requires LMS 9.0 or later.
 
 ## Add the plugin to LMS
 
-1. In the LMS web interface open **Settings → Manage Plugins**.
-2. In **Additional Repositories**, at the bottom of the page, enter the address of the Lux repository and apply:
+1. In the LMS web interface, open **Settings → Manage Plugins**.
+2. In **Additional Repositories**, at the bottom of the page, enter this address and apply the change:
 
     ```text
     https://github.com/LuxHPA/luxdsp/releases/latest/download/repo.xml
     ```
 
-3. **LuxDSP** appears among the 3rd party plugins. Select it and apply. LMS warns that the plugin comes from a repository outside its own list, as it does for every plugin of an additional repository: confirm.
-4. Restart LMS when it asks: "Please restart Lyrion Music Server for the changes to take effect."
+3. Select **LuxDSP** in the list of 3rd party plugins and apply the change. When LMS warns you that the plugin comes from an additional repository, confirm.
+4. When LMS shows "Please restart Lyrion Music Server for the changes to take effect.", restart it.
 
-    On Windows, LMS 9.1 stops and stays stopped after this restart. Start it again from **Services** (*Lyrion Music Server*) or from **Manage Lyrion Music Server Service** in the Start menu.
+    On Windows, LMS 9.1 does not start again after this restart. Start it from **Services** (*Lyrion Music Server*) or from **Manage Lyrion Music Server Service** in the Start menu.
 
-The plugin settings open from the **Settings** link of LuxDSP in **Manage Plugins**.
+To open the plugin settings, click **Settings** next to LuxDSP in **Manage Plugins**.
 
 ![The settings of the LuxDSP plugin in LMS](../../assets/screenshots/lms-plugin-settings.png)
 
 ## Install and run LuxDSP
 
-**LuxDSP** shows *Not installed* at first. On a system outside the releases of LuxDSP it reads "LuxDSP is not available for this system." **Install** downloads the LuxDSP release for the system LMS runs on, checks it against the `SHA256SUMS` file of the release and installs it. The line shows the step in progress: *Looking for the latest version…*, *Downloading…*, *Installing…*. Once installed, LuxDSP starts.
+First, install the [system libraries](#system-libraries). Then, in the plugin settings, click **Install**. The plugin downloads the latest version of LuxDSP, verifies it, installs it and starts it. If you see "LuxDSP is not available for this system.", there is no LuxDSP release for the system LMS runs on.
 
-- **Start with LMS**: with **Start LuxDSP with LMS** on, LuxDSP starts every time LMS starts. On at first.
-- **Status**: *Running* or *Stopped*, with **Stop** or **Start**. While LuxDSP runs, the line adds what its health check answers: *audio ready*, *audio not ready, see the LuxDSP interface* (the DSP engine has a problem: see [DSP engine](../settings.md#dsp-engine)) or *not responding*.
-- **Open the LuxDSP interface** opens the LuxDSP admin on port 8790 of the LMS computer. Continue with [First start](../first-start.md).
+- **Start with LMS**: if **Start LuxDSP with LMS** is on, LuxDSP starts every time LMS starts. It is on by default.
+- **Status**: shows *Running* or *Stopped*, with a **Stop** or **Start** button. While LuxDSP is running, it also shows one of these:
+    - *audio ready*
+    - *audio not ready, see the LuxDSP interface*: there is a problem with the [DSP engine](../settings.md#dsp-engine).
+    - *not responding*
+- **Open the LuxDSP interface**: opens the LuxDSP admin pages, on port 8790 of the computer running LMS. Continue with [First start](../first-start.md).
 
-LuxDSP runs as a process of LMS. When it stops on its own, the plugin starts it again within 30 seconds; **Stop** keeps it stopped until **Start** or the next start of LMS.
+LuxDSP stops when LMS stops. If LuxDSP stops unexpectedly, the plugin restarts it within 30 seconds. If you click **Stop**, it remains stopped until you click **Start** or LMS starts again.
 
 ## Conversion rules
 
-The rules of the plugin make LMS send LuxDSP the files as they are, and LuxDSP decodes them: FLAC, WAV, AIFF, ALAC and AAC in MP4, AAC, Ogg Vorbis, Opus, FLAC in Ogg, WavPack, Monkey's Audio, Musepack, MP3, DSF and DFF. LMS decodes first an MP4 whose index follows the audio data, and turns a DSD WavPack into DSF.
+With the plugin's conversion rules, LMS sends files to LuxDSP in their original format, and LuxDSP decodes them. The rules cover FLAC, WAV, AIFF, ALAC and AAC in MP4, AAC, Ogg Vorbis, Opus, FLAC in Ogg, WavPack, Monkey's Audio, Musepack, MP3, DSF and DFF.
 
-The rules are those of LuxPlayer in **Settings → Advanced → File Types** of LMS. **Restore**, in **Conversion rules**, turns them all back on after a change in that page; the other rules of LMS stay as they are.
+There are two exceptions: LMS decodes MP4 files whose index comes after the audio data, and converts DSD WavPack files to DSF.
+
+In LMS, these are the LuxPlayer rules in **Settings → Advanced → File Types**. If you turned some of them off there, click **Restore** under **Conversion rules** in the plugin settings to turn them all back on.
 
 ## System libraries
 
-LuxDSP uses some libraries of the system, which the plugin does not install. Install them before **Install**:
+LuxDSP needs some system libraries that the plugin does not install. Install them before you click **Install**:
 
 | System | Command |
 |---|---|
@@ -51,30 +56,30 @@ LuxDSP uses some libraries of the system, which the plugin does not install. Ins
 | macOS | Nothing to install. |
 | Windows | The Visual C++ Redistributable: see [Windows](windows.md#prerequisite-visual-c-redistributable). |
 
-On Linux, without ICU or OpenSSL LuxDSP stops as soon as it starts; without ALSA (`libasound2`, `alsa-lib`) it runs, and the status reads *audio not ready*. The DSP engine on a GPU also needs the Vulkan libraries: see [Vulkan dependencies](../vulkan.md).
+On Linux, LuxDSP stops as soon as it starts if ICU or OpenSSL is missing. If ALSA (`libasound2`, `alsa-lib`) is missing, it runs, but the status shows *audio not ready*. To process audio on a GPU, you also need the Vulkan libraries: see [Vulkan dependencies](../vulkan.md).
 
 ## Updates
 
-LuxDSP updates when you ask. **Check for updates** reads the latest release: the line shows *Up to date*, or *Available:* with the version and **Update**. **Update** installs the new version as **Install** does and restarts LuxDSP. The data and the settings of LuxDSP stay.
+To update LuxDSP, click **Check for updates**. If the plugin shows *Available:* with a new version, click **Update**. LuxDSP restarts with the new version.
 
-The plugin itself updates from **Manage Plugins**, as every LMS plugin does.
+To update the plugin itself, use **Manage Plugins**, as for any other LMS plugin.
 
-An error of the last action shows under the line, for example *Download failed* or *The downloaded file does not match its checksum*, with the detail. The LMS log holds the same lines.
+If something goes wrong, the plugin shows the error, for example *Download failed* or *The downloaded file does not match its checksum*. The error is also in the LMS log.
 
-## Where the files go
+## File locations
 
 | What | Where |
 |---|---|
-| The program, with sox_ng2 and the web interface | `LuxDSP/server` in the cache folder of LMS |
-| The database and the files of LuxDSP | `LuxDSP` in the preferences folder of LMS |
-| The log | `luxdsp.log` in the log folder of LMS |
+| The program | `LuxDSP/server` in the LMS cache folder |
+| The database and the other LuxDSP files | `LuxDSP` in the LMS preferences folder |
+| The log | `luxdsp.log` in the LMS log folder |
 
-The **Information** page of LMS shows these folders.
+To find these folders, open the **Information** page in LMS.
 
 ## Network
 
-The plugin starts LuxDSP on all the interfaces of the computer, on port 8790, so the players and the browsers of the network reach it. On Windows the plugin adds the inbound firewall rule *LuxDSP* for the program, as the LMS installer does for LMS. `LUXDSP_BIND` in the environment of LMS gives another address: see [Configuration](../configuration.md).
+LuxDSP accepts connections from your network on port 8790. On Windows, the plugin adds an inbound firewall rule named *LuxDSP* for it. To use a different address or port, set `LUXDSP_BIND` in the LMS environment: see [Configuration](../configuration.md).
 
 ## LMS in Docker
 
-With LMS in a Docker container, the plugin carries only the conversion rules: its settings read "The conversion rules for LuxPlayer are active.", with **Restore**. LuxDSP runs in its own container: see [Docker](docker.md).
+If LMS runs in a Docker container, the plugin only adds the conversion rules. Its settings show "The conversion rules for LuxPlayer are active." and the **Restore** button. Run LuxDSP in its own container: see [Docker](docker.md).

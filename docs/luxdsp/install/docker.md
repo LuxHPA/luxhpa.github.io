@@ -1,8 +1,10 @@
 # Docker
 
-The image `ghcr.io/luxhpa/luxdsp` runs LuxDSP on Linux amd64 and arm64, with sox_ng2 and the web interface.
+The image `ghcr.io/luxhpa/luxdsp` runs on Linux amd64 and arm64.
 
 ## Compose file
+
+Create `docker-compose.yml`:
 
 ```yaml
 services:
@@ -16,16 +18,16 @@ services:
       - /path/to/luxdsp:/data:rw
 ```
 
-- **`network_mode: host`**: LuxDSP uses the network of the host. It reaches the music server on the host or on the local network, and the players and the browsers reach it on port 8790 of the host. The image listens on all the interfaces. LuxDSP sees the address each connection comes from, which tells the home network from the [remote access](../remote-access.md): on a bridge network, Docker forwards IPv6 to a published port of a container with IPv4 only from the address of its bridge, such as `172.17.0.1`, which counts as the home network.
-- **`user`**: the user and group the server runs as. They own the data folder.
-- **`volumes`**: the folder of the host that holds the database, the files and the log of LuxDSP, mounted on `/data`. Create it before the first start, owned by the user of `user`:
+- **`network_mode: host`**: LuxDSP uses the host's network. Browsers and players connect to port 8790 on the host. Host networking also lets LuxDSP distinguish your home network from [remote access](../remote-access.md). On a bridge network, if the container has only IPv4, Docker forwards IPv6 connections from its own bridge address, such as `172.17.0.1`. LuxDSP treats those connections as coming from your home network and does not ask for a sign-in.
+- **`user`**: the user and group that run the server and own the data folder.
+- **`volumes`**: the folder on the host for the database, the files and the log. Create it before the first start, owned by the user set in `user`:
 
     ```sh
     mkdir -p /path/to/luxdsp
     chown 1000:1000 /path/to/luxdsp
     ```
 
-- **`restart: unless-stopped`**: Docker starts LuxDSP again after a stop on its own and at the start of the host.
+- **`restart: unless-stopped`**: Docker restarts LuxDSP if it stops unexpectedly and when the host starts.
 
 Start it:
 
@@ -37,7 +39,7 @@ Open `http://<host>:8790` in a browser and continue with [First start](../first-
 
 ## Configuration
 
-The variables of [Configuration](../configuration.md) go in an `environment` section of the service, for example the reverse proxy of the remote access and the log level:
+To set the variables described in [Configuration](../configuration.md), add an `environment` section to the service. For example, to set the reverse proxy for remote access and the log level:
 
 ```yaml
     environment:
@@ -45,7 +47,7 @@ The variables of [Configuration](../configuration.md) go in an `environment` sec
       LUXDSP_LOG_LEVEL: info
 ```
 
-`docker compose up -d` applies a change by recreating the container. The output of the server is in `docker logs luxdsp`.
+To apply a change, run `docker compose up -d`. To read the log, run `docker logs luxdsp`.
 
 ## Update
 
@@ -54,12 +56,10 @@ docker compose pull
 docker compose up -d
 ```
 
-The data in the folder of `volumes` stays.
-
 ## With LMS in Docker
 
-With LMS also in a container, install the [LMS plugin](lms-plugin.md) in it: inside Docker the plugin carries the conversion rules for LuxPlayer, and LuxDSP runs in its own container.
+If LMS also runs in a container, install the [LMS plugin](lms-plugin.md) in LMS. In Docker, the plugin only adds the conversion rules for LuxPlayer, and LuxDSP runs in its own container.
 
 ## GPU
 
-The image carries the Vulkan loader and no GPU driver. The Vulkan engine finds a device when the container receives the GPU of the host and its Vulkan driver; otherwise LuxDSP processes on the CPU. See [Vulkan dependencies](../vulkan.md).
+The image includes the Vulkan loader but no GPU driver. To process audio on a GPU, give the container access to the host's GPU and its Vulkan driver. Otherwise, LuxDSP uses the CPU. See [Vulkan dependencies](../vulkan.md).

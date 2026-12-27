@@ -1,28 +1,27 @@
 # LuxDSP
 
-A Lux High Precision Audio setup has three parts: the music server you already use, Lyrion Music Server (LMS) or Roon; one LuxDSP; one player for each DAC.
+A Lux High Precision Audio setup has three parts: a music server, LuxDSP, and a player for each DAC.
 
-- **LuxDSP** runs on a computer of your home network that stays on while you listen. It can share the computer of the music server, or run on another one that reaches it.
-- **A player** runs where the DAC is connected: LuxPlayer on a computer or a streamer, LuxDroid on an Android phone. One LuxDSP serves all the players of the network.
+- **The music server** is the one you already use: Lyrion Music Server (LMS) or Roon.
+- **LuxDSP** runs on a computer on your home network that is on whenever you listen. This can be the same computer as the music server. One LuxDSP serves all your players.
+- **A player** runs on the device the DAC is connected to: LuxPlayer on a computer or a streamer, LuxDroid on an Android phone.
 
-LuxDSP is made for the home network: the players and the browsers of the same network reach it on one port, 8790, which carries the web interface, its API, the live updates and the connections of the players. From outside the home LuxDSP is reached through a reverse proxy: see [Remote access](remote-access.md).
+LuxDSP is designed for your home network. Browsers and players connect to it on port 8790. To use it away from home, set up [remote access](remote-access.md) through a reverse proxy.
 
 ## Install LuxDSP
 
-Each way installs the same server; they differ in who starts it and where it keeps its data.
-
-| Way | What it is |
+| Method | Description |
 |---|---|
-| [LMS plugin](install/lms-plugin.md) | A plugin of LMS that installs LuxDSP, starts it with LMS and updates it from the LMS settings. It runs LuxDSP on Linux x86_64 and ARM64, macOS Apple Silicon and Intel, Windows x64 and ARM64, and FreeBSD x86_64. |
+| [LMS plugin](install/lms-plugin.md) | An LMS plugin that installs LuxDSP, starts it with LMS and updates it from the LMS settings. Runs on Linux x86_64 and ARM64, macOS Apple Silicon and Intel, Windows x64 and ARM64, and FreeBSD x86_64. |
 | [Windows](install/windows.md) | An MSI installer. LuxDSP is an app with an icon in the notification area. |
-| [macOS](install/macos.md) | A disk image with the app. LuxDSP is an app with an icon in the menu bar. |
+| [macOS](install/macos.md) | A disk image. LuxDSP is an app with an icon in the menu bar. |
 | [Linux](install/linux.md) | A deb or rpm package that installs a systemd service. |
 | [FreeBSD](install/freebsd.md) | A pkg package that installs an rc.d service. |
-| [Docker](install/docker.md) | The image `ghcr.io/luxhpa/luxdsp` for amd64, with a compose file. |
+| [Docker](install/docker.md) | The image `ghcr.io/luxhpa/luxdsp` for amd64 and arm64, with a Compose file. |
 
-The [Vulkan dependencies](vulkan.md) page lists what the DSP engine needs to run on a GPU, and [Configuration](configuration.md) lists the settings LuxDSP reads at startup.
+To process audio on a GPU, see [Vulkan dependencies](vulkan.md). To change the port, the data folder and other startup settings, see [Configuration](configuration.md).
 
-## Then
+## Next steps
 
-1. [First start](first-start.md): connect LuxDSP to the music server and check its DSP engine.
-2. Start the players: [LuxPlayer](../luxplayer/install.md) on a computer, [LuxDroid](../luxdroid/install.md) on an Android phone.
+1. Follow the [first start](first-start.md) to connect LuxDSP to your music server and check the DSP engine.
+2. Set up your players: [LuxPlayer](../luxplayer/install.md) on a computer, [LuxDroid](../luxdroid/install.md) on an Android phone.

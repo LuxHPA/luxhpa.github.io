@@ -1,26 +1,26 @@
 # Remote access
 
 !!! danger "Use at your own risk"
-    Remote access exposes LuxDSP to the internet, without any warranty.
+    Remote access exposes LuxDSP to the internet and comes without any warranty.
 
-LuxDSP is reached from outside the home through a reverse proxy, such as Caddy, nginx, Apache or HAProxy, on a subdomain of its own, such as `luxdsp.example.org`. The proxy holds the HTTPS certificate and passes the requests to port 8790 of LuxDSP, which stays on HTTP. Everything goes through it: the admin, LuxDroid and its player.
+Remote access lets you use LuxDSP away from home through a reverse proxy, such as Caddy, nginx, Apache or HAProxy, on its own subdomain, such as `luxdsp.example.org`. The proxy handles HTTPS and forwards requests to LuxDSP over HTTP, on port 8790. The LuxDSP admin pages, LuxDroid and playback on your phone all use this one address.
 
-| Who | From the home network | Through the proxy |
+| Client | From your home network | Through the proxy |
 |---|---|---|
-| Browser, LuxDroid | No sign-in | Sign-in with the password and the two-step verification |
-| LuxDroid as a player | No sign-in | The session of the app |
+| Browser, LuxDroid | No sign-in | Sign-in with password and two-step verification |
+| LuxDroid as a player | No sign-in | Uses the app's sign-in |
 | LuxPlayer | No sign-in | Refused |
 
-LuxDSP tells the two apart by the address the connection comes from: a request from an address of `LUXDSP_TRUSTED_PROXIES` comes through the proxy, any other comes from the home network. A request from a public address that is not the proxy is refused, as is a request with the headers of a proxy from an address that is not the proxy.
+LuxDSP uses the address of each connection to decide whether it is remote. Connections from an address in `LUXDSP_TRUSTED_PROXIES` are remote, and connections from any other private address are treated as coming from your home network. LuxDSP refuses connections from any other public address. It also refuses requests that have proxy headers but come from an address that is not in the list.
 
-LuxDSP is reachable from outside only through an HTTP reverse proxy that sends `X-Forwarded-For`, as the configurations of [Reverse proxy](#reverse-proxy) do. A forward that connects to LuxDSP from an address of the home without that header counts as the home network and needs no sign-in, for example:
+Expose LuxDSP to the internet only through an HTTP reverse proxy that sends `X-Forwarded-For`, like the ones configured below. If connections are forwarded from an address on your home network without that header, LuxDSP treats them as local and does not ask for a sign-in. This happens, for example, with:
 
 - a TCP tunnel, such as frp, `ssh -R` or HAProxy in `mode tcp`;
-- Docker forwarding IPv6 to a published port of a container with IPv4 only, which connects from its bridge, such as `172.17.0.1`.
+- Docker, when it forwards IPv6 connections to a published port of an IPv4-only container. These connections come from the Docker bridge, such as `172.17.0.1`.
 
 ## Reverse proxy
 
-The proxy, with LuxDSP at 192.168.1.10:
+These examples use 192.168.1.10 as the address of LuxDSP. Replace it with yours:
 
 === "Caddy"
 
@@ -32,7 +32,7 @@ The proxy, with LuxDSP at 192.168.1.10:
     }
     ```
 
-    **`stream_close_delay 5m`** keeps the connections of the players and of the admin open across a reload of Caddy. Without it, each reload drops them and the players reconnect.
+    **`stream_close_delay 5m`** keeps connections open when you reload Caddy. Without it, every reload disconnects the players and the admin pages.
 
 === "nginx"
 
@@ -63,8 +63,8 @@ The proxy, with LuxDSP at 192.168.1.10:
     }
     ```
 
-    - **`Host`**, **`X-Forwarded-For`**: nginx sends neither on its own. Without `Host`, LuxDSP refuses the connections of the players and of the admin; without `X-Forwarded-For`, it does not know the address of the device.
-    - **`Upgrade`**, **`Connection`** open the WebSocket connections of the players and of the admin; **`proxy_read_timeout 1d`** keeps them open while they are quiet.
+    - **`Host`** and **`X-Forwarded-For`** are both required. Without `Host`, LuxDSP refuses connections from the players and the admin pages. Without `X-Forwarded-For`, it cannot identify the address of the device.
+    - **`Upgrade`** and **`Connection`** allow the WebSocket connections used by the players and the admin pages. **`proxy_read_timeout 1d`** keeps them open when they are idle.
 
 === "Apache"
 
@@ -82,9 +82,9 @@ The proxy, with LuxDSP at 192.168.1.10:
     </VirtualHost>
     ```
 
-    - Apache 2.4.47 or later, with the modules `ssl`, `proxy`, `proxy_http` and `headers`.
-    - **`ProxyPreserveHost On`**: without it, LuxDSP refuses the connections of the players and of the admin.
-    - **`upgrade=websocket`** opens the WebSocket connections of the players and of the admin; **`timeout=86400`** keeps them open while they are quiet.
+    - You need Apache 2.4.47 or later, with the `ssl`, `proxy`, `proxy_http` and `headers` modules.
+    - **`ProxyPreserveHost On`** is required. Without it, LuxDSP refuses connections from the players and the admin pages.
+    - **`upgrade=websocket`** allows the WebSocket connections used by the players and the admin pages. **`timeout=86400`** keeps them open when they are idle.
 
 === "HAProxy"
 
@@ -106,47 +106,62 @@ The proxy, with LuxDSP at 192.168.1.10:
         server luxdsp 192.168.1.10:8790
     ```
 
-    - **`mode http`** with **`option forwardfor`**, which sends `X-Forwarded-For`. In `mode tcp` LuxDSP takes every connection for the home network.
-    - **`timeout tunnel 1d`** keeps the WebSocket connections of the players and of the admin open while they are quiet.
-    - From HAProxy 3.3 a frontend and a backend cannot have the same name.
+    - **`mode http`** and **`option forwardfor`** are both required to send `X-Forwarded-For`. In `mode tcp`, LuxDSP treats every connection as coming from your home network.
+    - **`timeout tunnel 1d`** keeps the WebSocket connections used by the players and the admin pages open when they are idle.
+    - From HAProxy 3.3, a frontend and a backend cannot have the same name.
 
-- **A subdomain**: LuxDSP serves its pages from the root of the address, so the proxy gives it the root of a subdomain of its own, such as `luxdsp.example.org`.
+Whichever proxy you use:
+
+- **Subdomain**: give LuxDSP its own subdomain, such as `luxdsp.example.org`. It does not work under a path.
 - **Router**: forward port 443 to the proxy. Never forward port 8790.
-- **IPv6**: with IPv6 the computer of LuxDSP can be reachable from outside without any forward. Close port 8790 in the firewall of the router.
+- **IPv6**: with IPv6, the computer running LuxDSP may be reachable from the internet even without port forwarding. Block port 8790 in your router's firewall.
 
 ## LuxDSP
 
-Set `LUXDSP_TRUSTED_PROXIES` of [Configuration](configuration.md) and restart LuxDSP: the address the proxy connects to LuxDSP from, or its network, such as `192.168.1.2`. Several go separated by commas.
+First, set `LUXDSP_TRUSTED_PROXIES` in the [Configuration](configuration.md) to the address from which the proxy connects to LuxDSP, such as `192.168.1.2`, or to its network. Separate multiple values with commas. Then restart LuxDSP.
 
-Where the proxy runs decides the address:
+The address depends on where the proxy runs:
 
-- **Another computer of the network**: its address on the network.
-- **The computer of LuxDSP**: the address of LuxDSP in the configuration of the proxy, which the proxy connects from too. With `127.0.0.1:8790` it is `127.0.0.1`: every program of that computer then counts as the proxy, so a LuxPlayer on the same computer connects with the network address of LuxDSP, such as `-w 192.168.1.10`.
-- **A Docker container on a bridge network**: the address of the container on that network, such as `172.18.0.2`, or the whole network, such as `172.18.0.0/16`. `docker network inspect` shows both.
+- **On another computer on your network**: use the address of that computer.
+- **On the same computer as LuxDSP**: use the LuxDSP address you entered in the proxy configuration. If it is `127.0.0.1:8790`, use `127.0.0.1`. In this case LuxDSP treats every program that connects through `127.0.0.1` as the proxy, so a LuxPlayer on the same computer must connect to the network address of LuxDSP, for example with `-w 192.168.1.10`.
+- **In a Docker container on a bridge network**: use the address of the container on that network, such as `172.18.0.2`, or the whole network, such as `172.18.0.0/16`. `docker network inspect` shows both.
 
-Then, from the home network, open [Settings → Remote access](settings.md#remote-access) in the admin and set the password and the two-step verification:
+Then, from your home network, open [Settings → Remote access](settings.md#remote-access) in LuxDSP:
 
-1. The pencil on the **Password** row asks for the password in **New password** and again in **Repeat the password**; **Save** keeps it.
-2. The pencil on the **Two-step verification** row shows a QR code and the secret.
-3. Scan the QR code with an authenticator app, or type the secret in it.
-4. Type the code of the app in **Code of the authenticator** and choose **Turn on**.
+1. On the **Password** row, click the pencil. Enter the password in **New password** and **Repeat the password**, then click **Save**.
+2. On the **Two-step verification** row, click the pencil. A QR code and a secret appear.
+3. Scan the QR code with an authenticator app, or type the secret into the app.
+4. Enter the code from the app in **Code of the authenticator** and click **Turn on**.
 
-**Remote sign-in** reads *Open* once **Password** and **Two-step verification** are both *Set*, until too many wrong sign-ins close it (see [Signing in](#signing-in)); while it reads *Closed*, every remote sign-in is refused. The pencil on the **Password** row then replaces the password and revokes every device. **Reset**, on the **Two-step verification** row, replaces the secret with a new one, **Remove** turns the verification off and closes the remote sign-in. All of them work from the home network only. With the password forgotten or the authenticator lost, set them again from home: the home network asks for neither.
+When **Password** and **Two-step verification** are both *Set*, **Remote sign-in** shows *Open*. While it shows *Closed*, nobody can sign in remotely.
+
+You can change these settings later, from your home network only:
+
+- The pencil on the **Password** row changes the password and signs out every device.
+- **Reset**, on the **Two-step verification** row, creates a new secret.
+- **Remove**, on the same row, turns off two-step verification and closes remote sign-in.
+
+If you forget the password or lose the authenticator, set them again from your home network, where you do not need to sign in.
 
 ## Signing in
 
-In a browser, the admin opens on **Sign in to LuxDSP**, with **Password** and **Authenticator code**. LuxDroid asks for the same two; see [LuxDroid → Sign-in](../luxdroid/settings.md#sign-in). LuxDSP checks the two together: a wrong password, a wrong or missing code, or both, get the same message, *The password or the code is not correct, or the code was already used.*
+In a browser, enter your **Password** and **Authenticator code** on the **Sign in to LuxDSP** page. In LuxDroid, enter the same two in the [app settings](../luxdroid/settings.md#sign-in). If either one is wrong, LuxDSP shows *The password or the code is not correct, or the code was already used.*
 
-After the sign-in, a device stays signed in as long as it reaches LuxDSP at least once every 30 days. After 5 failed sign-ins in 15 minutes, an address waits 5 minutes before it can try again; an IPv6 address waits with its whole /64 network.
+A device remains signed in as long as it connects to LuxDSP at least once every 30 days.
 
-After 10 wrong passwords, or 10 wrong codes, from all addresses together, **Remote sign-in** reads *Closed* and every remote sign-in is refused, also after a restart of LuxDSP. The devices already signed in stay signed in. **Reopen**, on the **Remote sign-in** row, from the home network, opens it again. The count starts again from zero at every successful sign-in and at every **Reopen**.
+Failed sign-ins are limited in two ways:
+
+- **By address**: after 5 failed sign-ins in 15 minutes, an address must wait 5 minutes before trying again. For IPv6, the limit applies to the whole /64 network.
+- **In total**: after 10 wrong passwords or 10 wrong codes from all addresses combined, **Remote sign-in** changes to *Closed* and all remote sign-ins are refused, even after you restart LuxDSP. Devices that are already signed in keep working. To allow sign-ins again, click **Reopen** on the **Remote sign-in** row, from your home network. A successful sign-in or **Reopen** resets the count.
 
 ## Devices
 
-**Signed-in devices** in [Settings → Remote access](settings.md#remote-access) lists the devices signed in remotely, each with its name, the time and the address of its last use. LuxDroid takes the name of the model of the phone; a browser, its name and the one of its system, such as *Safari · macOS*. **Revoke** signs one out, **Revoke all** signs them all out; a revoked device has to sign in again, and its open connections close.
+**Signed-in devices**, in [Settings → Remote access](settings.md#remote-access), lists the devices that are signed in remotely, with the time and address of their last use. LuxDroid appears under the phone model, and a browser under its name and operating system, such as *Safari · macOS*.
 
-A new password signs out every device.
+To sign out a device, click **Revoke**. To sign out all of them, click **Revoke all**. The devices are disconnected and must sign in again.
 
 ## Refused requests
 
-LuxDSP answers 403 to the requests it refuses, and writes the reason in its log at the *Warning* level, such as *public address without the proxy* or *proxy headers from a peer that is not a trusted proxy*. To see them, set the level of the server to *Warning* or lower in [Diagnostics](diagnostics.md). Both reasons mostly mean that `LUXDSP_TRUSTED_PROXIES` does not hold the address the proxy connects from.
+When LuxDSP refuses a request, it returns error 403 and writes the reason to its log at the *Warning* level. To see these entries, set the server log level to *Warning* or a more detailed level in [Diagnostics](diagnostics.md).
+
+If the reason is *public address without the proxy* or *proxy headers from a peer that is not a trusted proxy*, check that `LUXDSP_TRUSTED_PROXIES` contains the address from which the proxy connects.

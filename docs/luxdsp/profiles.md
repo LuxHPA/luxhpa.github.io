@@ -1,81 +1,81 @@
 # Profiles
 
-A DSP profile is a chain of filters with a headroom in front of it. LuxDSP runs it on the audio of every player the profile is assigned to, at the working rate that the [output](output.md) of the player sets. You build profiles on the **Profiles** page and assign them in [Players](players.md#assign-a-dsp-profile).
+A DSP profile is a chain of filters, with a headroom setting before them. You create profiles on the **Profiles** page and assign them in [Players](players.md#assign-a-dsp-profile). A profile runs at the working rate set by each player's [output](output.md).
 
 ![The list of profiles, one of them assigned to a player](../assets/screenshots/luxdsp-profiles.png)
 
 ## The list
 
-Each row shows the name of the profile, the number of its filters, the players it is assigned to and the time of its last save. Choose a row to open the profile in the editor. The menu of a row holds:
+Each row shows the profile's name, number of filters, assigned players and the time it was last saved. Click a row to open the profile in the editor. The menu on each row contains:
 
-- **Duplicate**: opens an unsaved copy named "Copy of …" in the editor. The copy exists once you save it.
-- **Export**: saves the profile as a JSON file named after it.
-- **Delete**: asks for a confirmation, then deletes the profile for good. When the profile is assigned, the dialog names the players left without a profile.
+- **Duplicate**: opens a copy named "Copy of …" in the editor. Save it to keep it.
+- **Export**: saves the profile as a JSON file.
+- **Delete**: permanently deletes the profile after you confirm. If it is in use, the dialog lists the players that will be left without a profile.
 
-**New profile** asks for a name and opens an empty profile in the editor with **Create**. The profile is saved with the first **Save**.
+To create a profile, click **New profile**, enter a name and click **Create**. The profile is stored when you click **Save** in the editor.
 
 ## Import and export
 
-An exported file is a JSON document of the `luxhpa-dsp-profile` format, schema version 1. It holds the name, the headroom and the filters. An FIR convolution names its impulse by identifier: the impulse files stay in the [FIR library](fir-impulses.md) of the server.
+An exported file contains the profile's name, headroom and filters, in the `luxhpa-dsp-profile` JSON format, schema version 1. It does not include FIR impulse files, only references to impulses in the server's [FIR library](fir-impulses.md).
 
 To import a profile:
 
-1. Choose **Import** and pick a `.json` file of up to 5 MiB.
-2. **Import a profile** shows what the server read: the name, the headroom and the number of filters. When the profile breaks a rule of the server, for example a value out of range, the dialog says "The profile needs fixing before it can be saved:" with the reason.
-3. Choose **Open in the editor**. The profile opens unsaved, as a draft: fix what the dialog reported and save it.
+1. Click **Import** and choose a `.json` file of up to 5 MiB.
+2. Check the name, headroom and number of filters in **Import a profile**. If the profile has a problem, such as a value out of range, the dialog shows "The profile needs fixing before it can be saved:" with the reason.
+3. Click **Open in the editor**, fix any problem and save the profile.
 
-An FIR convolution whose impulse is missing from the library of this server reads *Impulse unavailable* in the editor; choose an impulse of the library for it.
+If an FIR convolution shows *Impulse unavailable*, its impulse is not in this server's library. Choose another one.
 
 | Message | Cause |
 |---|---|
 | "…: the file must contain data and be at most 5 MiB." | The file is empty or larger than 5 MiB. |
-| "The file is not a LuxDSP profile." | The `format` field of the file names another format. |
-| "…: the file is not a LuxDSP profile." | The server read no profile from the file, for example a file that holds no JSON. |
-| "Profile version … is not supported." | The file has a schema version other than 1. |
-| "The profile exceeds 2 MiB, the limit of a saved profile." | A profile takes at most 2 MiB on the server, written without indentation. Import refuses a larger one, and so does a save. |
+| "The file is not a LuxDSP profile." | The file's `format` field specifies a different format. |
+| "…: the file is not a LuxDSP profile." | The server could not read a profile from the file, for example because it is not valid JSON. |
+| "Profile version … is not supported." | The file's schema version is not 1. |
+| "The profile exceeds 2 MiB, the limit of a saved profile." | The profile is larger than 2 MiB, measured without indentation. You cannot import or save it. |
 
 ## The editor
 
-The name of the profile is the title of the editor, edited in place, up to 128 characters. Under it come two tabs:
+To rename the profile, edit the title. Names can have up to 128 characters. The editor has two tabs:
 
-- **Chain**: the headroom and the filters, with the settings of the one selected.
-- **Overall response**: the frequency response of the whole profile, described in [Response graph](response-graph.md).
+- **Chain**: the headroom and the filters, with the settings of the selected item.
+- **Overall response**: the frequency response of the whole profile. See [Response graph](response-graph.md).
 
 ![The profile editor on the Chain tab, with an equalizer band selected](../assets/screenshots/luxdsp-profile-editor.png)
 
 ### The chain
 
-The chain starts with **Headroom** and lists the filters in the order they run. **Add filter** lists the types of filter: Equalizer, FIR convolution, Equalizer curve, Biquad, Gain, Delay and Crossfeed; the one you choose goes at the end of the chain. Each filter and its fields are described in [Filters](filters.md). A profile holds up to 64 filters, and every band of an equalizer counts as one.
+The chain starts with **Headroom**, followed by the filters in the order they run. To add one to the end of the chain, click **Add filter** and choose Equalizer, FIR convolution, Equalizer curve, Biquad, Gain, Delay or Crossfeed. [Filters](filters.md) describes each type. A profile can contain up to 64 filters, and each equalizer band counts as one.
 
 For each filter:
 
-- The switch of its row bypasses it or puts it back. A bypassed filter stays in the profile and leaves the chain that plays; the **Active** switch in its settings does the same.
-- Its menu holds **Move up**, **Move down** and **Remove the filter**.
-- Choosing it opens its settings: its type, a **Name** of up to 128 characters, its fields and the response of the filter.
+- Use the switch on its row, or **Active** in its settings, to bypass it or turn it back on.
+- Use its menu to choose **Move up**, **Move down** or **Remove the filter**.
+- Click it to see its settings and response. You can give it a **Name** of up to 128 characters.
 
-Equalizer bands next to each other form one equalizer: the response of the filter shows all its bands together, and **Add band** adds a band right after them.
+Adjacent equalizer bands form one equalizer and share a response graph. **Add band** adds a band after them.
 
 ### Headroom
 
-The headroom is a gain in front of the filters, so that a filter that boosts some frequencies leaves the peaks of the music below full scale.
+Headroom is a gain applied before the filters. Lowering it prevents clipping when a filter boosts some frequencies.
 
-- With **Automatic headroom** on, the server computes the peak gain of the whole chain and attenuates by that amount, rounded down to 0.01 dB, whenever the chain boosts above 0 dB. It does so for every chain it prepares, at the working rate of the track. The editor shows the **Computed headroom** at the **Analysis rate** you choose.
-- With **Automatic headroom** off, **Gain before the filters (dB)** sets the gain by hand, from −60 to +24 dB.
+- If **Automatic headroom** is on, LuxDSP calculates the peak gain of the whole chain at the track's working rate. If the peak is above 0 dB, LuxDSP lowers the level by that amount, rounded down to 0.01 dB. The editor shows the **Computed headroom** for the selected **Analysis rate**.
+- If **Automatic headroom** is off, set **Gain before the filters (dB)** yourself, from −60 to +24 dB.
 
-The row of **Headroom** in the chain shows the value in force: the gain set by hand, or *Automatic* with the computed value.
+The **Headroom** row shows the gain you set, or *Automatic* with the calculated value.
 
 ### Save and leave
 
-**Save**, at the end of the title row, sends the profile to the server. The name is required ("Enter a name for the profile."), and a filter with a value out of range stops the saving with "«…» has values the server does not accept." and opens that filter.
+Click **Save**, at the end of the title row. If the name is missing, you see "Enter a name for the profile." If a filter has a value out of range, you see "«…» has values the server does not accept." and that filter opens.
 
-A save answers "Profile saved and applied": every player with the profile takes the new version, as described in [Players](players.md#assign-a-dsp-profile). Edits you make while the save runs stay unsaved, and the answer is then "Profile saved, newer changes still unsaved".
+When the profile is saved, the message "Profile saved and applied" appears and every player that uses it gets the new version, as described in [Players](players.md#assign-a-dsp-profile). If you made more changes while it was saving, the message is "Profile saved, newer changes still unsaved". Save again to keep them.
 
-When the profile changed on the server after you opened it, for example from another browser, the save fails and offers **Reload**: it replaces your edits with the version on the server, after asking to discard them.
+If the profile was changed elsewhere after you opened it, for example in another browser, it cannot be saved and **Reload** appears. Reloading opens the version on the server and discards your changes, after you confirm.
 
-Leaving the editor with unsaved changes asks *Discard the changes?*: **Keep** stays in the editor, **Discard** leaves and drops the edits. The editor keeps the draft while you visit the FIR library, for example through **Open the FIR library** in an FIR convolution, and restores it when you come back. **Sign out** asks the same question. Closing or reloading the page with unsaved changes brings up the confirmation of the browser.
+If you leave the editor or choose **Sign out** with unsaved changes, LuxDSP asks *Discard the changes?* Choose **Keep** to stay in the editor or **Discard** to leave without saving. If you close or reload the page, the browser asks for confirmation. You can visit the FIR library, for example with **Open the FIR library** in an FIR convolution, and return to your unsaved changes.
 
 ## On a phone
 
-On a narrow screen the editor shows the chain first, under the response of the whole chain. Choosing a filter or **Headroom** opens its settings on a screen of its own, with **Back to the filters** to return. That screen offers **Add band** for an equalizer, **Remove the filter** and **Save**; the back gesture of the phone returns to the chain too.
+On a narrow screen, the editor shows the overall response with the chain below it. Tap a filter or **Headroom** to open its settings on a separate screen. There you can also use **Add band** (for an equalizer), **Remove the filter** and **Save**. To return to the chain, tap **Back to the filters** or use the phone's back gesture.
 
 ![The profile editor on a phone, with the settings of a filter](../assets/screenshots/luxdsp-profile-editor-phone.webp)

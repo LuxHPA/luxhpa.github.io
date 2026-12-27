@@ -1,72 +1,83 @@
 # FIR impulses
 
-The FIR library holds the impulses that the [FIR convolution](filters.md#fir-convolution) filters of the profiles use: room corrections, headphone corrections or any other filter made in another program as a list of coefficients. The library lives on the server, and every profile refers to its impulses by identifier.
+The FIR library stores the impulses used by [FIR convolution](filters.md#fir-convolution) filters: room corrections, headphone corrections or any other filter created in another program as a list of coefficients. The library is on the server and is shared by all profiles.
 
 ## Impulses and variants
 
-An FIR filter is designed for one sample rate: the same coefficients at another rate give another response. An impulse of the library therefore holds one variant for each rate, up to 32 variants. At playback the convolution uses the variant at the working rate of the track; a track whose working rate has no variant stops the player with a message naming the impulse and the rate.
+An FIR filter is designed for one sample rate and has a different response at any other rate. For this reason, an impulse contains a separate variant for each rate, up to 32.
 
-A variant is *Uploaded*, read from a file you imported, or *Generated*, resampled by the server from an uploaded one. Every variant of an impulse has the same channels.
+During playback, LuxDSP uses the variant that matches the track's working rate. If there is none, playback stops with a message that shows the impulse and the rate.
 
-Each row of the library shows the name of the impulse, its rates, its channels and its length in taps.
+A variant is either *Uploaded*, from a file you imported, or *Generated*, resampled by the server from an uploaded one. All variants of an impulse have the same channels.
+
+The library shows each impulse's name, sample rates, channels and length in taps.
 
 ## Import an impulse
 
-**Import** opens **Import an impulse**:
+Click **Import** to open **Import an impulse**:
 
 ![The Import an impulse dialog](../assets/screenshots/luxdsp-fir-import.png)
 
-1. In **File**, choose the files. Several WAV files at different rates become the variants of one impulse; a text file goes one at a time.
-2. **Name** takes the name of the first file; change it if you like, up to 128 characters.
-3. For a text file, give its rate in **Coefficient rate (Hz)**, from 8,000 to 768,000 Hz. A WAV file carries its own rate.
-4. Choose **Import**. The impulse opens in its detail.
+1. In **File**, choose the files. You can choose several WAV files with different sample rates, and they become variants of one impulse. Import text files one at a time.
+2. Change the **Name** if you like, up to 128 characters. By default, it is the name of the first file.
+3. For a text file, enter its sample rate in **Coefficient rate (Hz)**, from 8,000 to 768,000 Hz. For WAV files, the rate is read from the file.
+4. Click **Import**. The impulse's details open.
 
-The server takes these files:
+You can also import an impulse from the profile editor, with **Import into the library** in an FIR convolution.
 
-- WAV: the coefficients are the samples of the file, read by SoX, at the rate of the file. The reading stops with an error after 10 seconds.
-- TXT and CSV: one line per tap, with one coefficient for each channel. Commas, semicolons and blanks separate the coefficients; everything after `#` on a line is a comment; empty lines are skipped. The file is in UTF-8, every line has the same number of columns, and the numbers use the dot as decimal separator.
+The supported files are:
 
-The limits:
+- **WAV**: the samples are the coefficients. If the file takes more than 10 seconds to read, the import fails.
+- **TXT and CSV**: UTF-8 text with one line per tap and one coefficient per channel.
+    - Separate the coefficients with commas, semicolons or spaces.
+    - Use a period as the decimal separator.
+    - Every line must have the same number of columns.
+    - Empty lines and anything after `#` are ignored.
+
+These limits apply:
 
 | What | Limit |
 |---|---|
 | File size | 1 byte to 32 MiB |
-| Channels | 1, 2 or 4; a file with another count is refused with "The file must have 1, 2 or 4 channels." |
+| Channels | 1, 2 or 4. Other files are rejected with "The file must have 1, 2 or 4 channels." |
 | Length | up to 8,388,608 taps per channel |
 | Coefficients | numbers with an absolute value of at most 1,000,000 |
 | Rate | 8,000 to 768,000 Hz |
 
-The channels of the file decide how the impulse applies to the stream:
+The number of channels in the file determines how the impulse is applied:
 
-- 1 channel: the same filter on every channel of the stream.
-- 2 channels: the first filters the left channel, the second the right.
-- 4 channels: a full stereo matrix, in the order left to left, left to right, right to left, right to right: each output channel is the sum of both inputs, each through its own filter.
+- **1 channel**: the same filter is applied to every audio channel.
+- **2 channels**: the first filters the left channel and the second filters the right.
+- **4 channels**: a full stereo matrix, in this order: left to left, left to right, right to left, right to right. Each output channel is the sum of both inputs, each with its own filter.
 
-A profile can use the impulse in an FIR convolution as soon as it is imported. The editor of a profile imports an impulse too, with **Import into the library** in an FIR convolution.
+## Impulse details
 
-## The impulse detail
-
-Choose an impulse in the library to open its detail.
+Click an impulse in the library to see its details.
 
 ![The FIR library with the detail of an impulse, its uploaded and generated variants](../assets/screenshots/luxdsp-fir-impulses.png)
 
-- To rename the impulse, change its name and choose **Save**; Enter saves it too.
-- The graph draws the magnitude and phase of each path of the impulse, for the variant chosen in **Variant**. The [Response graph](response-graph.md) page describes how to read it.
-- **Imported** is when the impulse arrived, **File channels** the channels of its files, **Channel mapping** how they apply to the stream, as "input 1 → output 2" or *every channel*, and **Profiles that use it** the profiles that name it.
+- To rename the impulse, edit its name and click **Save** or press Enter.
+- The graph shows the magnitude and phase of each path for the variant selected in **Variant**. See [Response graph](response-graph.md).
+- **Imported** is the date and time of the import.
+- **File channels** shows the channels in the file, and **Channel mapping** shows how they apply to the audio, such as "input 1 → output 2" or *every channel*.
+- **Profiles that use it** lists the profiles that contain this impulse.
 
-**Variants** lists every variant with its rate, its length, its origin, as "Uploaded (file name)" or "Generated from …", and its **Peak**: how far the main peak of the coefficients lies from the centre of the impulse, which the convolution compensates, in samples and in ms.
+**Variants** shows each variant's sample rate, length and origin, either "Uploaded (file name)" or "Generated from …". **Peak** is the position of the main peak relative to the center of the impulse, in samples and ms. LuxDSP compensates for this offset.
 
-To add an uploaded variant at another rate, use **Add a variant from a file**; for a text file, give **Rate of a text file (Hz)** first. The file must have the channels of the impulse, and a rate without a variant yet.
+To add a variant for another sample rate, click **Add a variant from a file**. For a text file, enter **Rate of a text file (Hz)** first. The file must have the same channels as the impulse, and its rate must not already have a variant.
 
 ## Missing rates
 
-**Missing rates** lists the reference rates the impulse lacks: 44.1, 48, 88.2, 96, 176.4, 192, 352.8, 384, 705.6 and 768 kHz. Check the rates you need and choose **Generate … variants**, which counts the rates checked. When every rate is present, the section reads "Every reference rate covered". The same section sits in an FIR convolution of the profile editor.
+**Missing rates** lists the reference rates for which the impulse has no variant. The reference rates are 44.1, 48, 88.2, 96, 176.4, 192, 352.8, 384, 705.6 and 768 kHz. Select the rates you need and click **Generate … variants**. If the impulse has them all, the section shows "Every reference rate covered". You can also do this from an FIR convolution in the profile editor.
 
-The server builds each generated variant from the uploaded variant closest in rate, through a linear-phase Kaiser resampling filter designed for 310 dB of stop-band attenuation, which measures about 283 dB, with its transition from 98.2% of the Nyquist frequency of the lower of the two rates up to Nyquist, so nothing aliases. The coefficients are scaled by the ratio of the rates, so the gain of the impulse stays the same. The length scales with the rate, up to 8,388,608 taps per channel; a variant that would be longer is refused.
+Each variant is generated from the uploaded variant with the closest rate, using a linear-phase filter that prevents aliasing. Its response is preserved up to 98.2% of the Nyquist frequency of the lower of the two rates, and its gain is the same. The number of taps increases or decreases with the rate. A variant that would exceed 8,388,608 taps per channel cannot be generated.
 
 ## Delete
 
-- **Delete the variant at …** removes one variant. A generated variant can be generated again later; until then, a profile that uses the impulse stops at that rate. The last uploaded variant goes only with the impulse.
-- **Delete the impulse** removes the impulse with all its variants. It works once no profile uses the impulse: remove it from every FIR convolution first, as **Profiles that use it** lists them.
+- **Delete the variant at …** deletes one variant. You can generate a generated variant again later. Until you do, profiles that use the impulse do not play at that rate. You cannot delete the last uploaded variant unless you delete the whole impulse.
+- **Delete the impulse** deletes the impulse and all its variants. First, remove it from every profile listed in **Profiles that use it**.
 
-Deletion cannot be undone. While a track plays or prepares with the impulse, or the server generates its variants, the deletion fails with "The impulse is in use by a preparation, a playback or a generation."
+!!! warning
+    Deletion cannot be undone.
+
+If the impulse is being used for playback or to generate variants, it cannot be deleted and you see "The impulse is in use by a preparation, a playback or a generation." Try again later.

@@ -1,77 +1,78 @@
 # Players
 
-The **Players** page shows every player connected to LuxDSP and follows it live: what it plays, in which format, with which DSP profile. Below the connected players come the players LuxDSP refused for their protocol version and the players it knows that are offline.
+The **Players** page shows the players connected to LuxDSP, what they are playing, the audio format and their DSP profile. Below them, it lists players that were rejected because of their protocol version and known players that are offline.
 
-![The Players page with a player that plays, a stopped one, one whose DAC is missing and an offline one](../assets/screenshots/luxdsp-players.png)
+![The Players page with a player that is playing, a stopped one, one whose DAC is missing and an offline one](../assets/screenshots/luxdsp-players.png)
 
 ## The player card
 
-Each connected player has a card titled with its name. A LuxPlayer receives its name when you activate it in [Output](output.md#activate-a-player); until then the card shows the host name of its computer. LuxDroid declares its own name.
+Each connected player has a card with its name. You name a LuxPlayer when you activate it in [Output](output.md#activate-a-player). Until then, the card shows its computer's host name. LuxDroid provides its own name.
 
-- The mark before the name tells whether the player is connected to the music server.
-- After the name comes the state of the playback: *Stopped*, *Filling the buffer*, *Playing*, *Paused*, *Start scheduled*, *Skipping*, *Ending the track* or *Error*. The addition *waiting for a free stream* means that every processing chain of the server is busy and the track starts when one is released; their number is **Concurrent processing chains** in [Settings](settings.md#processing).
-- While the player plays, the wings of the card carry the waveform of the track: the bars of what has played rise up to the cursor, the left channel above the line and the right one below.
-- While the player plays, **Source** is the format of the track as it arrives from the music server, and **Output** the format LuxDSP sends to the player. A bit-perfect output carries the **Bit-perfect** mark.
+- The mark before the name shows whether the player is connected to the music server.
+- The playback state follows the name: *Stopped*, *Filling the buffer*, *Playing*, *Paused*, *Start scheduled*, *Skipping*, *Ending the track* or *Error*.
+- *waiting for a free stream* means that all of the server's processing chains are in use. The track starts when one becomes free. To change how many can run, use **Concurrent processing chains** in [Settings](settings.md#processing).
+- During playback, a waveform shows the part of the track played so far, with the left channel above the line and the right channel below.
+- **Source** is the format received from the music server. **Output** is the format LuxDSP sends to the player. A bit-perfect output is marked **Bit-perfect**.
 
-The three icons at the end of the title row are the actions of the card:
+The three icons at the end of the title row are:
 
-- **Path** opens the [signal path](signal-path.md) of the track in progress.
-- **Output** opens the [output configuration](output.md) of the player.
+- **Path** opens the [signal path](signal-path.md) for the current track.
+- **Output** opens the player's [output settings](output.md).
 - **Information** opens the [player information](#player-information).
 
-A LuxPlayer waiting for its device shows its state on the card, with the action that opens its [Output](output.md):
+If a LuxPlayer needs attention before it can play, its card shows one of these states:
 
-- *To activate*: a new player, connected and without a device. **Activate** opens the dialog where you activate it.
-- *To configure · device not found*: the saved device is missing, for example a DAC switched off. The player comes back on its own when the device returns; see [Device not found](output.md#device-not-found).
-- *To configure* with the reason, for example *To configure · the volume control is missing*: the player refused the saved configuration as it started. **Open Output** opens the dialog where you change it. With *the device cannot be read*, the player comes back on its own when the device is free.
+- *To activate*: the player is new and has no device. Click **Activate** to set it up.
+- *To configure · device not found*: the saved device is missing, for example because the DAC is off. The player returns automatically when the device is available again. See [Device not found](output.md#device-not-found).
+- *To configure* with another reason, such as *To configure · the volume control is missing*: the player rejected its saved settings when it started. Click **Open Output** to change them. If the reason is *the device cannot be read*, the player returns automatically when the device is free.
 
-These players stay out of the music server, and **Path** and **DSP profile** stay off until the player is active.
+Until the player is active, it does not appear in the music server, and **Path** and **DSP profile** are unavailable.
 
-While the page has lost its connection to the server, the state reads "—" and the controls stay locked until the connection returns.
+If the page loses its connection to the server, the state shows "—" and the controls are locked until it reconnects.
 
 ## Assign a DSP profile
 
-Choose a profile in **DSP profile** to apply it to the player, or **No profile** to remove it. The list holds the profiles saved on the [Profiles](profiles.md) page. With bit-perfect on, the field is locked: a bit-perfect output carries the source unchanged, so it takes no profile.
+In **DSP profile**, choose one of the profiles saved on the [Profiles](profiles.md) page, or **No profile** to remove the current one. The field is locked when the output is bit-perfect.
 
-The card also shows where the profile stands:
+The card shows the status of the profile:
 
-- *Applied*: the chain that plays carries the current version of the profile.
-- *Applying*: the player is busy with a track and LuxDSP replaces the chain of that track with one built on the new version. The state turns to *Applied* once the new chain plays.
-- *From the next track*: the player is stopped; the profile takes effect with the next track it plays.
+- *Applied*: the current version of the profile is in use.
+- *Applying*: LuxDSP is applying the profile to the current track.
+- *From the next track*: the player is stopped. The profile applies when the next track plays.
 
-Saving a profile in the editor creates a new version of it, so every player that uses the profile goes through the same states again.
+When you save changes to a profile, they apply to every player that uses it, and the status updates in the same way.
 
-An assignment that the output of the player cannot play fails with **Profile not assigned** and the reason, for example an FIR impulse without a variant at the rate the output works at. The reasons and what to do about them are in [Troubleshooting](troubleshooting.md).
+If the profile does not work with the player's output, **Profile not assigned** appears with the reason. For example, an FIR impulse may have no variant for the output's working rate. See [Troubleshooting](troubleshooting.md).
 
 ## Messages on the card
 
-A card lists what keeps the player from playing, the most important first; the first message about the output configuration has **Open Output**, which opens the dialog where you fix it. What to do for each message is in [Troubleshooting](troubleshooting.md).
+If something prevents the player from playing, the card shows a message, with the most important one first. If the problem is in the output settings, click **Open Output** to fix it. [Troubleshooting](troubleshooting.md) explains each message.
 
 ## Player information
 
-**Information** opens the data the player reports about itself and its device, updated live. **Open the log** closes the dialog and opens [Diagnostics](diagnostics.md#player-log) on the log of this player.
+**Information** shows live details about the player and its device. Click **Open the log** to see the player's log in [Diagnostics](diagnostics.md#player-log).
 
 ![The Information dialog of a player](../assets/screenshots/luxdsp-player-information.png)
 
-- **Player**: name, identifier, version, operating system, host name, the addresses of its control and audio connections, whether it is connected to the music server and its **Uptime**.
-- **Device**: the output backend and the device the player opened. **Read error** reports the error the player met while reading the capabilities of the device.
-- **Device formats** and **Player accepts**: the first section is what the device takes; the second is what the player offers to LuxDSP once the settings of its device apply. The output choices of LuxDSP come from **Player accepts**. When the device takes DSD and the player offers none, the row of **Native DSD** or **DoP** gives the cause, to fix in the [DSD](output.md#dsd) and [Volume](output.md#volume) fields of **Output**: DSD takes no software attenuation.
-- **Start options**: the device settings the player applies, among them **DSD output**, **Rates**, **Access**, **Volume** and **Follows the music server volume**. The last one reads *One way · music server control off* while LuxDSP runs without the control of the music server: the player follows the music server volume and its own changes stay on the device.
-- **Buffers**: the buffer of the player, the buffer and period of the device as asked and as applied, the largest audio block, the units held in the buffer and the delay of the device.
-- **Current output**: present while a track plays. It shows the format opened on the device, whether the operating system resamples it (**System resampling**), the access and the volume control in use.
+- **Player**: the name, identifier, version, operating system, host name, control and audio addresses, music server connection and **Uptime**.
+- **Device**: the output backend and the device in use. **Read error** shows any error that occurred while reading the device's capabilities.
+- **Device formats** and **Player accepts**: the formats the device supports, and the formats available to LuxDSP with the current device settings. The options in **Output** come from **Player accepts**. If the device supports DSD but the player does not offer it, the **Native DSD** or **DoP** row shows why. To fix it, change [DSD](output.md#dsd) or [Volume](output.md#volume) in **Output**. DSD does not work with software volume.
+- **Start options**: the device settings in use, including **DSD output**, **Rates**, **Access**, **Volume** and **Follows the music server volume**. If that last setting shows *One way · music server control off*, LuxDSP is not set up to control the music server. The player follows the server's volume, but volume changes made on the device are not sent back.
+- **Buffers**: the player buffer, the requested and actual device buffer and period, the largest audio block, the units in the buffer and the device delay.
+- **Current output**: during playback, the format opened on the device, whether the operating system resamples it (**System resampling**), the access mode and the volume control in use.
 
 ## Players not connected
 
-**Players not connected** lists the players LuxDSP has registered that are offline, each with the profile assigned to it, or with its state while it waits for a device. **Output** on the row of a LuxPlayer shows its saved configuration read-only.
+**Players not connected** lists the known players that are offline, with their assigned profile or, if they are waiting for a device, their state. For a LuxPlayer, click **Output** to view its saved settings.
 
-To remove one, choose **Delete** at the end of its row and confirm. The player is removed with its name, its assigned profile and its output configuration; a LuxPlayer that connects again shows as *To activate*, and LuxDroid as a new player. A connected player cannot be deleted.
+To delete a player, click **Delete** at the end of its row and confirm. This deletes its name, assigned profile and output settings. If it connects again, a LuxPlayer appears as *To activate* and LuxDroid as a new player. You cannot delete a connected player.
 
 ## Recently rejected players
 
-A player that speaks a different version of the Lux protocol is refused at connection. **Recently rejected players** lists these players so you know what to update. Each row shows the name of the player, or its identifier, and the line "Version … · protocol …, LuxDSP protocol …": the version of the player program, its protocol version (*none* when it sends none) and the protocol version of LuxDSP. The last item says what to update:
+LuxDSP rejects players that use a different version of the Lux protocol. **Recently rejected players** shows what you need to update. Each row has the player's name or identifier, followed by "Version … · protocol …, LuxDSP protocol …": the player's program version, its protocol version (*none* if it did not send one) and the LuxDSP protocol version. The last item is one of these:
 
-- **Update LuxPlayer**: a computer player speaks an older protocol, or sends no version.
-- **Update LuxDroid**: an Android phone speaks an older protocol, or sends no version.
-- **Update LuxDSP**: the player speaks a newer protocol than the server.
+- **Update LuxPlayer**: a player on a computer uses an older protocol or did not send a version.
+- **Update LuxDroid**: an Android phone uses an older protocol or did not send a version.
+- **Update LuxDSP**: the player uses a newer protocol than the server.
 
-A player leaves the list when it connects with the protocol version of the server. A new refusal of the same player replaces its earlier row, and the list keeps the 32 most recent players. The list lives in the memory of the server, so a restart of LuxDSP empties it. The player receives the reason of the refusal, and the server log records it.
+A player disappears from the list when it connects with the right version. The list shows the 32 most recent players and is cleared when LuxDSP restarts. The server log also records each rejection.

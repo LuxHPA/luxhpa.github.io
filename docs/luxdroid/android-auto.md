@@ -1,47 +1,59 @@
 # Android Auto
 
-LuxDroid appears in Android Auto as a music app: the screen of the car browses the music server, searches it, also by voice, and controls the playback. The music plays on the player of the phone, and Android sends it to the car.
+LuxDroid appears in Android Auto as a music app. From the car screen, you can browse your music server, search it by typing or by voice, and control playback. The phone player plays the music, and Android sends it to the car.
 
 ## Requirements
 
-- **Remote access to LuxDSP.** In the car the phone is on the mobile network, so the address in [Settings → Source](settings.md#source) is the one of the reverse proxy, and LuxDroid is signed in. See [Remote access](../luxdsp/remote-access.md).
-- **Unknown sources in Android Auto.** LuxDroid does not come from the Play Store, and Android Auto shows such an app only with **Unknown sources** on.
-- **Opus, recommended.** On the mobile network, choose **Opus** in the [Output](../luxdsp/output.md#opus) dialog of the player of the phone.
+- **Remote access to LuxDSP.** In the car, the phone uses the mobile network. The address in [Settings → Source](settings.md#source) must be the address of the reverse proxy, and you must be signed in. See [Remote access](../luxdsp/remote-access.md).
+- **Unknown sources in Android Auto.** LuxDroid is not on the Play Store, and Android Auto shows such apps only if **Unknown sources** is on.
+- **Opus (recommended).** For the mobile network, choose **Opus** in the phone player's [Output](../luxdsp/output.md#opus) dialog in LuxDSP.
 
 ## Allow LuxDroid in Android Auto
 
-Once, on the phone:
+You only need to do this once, on the phone:
 
-1. Open the settings of Android Auto: in the Android settings, the app **Android Auto**, then **Additional settings in the app**. The path changes with the phone; searching "Android Auto" in the Android settings finds it.
+1. In the Android settings, open the **Android Auto** app, then **Additional settings in the app**. The path varies by phone; if you cannot find it, search the Android settings for "Android Auto".
 2. In the **About** section near the bottom, tap **Version**.
-3. Tap **Version and permission info** 10 times, then **OK** on **Allow development settings?**.
+3. Tap **Version and permission info** 10 times, then tap **OK** on **Allow development settings?**.
 4. In the overflow menu at the top right, open the developer settings and turn on **Unknown sources**.
 
-LuxDroid then appears among the apps of Android Auto.
+LuxDroid now appears among the Android Auto apps.
 
 ## In the car
 
-The car shows the library in four tabs:
+The library has four tabs:
 
 | Tab | Content |
 |---|---|
-| **Home** | The albums of **Recently played** and of **Recently added**, in two groups, as many as on the Home of the app |
-| **Library** | **Artists**, **Albums** and **Genres**; with the control of the music server set in LuxDSP, also **Tracks** and **Playlists**. An artist and a genre open their albums, an album and a playlist their tracks. |
-| **Favorites** | The favorites of the music server |
-| **Services and Radio** | The services of the music server, then **Radio** |
+| **Home** | The albums in **Recently played** and **Recently added**, as on the app's Home tab |
+| **Library** | **Artists**, **Albums** and **Genres**. If music server control is set up in LuxDSP, also **Tracks** and **Playlists**. |
+| **Favorites** | Your favorites on the music server |
+| **Services and Radio** | The music server's streaming services, followed by **Radio** |
 
-- Albums and playlists show as a grid. An album or a playlist opens its tracks, and the album or the playlist plays from the track chosen; a track of **Tracks** plays alone.
-- **Artists**, **Albums** and **Genres** go whole up to 400 items, with the A–Z bar of Android Auto. A longer list opens first on its initial letters, and each letter on its items. For **Artists** and **Albums** this needs a music server that tells LuxDSP where each letter starts; without that, the list shows its first 400 items.
-- Any other list, such as the tracks of the library or a large folder of a service, shows its first 400 items at most, and a list the car receives holds as many items as fit in one transfer to the car, about 384 KB: some 400 to 500 albums.
-- **Favorites**, **Services and Radio** and the search stay empty until the music server lists the player of the phone.
-- The search of the car looks in the library and in the services, and shows the matches in the groups **Artists**, **Albums**, **Tracks** and **Playlists**, as the search of the app.
-- A voice request plays the first match of what the car understood: a track, an album or an artist. When the car understood none of them, it plays the first match of the search. A request with nothing to search, such as "play music", goes on with the queue.
-- The playback controls are play, pause, next, previous, seek within the track and the queue, as the music server offers them, plus **Shuffle**, **Repeat** and, for a track that can be one, **Favorite**. Stop pauses.
+**Favorites**, **Services and Radio** and search are empty until the phone player appears on the music server.
 
-The player of the phone starts on the first command of the car, as play, an item of the lists or a search, also when it was turned off in [Settings → Phone player](settings.md#phone-player), and plays once the music server lists it. In the car the app controls the phone also when a [Controlled player](settings.md#controlled-player) is chosen.
+### Browse and play
+
+- Open an artist or genre to see its albums. Open an album or playlist to see its tracks.
+- If you choose a track in an album or playlist, playback continues from that track. If you choose one in **Tracks**, only that track plays.
+- The controls are play, pause, next, previous, seek and the queue, depending on what the music server supports. You can also use **Shuffle**, **Repeat** and, for tracks that support it, **Favorite**. Stop pauses the music.
+
+The phone player starts when you press play, choose an item or search in the car, even if you turned it off in [Settings → Phone player](settings.md#phone-player). Music plays as soon as the player appears on the music server. In the car, LuxDroid always controls the phone, even if you chose a [Controlled player](settings.md#controlled-player).
+
+### Long lists
+
+- **Artists**, **Albums** and **Genres** show up to 400 items in full, with the Android Auto A–Z bar. Longer lists open on the initial letters; choose a letter to see its items. If the music server does not provide the letters for **Artists** or **Albums**, only the first 400 items appear.
+- Other lists, such as **Tracks** or a large folder in a streaming service, show only the first 400 items.
+- Android Auto also limits how much data a single list can contain. For albums, the limit is about 400 to 500.
+
+### Search and voice
+
+- Search covers your library and streaming services. The results are grouped into **Artists**, **Albums**, **Tracks** and **Playlists**.
+- A voice request plays the first match for the track, album or artist that the car recognized. If it recognized none of these, the first search result plays.
+- A request without a name, such as "play music", resumes the queue.
 
 ## Output
 
-While the phone is connected to the car, the player plays on the output of Android with the **AudioTrack** driver, through the mixer of Android, which sends it to the car. When the phone disconnects, the player goes back to the output and driver of [Settings → Output](settings.md#output), which stays as it was saved. A player that is off stays off in both cases.
+While the phone is connected to the car, the player uses the Android output with the **AudioTrack** driver, which plays through the Android mixer. When you disconnect the phone, the player returns to the output and driver selected in [Settings → Output](settings.md#output).
 
-The level is the media volume of Android, as on [the output of Android](settings.md#on-the-output-of-android).
+The Android media volume sets the level, as described in [On the Android output](settings.md#on-the-android-output).

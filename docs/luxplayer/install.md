@@ -1,6 +1,6 @@
 # Install and first run
 
-LuxPlayer is a command-line program: it connects to LuxDSP and plays on one output device, which you choose in LuxDSP. It runs on Linux, macOS, FreeBSD and Windows; one LuxPlayer runs for each DAC.
+LuxPlayer is a command-line program that connects to LuxDSP and plays on an audio device you choose in LuxDSP. It runs on Linux, macOS, FreeBSD and Windows. To use more than one DAC, run one LuxPlayer for each.
 
 ## Install
 
@@ -16,7 +16,9 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
     sudo dnf install ./luxplayer-x86_64.rpm    # Fedora
     ```
 
-    The package installs the player in `/opt/luxplayer` with the command `luxplayer` in `/usr/bin`, the man page (`man luxplayer`), the manual in `/usr/share/doc/luxplayer`, and the systemd service described in [Start at boot](start-at-boot.md#linux-systemd). It creates the system user `luxplayer` in the group `audio`, then enables and starts the service: the player looks for LuxDSP on the network at once.
+    The `luxplayer` service starts right away and at every boot, and looks for LuxDSP on your network. To set its options, see [Start at boot](start-at-boot.md#linux-systemd).
+
+    The program is in `/opt/luxplayer`, and the manual is in `/usr/share/doc/luxplayer`. You can also run `man luxplayer`. The service runs as the system user `luxplayer`, in the `audio` group.
 
 === "macOS"
 
@@ -28,7 +30,9 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
     brew install luxplayer
     ```
 
-    Homebrew installs the command `luxplayer`, the man page (`man luxplayer`) and the manual, `$(brew --prefix)/share/doc/luxplayer/luxplayer.pdf`, and the service described in [Start at boot](start-at-boot.md#macos-launchd). `brew upgrade luxplayer` installs a new release; `brew uninstall luxplayer` removes it.
+    To start LuxPlayer automatically, see [Start at boot](start-at-boot.md#macos-launchd). `brew upgrade luxplayer` updates it, and `brew uninstall luxplayer` removes it.
+
+    To read the manual, run `man luxplayer` or open `$(brew --prefix)/share/doc/luxplayer/luxplayer.pdf`.
 
     #### With the archive
 
@@ -37,9 +41,7 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
     | Apple Silicon | [`luxplayer-macos-arm64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz) |
     | Intel | [`luxplayer-macos-x64.tar.gz`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-x64.tar.gz) |
 
-    Download the archive in Terminal, which keeps it free of the quarantine macOS gives to downloads of the browser, and unpack it in `/usr/local`, where the service file it carries expects it:
-
-    On an Intel Mac the archive is `luxplayer-macos-x64.tar.gz`, in the download and in the unpacking:
+    Download the archive in Terminal and extract it to `/usr/local`. On an Intel Mac, replace the file name with `luxplayer-macos-x64.tar.gz` in both commands:
 
     ```sh
     curl -LO https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-macos-arm64.tar.gz
@@ -48,22 +50,24 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
     sudo cp /usr/local/luxplayer/doc/luxplayer.1 /usr/local/share/man/man1/
     ```
 
-    An archive downloaded with the browser runs after removing that quarantine: `sudo xattr -dr com.apple.quarantine /usr/local/luxplayer`.
+    If you downloaded the archive with a browser, macOS blocks the player. To unblock it, run `sudo xattr -dr com.apple.quarantine /usr/local/luxplayer`.
 
     The player is `/usr/local/luxplayer/luxplayer`.
 
 === "FreeBSD"
 
-    [`luxplayer-freebsd-x64.pkg`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg) is for FreeBSD 15 on x86_64. `pkg` also installs the libraries LuxPlayer needs:
+    The package [`luxplayer-freebsd-x64.pkg`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg) is for FreeBSD 15 on x86_64:
 
     ```sh
     fetch https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-freebsd-x64.pkg
     pkg install ./luxplayer-freebsd-x64.pkg
     ```
 
-    The package installs the player and its libraries in `/usr/local/luxplayer`, the command `luxplayer` in `/usr/local/bin`, the rc.d script `luxplayer` in `/usr/local/etc/rc.d`, the man page (`man luxplayer`) in `/usr/local/share/man/man1`, and the manual and the licenses in `/usr/local/share/doc/luxplayer`. It creates the user `luxplayer`, which runs the service described in [Start at boot](start-at-boot.md#freebsd-rcd), and the folder `/var/db/luxplayer` of the player ID.
+    To start LuxPlayer automatically, see [Start at boot](start-at-boot.md#freebsd-rcd).
 
-    To update, install the new package the same way, then `service luxplayer restart`. To remove it, `pkg delete luxplayer`: it stops the service and keeps the user `luxplayer` and `/var/db/luxplayer`, so a new installation is the same player.
+    The program is in `/usr/local/luxplayer`, and the manual and the licenses are in `/usr/local/share/doc/luxplayer`. You can also run `man luxplayer`.
+
+    To update, install the new package the same way, then run `service luxplayer restart`. To remove it, use `pkg delete luxplayer`. This keeps the user `luxplayer` and the folder `/var/db/luxplayer`, which contains the [player ID](other-options.md#player-id). If you install LuxPlayer again, LuxDSP recognizes it as the same player.
 
 === "Windows"
 
@@ -72,34 +76,38 @@ LuxPlayer is a command-line program: it connects to LuxDSP and plays on one outp
     | x64 | [`luxplayer-windows-x64.zip`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-x64.zip) |
     | ARM64 | [`luxplayer-windows-arm64.zip`](https://github.com/LuxHPA/luxplayer/releases/latest/download/luxplayer-windows-arm64.zip) |
 
-    The archive holds a folder `luxplayer` with `luxplayer.exe`, its output library `luxoutput.dll`, and the manual and the licenses in `doc\`. Unpack it in a folder of your choice and run the player from PowerShell or the Command Prompt in that folder. The Windows build plays on WASAPI and ASIO.
+    Extract the archive to a folder of your choice. Open PowerShell or the Command Prompt in the `luxplayer` folder and run the player from there. It plays through WASAPI and ASIO.
 
-    On Windows LuxPlayer runs from the command line, in the window that starts it.
-
-The archives of macOS and Windows also hold the manual, `doc/luxplayer.pdf`, and the licenses.
+The macOS and Windows archives also include the manual, `doc/luxplayer.pdf`, and the licenses.
 
 ## First run
+
+On Linux, the service is already running: go to [Activate the player in LuxDSP](#activate-the-player-in-luxdsp). On the other systems, start the player:
 
 ```sh
 luxplayer
 ```
 
-From the archives, the command is the path of the player, such as `/usr/local/luxplayer/luxplayer` on macOS or `.\luxplayer.exe` on Windows. The player looks for LuxDSP on the home network and connects to it; with several LuxDSP servers on the network, or one the search does not reach, `-w` gives its address:
+If you installed LuxPlayer from an archive, use the path of the player, such as `/usr/local/luxplayer/luxplayer` on macOS or `.\luxplayer.exe` on Windows.
+
+LuxPlayer finds LuxDSP on your home network and connects to it. If it does not find LuxDSP, or if there is more than one on the network, use `-w` to enter the address:
 
 ```sh
 luxplayer -w 192.168.1.10
 ```
 
-At its first start the player creates its ID, which it keeps on disk: LuxDSP knows the player by it. See [Options and behavior](other-options.md#player-id).
+The first time it starts, LuxPlayer creates a [player ID](other-options.md#player-id), which LuxDSP uses to recognize it.
+
+LuxPlayer runs until you press Ctrl+C. If LuxDSP restarts, LuxPlayer reconnects automatically.
 
 ## Activate the player in LuxDSP
 
-The new player appears in [Players](../luxdsp/players.md) of the admin as *To activate*, under the host name of its computer. It opens no device until you activate it:
+In LuxDSP, the new player appears in [Players](../luxdsp/players.md) under the host name of its computer, marked *To activate*. You must activate it before it can play:
 
 1. Click **Activate** on its card.
-2. In the **Device** section, give the player a **Name** and choose the **Device**, then the volume, DSD and rates the device offers (see [Output](../luxdsp/output.md#device)).
+2. In the **Device** section, enter a **Name** and choose the **Device**. Then set the volume, DSD and sample rates the device supports (see [Output](../luxdsp/output.md#device)).
 3. Click **Activate**.
 
-The player opens the device and appears in the music server under the name you gave, and the **Conversion** section of the [Output](../luxdsp/output.md) dialog turns on. LuxDSP keeps the configuration and sends it to the player at every connection, so the player starts on the same device after a restart.
+The player appears in your music server under the name you entered, and the **Conversion** section of the [Output](../luxdsp/output.md) dialog becomes available. LuxDSP saves these settings and applies them every time the player connects.
 
-The player runs until Ctrl+C, and reconnects on its own when LuxDSP restarts. To start it with the computer, see [Start at boot](start-at-boot.md).
+To start LuxPlayer with the computer, see [Start at boot](start-at-boot.md).

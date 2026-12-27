@@ -1,31 +1,38 @@
 # Notification and remote controls
 
-While the player of the phone is on, LuxDroid keeps it running in the background, also with the screen off, and shows a notification of the **Playback** channel. The notification and the media controls of Android, of headphones and of Bluetooth devices control the music server through LuxDSP, as the player of the app does.
+While the phone player is on, LuxDroid runs in the background, even with the screen off, and shows a notification in the **Playback** channel. You can control the music from this notification, from the Android media controls, and from headphones and Bluetooth devices.
 
 ## The notification
 
-With the player connected to LuxDSP, the notification shows the track in play: the title, the artist and the album, the cover, and the name of the player. It carries the buttons the music server takes at that moment: **Previous**, **Pause** or **Play**, **Next**. It also shows on the lock screen. A tap on the notification opens LuxDroid.
+When the player is connected to LuxDSP, the notification shows the current track, artist, album and cover, and the name of the player. It has **Previous**, **Pause** or **Play**, and **Next** buttons, depending on what the music server allows at that moment. It also appears on the lock screen. Tap it to open LuxDroid.
 
-Without the track from LuxDSP, the notification has no buttons: it shows the name of the player and its output with its driver once the player runs, and **LuxDroid** with **Playing** while the player waits to start, as for its output, the access to the DAC or LuxDSP.
+If LuxDSP provides no track information, the notification has no buttons:
 
-The notification stays while the player is on. It goes away when you turn off **Phone player** in [Settings](settings.md#phone-player), when you close the app with [Settings → Exit](settings.md#exit), and when you remove the app from the recent apps with **Stop when removed from recents** on, in [Settings → Behavior](settings.md#behavior).
+- If the player is running, it shows the name of the player, its output and its driver.
+- If the player is waiting to start, for example for its output, for access to the DAC or for LuxDSP, it shows **LuxDroid** and **Playing**.
 
-While the player is on, LuxDroid keeps the processor and the Wi-Fi awake, so that the stream from LuxDSP keeps flowing with the screen off.
+The notification disappears when you do one of the following:
+
+- Turn off **Phone player** in [Settings](settings.md#phone-player).
+- Close the app with [Settings → Exit](settings.md#exit).
+- Remove the app from the recent apps, if **Stop when removed from recents** is on in [Settings → Behavior](settings.md#behavior).
+
+While the player is on, LuxDroid keeps the processor and Wi-Fi awake so that playback continues with the screen off.
 
 ## Headphones and Bluetooth
 
-The play, pause, next and previous buttons of wired headphones, of Bluetooth headphones and speakers, and of the media controls of Android reach the music server: they play, pause and move in the queue of the player of the phone. Play also takes back a USB DAC that LuxDroid gave to Android, as set in [Settings → Behavior](settings.md#behavior).
+The play, pause, next and previous buttons on wired headphones, Bluetooth headphones and speakers, and in the Android media controls, control the phone player's queue on the music server. If LuxDroid has released a USB DAC to Android, as set in [Settings → Behavior](settings.md#behavior), pressing play also takes the DAC back.
 
 ## Volume keys
 
-The volume keys act on the output the player plays on:
+What the volume keys do depends on the output and driver:
 
-- On a driver of Android they move the media volume of Android, as for any app.
-- On the LuxDroid USB driver they move the steps of the player, as do the volume buttons of the DAC. With LuxDroid on the screen they reach the player also while the music is paused; with the screen off they reach it while the music plays, through **Play silence on Android audio** and, on the phones that need it, **Android 12+ volume fix**.
-- On a DAC with a fixed volume Android shows a fixed volume, and the keys leave it as it is.
+- **Android drivers**: the keys change the Android media volume.
+- **LuxDroid USB driver**: the keys, and the volume buttons on the DAC, change the player volume in steps. While LuxDroid is on the screen, the keys work even if the music is paused. While the screen is off, they work only during playback. This requires **Play silence on Android audio** and, on some phones, **Android 12+ volume fix**.
+- **DAC with a fixed volume**: the keys have no effect, and Android shows a fixed volume.
 
-The steps, the scale and the alignment with the music server are in [Settings → Volume](settings.md#volume).
+To set the steps, the volume range and the alignment with the music server, go to [Settings → Volume](settings.md#volume).
 
 ## Calls and other apps
 
-A call, or another app that starts playing, takes the audio of the phone. What happens to the music server then, and whether the USB DAC goes back to Android meanwhile, is set in [Settings → Behavior](settings.md#behavior): by default a call pauses the music server and resumes it when the call ends, and another app pauses it.
+By default, a call pauses the music server, and the music resumes when the call ends. If another app starts playing, the music server pauses and does not resume automatically. To change this, or to release the USB DAC to Android in these cases, go to [Settings → Behavior](settings.md#behavior).

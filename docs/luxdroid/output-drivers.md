@@ -1,83 +1,108 @@
 # Output drivers
 
-A driver is the way the player hands its audio to the hardware. LuxDroid has ten: nine reach the device through Android, one drives a USB DAC by itself. You choose the output and the driver in [Settings → Output](settings.md#output); **Automatic** picks them for you.
+A driver determines how the player sends audio to the hardware. LuxDroid has ten drivers: nine play through Android, and one controls a USB DAC directly. Choose the output and driver in [Settings → Output](settings.md#output), or choose **Automatic** to let LuxDroid select them.
 
 ## Where the drivers appear
 
-The **Driver** field lists the drivers of the output chosen, the most direct first. A driver appears only where it can play.
+The **Driver** field lists the drivers available for the selected output, starting with the most direct.
 
-- **Android · device** carries the nine drivers of Android, those the device where Android plays media can use. They follow Android: when media moves to another device, the player moves with it.
-- Each USB DAC is an output of its own, with the **LuxDroid USB driver**. A DAC that Android also uses as a media device appears in both places.
+- **Android · device** offers the Android drivers supported by the device on which Android is currently playing media. If Android switches to another device, the player switches too.
+- Each USB DAC is listed as a separate output that uses the **LuxDroid USB driver**. If Android also uses the DAC as a media device, the DAC appears in both places.
 
-Devices that carry calls, as the earpiece and Bluetooth for calls, are never listed. To read why a driver is missing on your phone, export the [dump](settings.md#dump): it lists every driver of each output, available or not, with the reason.
+Devices used for calls, such as the earpiece and Bluetooth call audio, are not listed. To find out why a driver is missing on your phone, export the [dump](settings.md#dump). It lists every driver for each output and the reason any of them is unavailable.
 
 ## Choosing a driver
 
-Take the most direct driver that plays, and check it with the [play test](settings.md#play-test): its verdict tells how close to the DAC the samples got. The best verdict each driver can reach:
+Choose the most direct driver that works, then check it with the [play test](settings.md#play-test). The verdict shows how directly the audio reaches the DAC. These are the best verdicts each driver can achieve:
 
-- **LuxDroid USB driver**: *bit-perfect guaranteed*. Lower when the volume is **Software**, when controls of the DAC that change the signal are not neutral, or when the DAC does not read back the rate it was set to.
-- **AudioTrack bit-perfect (Android)**: *bit-perfect by Android*, when the track matches the rate, format and channels of the bit-perfect mixer of Android.
-- **Built-in DAC**, **Direct: track offload**, **Direct: HW A/V sync**: *direct to HAL*. The audio hardware layer of the phone, or a DSP behind it, may still change the samples; the track goes through the mixer when the audio policy gives it no direct output.
-- **Direct: OpenSL ES track offload**: *direct to HAL* only up to Android 8.1, where the audio routes of the phone can be read; later nothing proves the path.
-- **AAudio exclusive (MMAP)**: *direct to HAL* from Android 14, which reports the hardware rate, when the hardware runs at the rate of the source and the media volume of Android is at its maximum, which only the volume keys reach. Otherwise AAudio converts the rate or scales the samples.
-- **AAudio shared**, **AudioTrack**, **OpenSL ES**: *mixed/resampled possible*. The mixer of Android mixes in the other sounds of the phone and converts to its own rate.
+- **LuxDroid USB driver**: *bit-perfect guaranteed*. The verdict is lower if the volume control is **Software**, if DAC controls that alter the signal are not neutral, or if the DAC does not confirm the sample rate it was set to.
+- **AudioTrack bit-perfect (Android)**: *bit-perfect by Android*, if the track matches the rate, format and channels of the Android bit-perfect mixer.
+- **Built-in DAC**, **Direct: track offload**, **Direct: HW A/V sync**: *direct to HAL*. The phone's audio hardware layer, or a DSP behind it, may still alter the samples. If the phone's audio policy provides no direct output for the track, the track goes through the mixer.
+- **Direct: OpenSL ES track offload**: *direct to HAL*, only up to Android 8.1. Later versions do not let apps read the phone's audio routes, so the play test cannot verify the path.
+- **AAudio exclusive (MMAP)**: *direct to HAL*, on Android 14 and later. The hardware must run at the sample rate of the source, and the Android media volume must be at maximum, which you can only reach with the volume keys. Otherwise, AAudio converts the sample rate or scales the samples.
+- **AAudio shared**, **AudioTrack**, **OpenSL ES**: *mixed/resampled possible*. The Android mixer adds other sounds from the phone and converts the audio to its own sample rate.
 
-The mixer drivers play wherever Android plays, Bluetooth included; use them when no more direct driver plays on the device.
+The last three drivers work wherever Android plays audio, including Bluetooth. Use them when no more direct driver works on the device.
 
-## The drivers of Android
+## Android drivers
 
-They appear in this order under **Android · device**.
+These drivers appear under **Android · device**, in this order. Each one plays the formats listed here that the device also supports, at the sample rates the device reports. Android can still refuse a format when playback starts. Run the [play test](settings.md#play-test) to see what Android granted.
 
 ### Built-in DAC: native AudioTrack (private API)
 
-Plays the built-in DAC of the phone through a private interface of Android, with the output flags, the format and the buffer of [Settings → Built-in DAC](settings.md#built-in-dac). It appears on the wired headset, headphone and line outputs, on 64-bit ARM phones whose Android has that interface; the output is then named **Phone, built-in Hi-Fi DAC**. It plays one PCM format, the one of **Audio format**, at the rates of the model.
+Plays on the phone's built-in DAC through a private Android interface, using the flags, format and buffer set in [Settings → Built-in DAC](settings.md#built-in-dac).
+
+- **Available on**: wired headset, headphone and line outputs, on 64-bit ARM phones whose version of Android has this interface. The output is then named **Phone, built-in Hi-Fi DAC**.
+- **Formats**: one PCM format, set in **Audio format**, at the sample rates the model supports.
 
 ### AudioTrack bit-perfect (Android)
 
-Plays with the bit-perfect mixer attributes that Android offers for USB devices. It appears from Android 14 on, on USB devices that report bit-perfect mixer attributes. It plays 16-bit, 24-bit, 32-bit and 32-bit float PCM, taking the format of the mixer it finds.
+Uses the bit-perfect mixer settings that Android provides for USB devices.
+
+- **Available on**: USB devices that report bit-perfect mixer settings, on Android 14 and later.
+- **Formats**: 16-bit, 24-bit, 32-bit and 32-bit float PCM, depending on the mixer format.
 
 ### Direct: track offload
 
-Asks Android for a direct output to the built-in DAC, bypassing the mixer, with a plain media track that the audio policy of the phone promotes to a direct output when it declares one in the exact format of the track. It appears on the wired headset, headphone and line outputs. It plays 16-bit PCM, 24-bit PCM from Android 12, and 32-bit float PCM.
+Requests a direct output to the built-in DAC that bypasses the mixer. The phone's audio policy must provide a direct output in the exact format of the track.
+
+- **Available on**: wired headset, headphone and line outputs.
+- **Formats**: 16-bit and 32-bit float PCM, and 24-bit PCM on Android 12 and later.
 
 ### Direct: HW A/V sync
 
-Asks Android for a direct output with hardware audio/video sync, which Android opens without falling back to the mixer. It appears on the wired headset, headphone and line outputs, unless the readable audio policy of the phone declares no such output. It plays 16-bit PCM, 24-bit PCM from Android 12, and 32-bit float PCM.
+Requests a direct output with hardware audio/video sync. Android opens this output without falling back to the mixer.
+
+- **Available on**: wired headset, headphone and line outputs, unless the phone's audio policy can be read and declares no such output.
+- **Formats**: 16-bit and 32-bit float PCM, and 24-bit PCM on Android 12 and later.
 
 ### Direct: OpenSL ES track offload
 
-The track offload through OpenSL ES, which also submits 24-bit PCM before Android 12. It appears on the wired headset, headphone and line outputs where OpenSL ES is available. It plays 16-bit and 24-bit PCM.
+Requests track offload through OpenSL ES, which also supports 24-bit PCM on versions earlier than Android 12.
+
+- **Available on**: wired headset, headphone and line outputs, if the phone supports OpenSL ES.
+- **Formats**: 16-bit and 24-bit PCM.
 
 ### AAudio exclusive (MMAP)
 
-An AAudio stream in exclusive mode, which takes the output for itself when Android grants it. It appears from Android 8.0 on; on Android 8.0 only when a test stream works. It plays 16-bit and 32-bit float PCM, and 24-bit and 32-bit PCM from Android 12.
+Uses AAudio in exclusive mode, which gives LuxDroid sole use of the output if Android allows it.
+
+- **Available on**: Android 8.0 and later. On Android 8.0, it appears only if a test stream works.
+- **Formats**: 16-bit and 32-bit float PCM, and 24-bit and 32-bit PCM on Android 12 and later.
 
 ### AAudio shared
 
-An AAudio stream in shared mode, mixed with the other apps by Android. It appears where **AAudio exclusive (MMAP)** does, and plays the same formats.
+Uses AAudio in shared mode, in which Android mixes the audio with other apps.
+
+- **Available on**: the same devices as **AAudio exclusive (MMAP)**.
+- **Formats**: the same as **AAudio exclusive (MMAP)**.
 
 ### AudioTrack
 
-The standard media track of Android, through its mixer. It appears on every output of Android and plays the same formats as AAudio.
+Uses the standard Android media track, through the mixer.
+
+- **Available on**: every Android output.
+- **Formats**: the same as AAudio.
 
 ### OpenSL ES
 
-A standard OpenSL ES player, through the mixer of Android. It appears where OpenSL ES is available and plays 16-bit, 24-bit, 32-bit and 32-bit float PCM.
+Uses a standard OpenSL ES player, through the Android mixer.
 
-Each driver plays the formats among these that the device reports, at the rates the device reports; Android can still refuse a format when the stream opens. The [play test](settings.md#play-test) shows what Android granted and how close to the DAC the samples got.
+- **Available on**: phones that support OpenSL ES.
+- **Formats**: 16-bit, 24-bit, 32-bit and 32-bit float PCM.
 
 ## LuxDroid USB driver
 
-The LuxDroid USB driver drives a USB Audio Class DAC directly, without the audio of Android: Android leaves the DAC to LuxDroid while it plays. It appears for every connected USB DAC, and plays the PCM formats and rates the DAC declares, with its hardware volume where it has one. Its streaming options are in [Settings → USB](settings.md#usb).
+The LuxDroid USB driver controls a USB Audio Class DAC directly and bypasses the Android audio system. Other apps cannot use the DAC while LuxDroid is playing on it. The driver is available for every connected USB DAC and supports the PCM formats and sample rates the DAC declares, as well as its hardware volume. To change how it streams audio, go to [Settings → USB](settings.md#usb).
 
-The driver needs the USB access to the DAC: until Android grants it, the driver shows **(access needed)** and the player waits. Tap **Request access**, in **Output** or on the **Phone player** row, and accept. When the app comes on the screen with a DAC that waits for its access, it asks for the access once by itself.
+The driver needs permission to access the DAC. Until you grant it, the driver shows **(access needed)** and the player waits. Tap **Request access**, on the **Output** page or in the **Phone player** row, and accept the request. LuxDroid also asks once automatically when you open the app and a connected DAC needs access.
 
 ## DSD
 
-| Driver | DSD |
+| Driver | DSD support |
 |---|---|
-| LuxDroid USB driver | The DSD the DAC declares: DoP, native DSD, or both. With both, **DSD (LuxDroid USB driver only)** chooses. |
-| Built-in DAC: native AudioTrack (private API) | Native DSD on the players whose built-in DAC takes it, with **Native DSD (built-in DAC)** on, at full scale under the media volume of Android. DoP, in the **24-bit packed** or **32-bit** format of the track, within its rates and up to the DSD rate the model takes, on the players and phones LuxDroid knows to carry it, on some phones only up to Android 9. PCM only on the other phones: LuxDSP converts DSD to PCM. |
+| LuxDroid USB driver | DoP, native DSD or both, as declared by the DAC. If the DAC supports both, choose one in **DSD (LuxDroid USB driver only)**. |
+| Built-in DAC: native AudioTrack (private API) | Depends on the model:<br>**Native DSD**, if the built-in DAC supports it and **Native DSD (built-in DAC)** is on. It plays at full scale, and the Android media volume sets the level.<br>**DoP**, on models that LuxDroid knows support it; on some phones, only up to Android 9. It requires the **24-bit packed** or **32-bit** audio format, and the sample rates and the maximum DSD rate depend on the model.<br>**PCM only** on all other models. LuxDSP converts DSD to PCM. |
 | The other eight | PCM only. |
 
-The player declares to LuxDSP the formats of its driver; the conversions LuxDSP offers for them are in [Output](../luxdsp/output.md) of the LuxDSP guide.
+The player tells LuxDSP which formats its driver supports. For the conversions available in LuxDSP, see [Output](../luxdsp/output.md) in the LuxDSP guide.
