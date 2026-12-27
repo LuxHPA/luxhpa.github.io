@@ -4,12 +4,16 @@
 
 The choice holds for every browser that uses this LuxController.
 
-1. Click **Settings** at the bottom of the navigation.
+1. Click **Settings** at the bottom of the menu.
 2. Under **LuxDSP**, choose **Automatic** to use the one found on the network, or **Address** to enter it.
 3. For **Address**, enter the IP address of LuxDSP on the home network, such as `192.168.1.10`. Change the **Port** only if you changed it in LuxDSP.
 4. Click **Save**.
 
-**LuxDSP** in the navigation opens the administration of the LuxDSP in use.
+**LuxDSP**, above **Settings**, opens the administration of the LuxDSP in use.
+
+## Language and theme
+
+Choose them in **Settings**: they apply at once, to this browser only.
 
 ## Port and other startup settings
 

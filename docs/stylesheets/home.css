@@ -1,4 +1,4 @@
-/* Home page only: loaded by overrides/home.html. The page is one L frame (stem, ribbon into the LuxDSP chip, light
+/* Home page only: loaded by overrides/home.html. The page is one L frame (stem, ribbon into the LuxDSP block, light
    towards the players, foot), drawn by javascripts/home.js on the .lux-frame SVG, inside the centred column of the
    theme (.md-grid). The tokens are in lux.css. */
 
@@ -78,7 +78,7 @@
 .lux-home .licence { margin: 12px 0 0; font-size: 13px; color: var(--t3); }
 .lux-home .licence a { color: var(--t2); border-bottom: 1px solid var(--line); }
 
-/* LuxDSP: the ChipBlock the stem flows into */
+/* LuxDSP: the block the stem flows into */
 .lux-home .dsp { margin-left: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 24px 28px; }
 .lux-home h2 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -.01em; color: var(--t1); }
 .lux-home .say { margin: 10px 0 0; font-size: 15px; line-height: 23px; }
@@ -92,7 +92,7 @@
 .lux-home .shot { margin: 0; align-self: center; border-radius: 14px; overflow: hidden; background: var(--s1); aspect-ratio: 1230 / 860; position: relative; }
 .lux-home .shot img { position: absolute; height: 100%; left: -7.6%; top: 0; width: auto; max-width: none; }
 
-/* Players: the light leaves the chip and fans out to the systems */
+/* Players: the light leaves the block and fans out to the systems */
 .lux-home .grid { display: grid; grid-template-columns: 168px repeat(5, minmax(0, 1fr)) 128px; }
 .lux-home .players { padding-top: 72px; }
 .lux-home .os { padding: 0 12px 0 18px; position: relative; }
