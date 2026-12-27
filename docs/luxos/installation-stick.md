@@ -20,7 +20,7 @@ You need this file only if the PC uses Wi-Fi or a fixed IP address. Otherwise, g
 
 1. Plug the stick back into your computer and open the `LUXOS-NET` drive.
 2. Make a copy of `network.txt.example` and name it `network.txt`.
-3. Open it in a text editor, enter your values and remove the `#` from the lines you use.
+3. Open it in a text editor and enter your values. See [all settings](#all-settings).
 4. Save the file and eject the stick.
 
 On Windows, first turn on **File name extensions** in the **View** menu of File Explorer. Otherwise the file may be saved as `network.txt.txt`.

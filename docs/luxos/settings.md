@@ -50,7 +50,7 @@ To read the logs since the last start, run `sudo journalctl -b`. For a single se
 sudo docker logs --tail 100 lms
 ```
 
-The services are `luxdsp`, `lms`, `roonserver` and `caddy`.
+The services are `luxdsp`, `luxcontroller`, `lms`, `roonserver` and `caddy`.
 
 ## Time zone
 

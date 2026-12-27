@@ -96,7 +96,7 @@ Raise it when a DAC cuts the beginning of the music each time a stream starts. E
 
 ### Idle close
 
-**Seconds idle before the output closes (0: never)**: after that many seconds without playback the player closes the output and frees it for other apps; the next track opens it again. Default **0**: the output stays open while the player is on.
+**Seconds idle before the output closes**: after that many seconds without playback the player closes the output and frees it for other apps; the next track opens it again. Default **0**: the output stays open while the player is on.
 
 ## Volume
 

@@ -1,6 +1,6 @@
 # Player
 
-The player of the phone is always at hand: the foot of the tabs shows the track in progress with its waveform and its chip. A tap on the chip plays or pauses; a tap on the track, or a drag up, opens the player at full screen. Back, the arrow at the top or a drag down close it.
+The player of the phone is always at hand: the foot of the tabs shows the track in progress with its waveform and the play button. A tap on the button plays or pauses; a tap on the track, or a drag up, opens the player at full screen. Back, the arrow at the top or a drag down close it.
 
 ![The player at full screen](../assets/screenshots/luxdroid-player.webp)
 
@@ -12,7 +12,7 @@ At the top stand the album of the track, the heart that adds it to the favorites
 - **Start radio**, which plays music like the track, where the music server offers it;
 - **Auto radio**, which keeps playing similar music once the queue ends.
 
-The wings under the title carry the waveform of the track: the bars of what has played rise up to the cursor, the left channel above the line and the right one below. A tap or a drag on the wings moves the position; the chip at their end plays or pauses.
+The wings under the title carry the waveform of the track: the bars of what has played rise up to the cursor, the left channel above the line and the right one below. A tap or a drag on the wings moves the position; the button at their end plays or pauses.
 
 ## Signal line
 

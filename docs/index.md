@@ -12,7 +12,7 @@ hide:
   <section class="hero">
     <h1 class="title">Lux</h1>
     <p class="tagline">High Precision Audio</p>
-    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> a web controller, and Lux OS, an appliance for PC and Raspberry Pi.</p>
+    <p class="lede">A DSP server for Lyrion Music Server and Roon, bit-perfect players <em>for Windows, macOS, Linux, FreeBSD and Android,</em> a controller, and Lux OS, an appliance for PC and Raspberry Pi.</p>
     <p class="licence">Free software, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a></p>
   </section>
   <section class="dsp" id="dsp">
@@ -71,7 +71,7 @@ hide:
   <section class="panel" id="controller">
     <div class="panel-text">
       <h2>LuxController</h2>
-      <p class="say">The library and the players of LuxDSP in the browser of a computer: search, queue, playlists and playback controls.</p>
+      <p class="say">The library and the players of LuxDSP in the browser, or in an app for Windows and macOS that also plays: search, queue, playlists and playback controls.</p>
       <a class="more first" href="luxcontroller/install/">LuxController guide</a>
     </div>
     <dl class="kv">

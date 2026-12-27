@@ -37,7 +37,7 @@ Click **Open** on the card of LuxDSP, LuxController or LMS. The button appears w
 ## Restart
 
 1. Click **Restart** on the card of the service.
-2. Click **Restart** again to confirm. The music stops.
+2. Click **Restart** again to confirm. The music stops when you restart LuxDSP, LuxPlayer, LMS or Roon Server.
 
 If the service is stopped, **Restart** starts it.
 

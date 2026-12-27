@@ -27,7 +27,6 @@ On Windows and macOS.
 |---|---|
 | The computer is not in **Players** of LuxDSP | Turn on [**Play on this computer**](settings.md#play-on-this-computer) and check that LuxController uses [that LuxDSP](settings.md#choose-luxdsp) |
 | The computer is not among the players of LuxController | [Activate it](../luxdsp/output.md#activate-a-player) in LuxDSP |
-| LuxDSP shows the computer as *To configure* after another program used the DAC | Close that program, then turn **Play on this computer** off and on |
 
 ## The app for Windows and macOS
 

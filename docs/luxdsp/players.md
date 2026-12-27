@@ -23,7 +23,7 @@ A LuxPlayer waiting for its device shows its state on the card, with the action 
 
 - *To activate*: a new player, connected and without a device. **Activate** opens the dialog where you activate it.
 - *To configure · device not found*: the saved device is missing, for example a DAC switched off. The player comes back on its own when the device returns; see [Device not found](output.md#device-not-found).
-- *To configure* with the reason, for example *To configure · the volume control is missing*: the player refused the saved configuration as it started. **Open Output** opens the dialog where you change it.
+- *To configure* with the reason, for example *To configure · the volume control is missing*: the player refused the saved configuration as it started. **Open Output** opens the dialog where you change it. With *the device cannot be read*, the player comes back on its own when the device is free.
 
 These players stay out of the music server, and **Path** and **DSP profile** stay off until the player is active.
 

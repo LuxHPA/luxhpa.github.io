@@ -157,7 +157,7 @@ The player looks for the device every 5 seconds. When the device returns, the pl
 
 A device that disappears while the player plays closes the output; the player stays active, and tries the device again at the next track.
 
-A configuration the player refuses as it starts shows the player as *To configure* with the reason, for example *To configure · the volume control is missing* or *To configure · the player does not have this output* for a build without ASIO. Choose other values and save.
+A configuration the player refuses as it starts shows the player as *To configure* with the reason, for example *To configure · the volume control is missing* or *To configure · the player does not have this output* for a build without ASIO. Choose other values and save. With *To configure · the device cannot be read*, for example while another application holds the device alone, the player tries it again every 5 seconds and comes back on its own.
 
 ## How the conversion works
 
