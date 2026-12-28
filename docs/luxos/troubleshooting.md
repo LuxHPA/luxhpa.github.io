@@ -5,6 +5,7 @@
 | Problem | What to do |
 |---|---|
 | The PC does not boot from the stick | [Boot from the stick](install.md#boot-from-the-stick) |
+| The Raspberry Pi does not start and its green LED flashes seven times | [Update the bootloader](raspberry-pi.md#if-the-green-led-flashes-seven-times) |
 | *network.txt, line …* | [Correct the network file](installation-stick.md#if-the-file-contains-an-error) |
 | A disk is missing | Check its cables and set its controller to AHCI, HBA or IT mode |
 | *… the stick is damaged* | [Write the ISO to the stick](installation-stick.md#2-write-the-iso-to-the-stick) again, or use another stick |

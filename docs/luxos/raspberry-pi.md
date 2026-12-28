@@ -6,7 +6,7 @@ This guide also applies to a Raspberry Pi, with these differences:
 |---|---|
 | Media server | LMS |
 | Music | On the microSD card, on attached disks or on a NAS |
-| LuxDSP | Runs on the processor |
+| LuxDSP | On a Raspberry Pi 4, the processor is faster than the GPU |
 
 You need:
 
@@ -41,6 +41,15 @@ If the Raspberry Pi does not connect, correct `network.txt` on the card. When th
 
 1. With the power off, insert the microSD card and, if you have one, attach the sound card.
 2. Turn on the Raspberry Pi and continue with the [first setup](first-setup.md).
+
+## If the green LED flashes seven times
+
+A Raspberry Pi 4 needs a bootloader from late 2022 or newer. To update it, use a spare microSD card, which will be erased:
+
+1. Open [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and select your Raspberry Pi.
+2. Select **Misc utility images → Bootloader → SD Card Boot**, then the card, and write it.
+3. Insert the card and turn on the Raspberry Pi.
+4. When the green LED flashes steadily, turn off the Raspberry Pi and put the Lux OS card back.
 
 ## Change the sound card
 
