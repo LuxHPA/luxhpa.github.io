@@ -1,7 +1,7 @@
 // Home page: the L frame drawn behind the content. Loaded by overrides/home.html only.
 
-// The L frame of the page: stem, waveform carried by the stem, ribbon into the LuxDSP ChipBlock, light out of it,
-// columns of the systems, foot with the chip. It is drawn inside the centred column of the theme: on desktop the
+// The L frame of the page: stem, waveform carried by the stem, ribbon into the LuxDSP block, light out of it,
+// columns of the systems, foot with its rounded square. It is drawn inside the centred column of the theme: on desktop the
 // stem starts where the header content starts. Redrawn on resize, so the stem follows the document.
 (function () {
   var ACCENT = "#61a4a1", LINE = "#6b727a", T1 = "#eef0f2";
@@ -10,14 +10,6 @@
   function rect(el) {
     var r = el.getBoundingClientRect(), h = home.getBoundingClientRect();
     return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height, r: r.right - h.left, b: r.bottom - h.top };
-  }
-  function chipPins(cx, cy, s) {
-    var pw = Math.max(1.6, s * .055), pl = Math.max(3, s * .12), gap = s * .2, off = Math.max(2, s * .06), out = "";
-    [-1, 0, 1].forEach(function (k) {
-      out += '<rect x="' + (cx + k * gap - pw / 2) + '" y="' + (cy - s / 2 - off - pl) + '" width="' + pw + '" height="' + pl + '" rx="' + pw / 2 + '"/>';
-      out += '<rect x="' + (cx + k * gap - pw / 2) + '" y="' + (cy + s / 2 + off) + '" width="' + pw + '" height="' + pl + '" rx="' + pw / 2 + '"/>';
-    });
-    return out + '<rect x="' + (cx - s / 2) + '" y="' + (cy - s / 2) + '" width="' + s + '" height="' + s + '" rx="' + s * .27 + '"/>';
   }
 
   function draw() {
@@ -40,11 +32,11 @@
       'V' + (ay - 86 * k) + 'C' + x0 + ' ' + (ay - 20 * k) + ' ' + (x0 + 56 * k) + ' ' + (ay + 1.6 * k) + ' ' + tx + ' ' + (ay + 1.6 * k) +
       'V' + (ay - 1.4 * k) + 'C' + (x0 + 88 * k) + ' ' + (ay - 1.4 * k) + ' ' + x1 + ' ' + (ay - 22 * k) + ' ' + x1 + ' ' + (ay - 92 * k) + 'Z"/>';
 
-    // LuxDSP ChipBlock
+    // LuxDSP block
     var d = rect(document.getElementById("dsp"));
     var my = d.y + Math.min(d.h / 2, 120), R = phone ? 46 : 80;
 
-    // Waveform carried by the stem, from the hero down to the ribbon that enters the chip
+    // Waveform carried by the stem, from the hero down to the ribbon that enters the block
     var y = top + 66 * k + 40, i = 0, bars = "";
     while (y < my - R - 10) {
       var h = Math.abs(Math.sin(i * .71) * Math.sin(i * .173 + 1) * Math.sin(i * .031 + .4));
@@ -54,7 +46,7 @@
     }
     s += '<g fill="#101316" opacity=".5">' + bars + '</g>';
 
-    // Ribbon from the stem into the chip: it bends out of the L, carries the waveform and thins into a thread
+    // Ribbon from the stem into the block: it bends out of the L, carries the waveform and thins into a thread
     var gx = d.x, L = gx - x1, env = function (u) { return .8 + (R - .8) * Math.pow(1 - u, 3); };
     var up = [], dn = [];
     for (var q = 0; q <= 48; q++) { var u = q / 48, e = env(u), xx = (x1 - 1 + (L + 1) * u).toFixed(1); up.push(xx + ' ' + (my - e).toFixed(1)); dn.unshift(xx + ' ' + (my + e).toFixed(1)); }
@@ -67,16 +59,12 @@
     }
     s += '<g fill="#101316" opacity=".5">' + rb + '</g>';
 
-    // The ChipBlock: outline, pins along top and bottom
-    var pins = "", step = phone ? 26 : 34, p0 = d.x + 40;
-    for (var px = p0; px < d.r - 30; px += step) {
-      pins += '<rect x="' + (px - 1.3) + '" y="' + (d.y - 13) + '" width="2.6" height="7" rx="1.3"/><rect x="' + (px - 1.3) + '" y="' + (d.b + 6) + '" width="2.6" height="7" rx="1.3"/>';
-    }
-    s += '<g filter="url(#glow)"><rect x="' + d.x + '" y="' + d.y + '" width="' + d.w + '" height="' + d.h + '" rx="20" fill="none" stroke="' + ACCENT + '" stroke-width="1.5"/><g fill="' + ACCENT + '">' + pins + '</g></g>';
+    // The outline of the LuxDSP block
+    s += '<rect x="' + d.x + '" y="' + d.y + '" width="' + d.w + '" height="' + d.h + '" rx="20" fill="none" stroke="' + ACCENT + '" stroke-width="1.5" filter="url(#glow)"/>';
 
-    // Light out of the chip: one thread from a pin, then a branch to each system
+    // Light out of the block: one thread from its lower edge, then a branch to each system
     var nodes = Array.prototype.map.call(document.querySelectorAll("[data-node]"), rect);
-    var tX = phone ? nodes[0].x + 8 : p0 + step * 2, tY = d.b + 13, lit = "";
+    var tX = phone ? nodes[0].x + 8 : d.x + 108, tY = d.b, lit = "";
     var ends = nodes.map(function (n) { return { x: phone ? tX : n.x, y: n.y + 12 }; });
     ends.forEach(function (e) {
       if (phone) lit += 'M' + tX + ' ' + tY + 'V' + e.y;
@@ -106,7 +94,7 @@
       });
     }
 
-    // Foot: dim thread, the waveform, the chip, and the light that leaves it
+    // Foot: dim thread, the waveform, the rounded square, and the light that leaves it
     var wx0 = tx + (phone ? 10 : 260), wx1 = cx - cs / 2 - (phone ? 14 : 40), wave = "";
     var nb = Math.floor((wx1 - wx0) / 5.2);
     for (var b = 0; b < nb; b++) {
@@ -115,7 +103,7 @@
     }
     s += '<path d="M' + tx + ' ' + ay + 'H' + (cx - cs / 2 - 6) + '" stroke="' + LINE + '" stroke-width="1" opacity=".6"/>' + wave;
     s += '<path d="M' + (cx + cs / 2 + 3) + ' ' + ay + 'H' + W + '" stroke="url(#fade)" stroke-width="2" filter="url(#glow)"/>';
-    s += '<g fill="' + ACCENT + '" filter="url(#glow)">' + chipPins(cx, ay, cs) + '</g>';
+    s += '<rect x="' + (cx - cs / 2) + '" y="' + (ay - cs / 2) + '" width="' + cs + '" height="' + cs + '" rx="' + cs * .27 + '" fill="' + ACCENT + '" filter="url(#glow)"/>';
 
     svg.innerHTML = s;
   }

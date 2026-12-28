@@ -20,6 +20,18 @@
   --md-typeset-a-color: #61a4a1;
 }
 
+/* Tokens of the Lux design system, dark theme: the home page and the calculator of the requirements */
+.lux-home,
+.lux-req {
+  --s1: #121417;
+  --rule: rgba(255, 255, 255, .09);
+  --t1: #eef0f2;
+  --t2: #99a0a8;
+  --t3: #7f8790;
+  --line: #6b727a;
+  --accent: #61a4a1;
+}
+
 .md-header,
 .md-tabs {
   background-color: #000000;

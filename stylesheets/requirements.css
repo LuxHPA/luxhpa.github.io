@@ -1,0 +1,172 @@
+/* Requirements page of Lux OS: loaded by overrides/requirements.html. The calculator javascripts/requirements.js draws
+   in #lux-req: the choices at the left, the results beside them; on a phone the results follow the choices and a bar
+   at the bottom keeps the recommended values in sight. The tokens are in lux.css. */
+
+.lux-req {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+  gap: 24px;
+  align-items: start;
+  margin: 24px 0 40px;
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 20px;
+  font-feature-settings: "tnum";
+}
+
+.lux-req[hidden],
+.lux-req [hidden] { display: none !important; }
+
+.lux-req *,
+.lux-req *::before,
+.lux-req *::after { box-sizing: border-box; }
+
+.lux-req b { font-weight: 600; }
+.lux-req small { font-size: 12px; line-height: 17px; color: var(--t2); opacity: 1; }
+.lux-req :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.lux-req-sr,
+.lux-req-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Choices ---- */
+
+.lux-req-form { display: grid; gap: 16px; min-width: 0; }
+
+.lux-req fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.lux-req .lux-req-group { display: grid; gap: 18px; padding: 18px 20px 20px; border-radius: 14px; background: var(--s1); }
+.lux-req-group > legend { float: left; width: 100%; padding: 0; font-size: 16px; line-height: 22px; font-weight: 600; }
+
+.lux-req-field { min-width: 0; }
+.lux-req-field > legend,
+.lux-req-field > label { display: block; margin: 0 0 6px; padding: 0; font-size: 12px; line-height: 17px; color: var(--t2); }
+
+.lux-req-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-items: start; }
+
+/* A radio as a button: the input covers its label, so the keyboard and the screen readers find it in place */
+.lux-req-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.lux-req-options label { position: relative; display: block; margin: 0; }
+.lux-req-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lux-req-options label > span { display: block; height: 100%; min-width: 44px; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 10px; text-align: center; }
+.lux-req-options b { display: block; font-weight: 500; }
+.lux-req-options input:hover + span { border-color: var(--line); }
+.lux-req-options input:checked + span { border-color: var(--accent); background: var(--md-accent-fg-color--transparent); }
+.lux-req-options input:checked + span b { font-weight: 600; }
+.lux-req-options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lux-req-options input:disabled { cursor: default; }
+.lux-req-options input:disabled + span { opacity: .5; }
+
+.lux-req-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+.lux-req-cards label > span { padding: 10px 12px; text-align: left; }
+.lux-req-cards small { display: block; margin-top: 2px; }
+
+.lux-req select,
+.lux-req-number {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background-color: #000;
+  color: var(--t1);
+  font: inherit;
+}
+.lux-req select {
+  padding: 0 34px 0 12px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--t2) 50%), linear-gradient(-45deg, transparent 50%, var(--t2) 50%);
+  background-position: right 17px center, right 12px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+.lux-req-number { display: flex; align-items: center; padding-right: 12px; }
+.lux-req-number:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lux-req-number input { flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; appearance: textfield; }
+.lux-req-number input:focus-visible { outline: 0; }
+.lux-req-number input:invalid { color: #e0a25c; }
+.lux-req-number input::-webkit-inner-spin-button { display: none; }
+.lux-req-number span { color: var(--t2); }
+.lux-req select:hover,
+.lux-req-number:hover { border-color: var(--line); }
+
+/* ---- Results ---- */
+
+.lux-req-results {
+  position: sticky;
+  top: 64px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  scroll-margin-top: 64px;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 14px;
+  background: var(--s1);
+  scrollbar-width: thin;
+}
+.lux-req .lux-req-results:focus { outline: 0; }
+
+.lux-req-head,
+.lux-req-result { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.lux-req-head { padding-bottom: 8px; font-size: 12px; line-height: 17px; color: var(--t2); }
+
+.lux-req-result { padding: 9px 0 10px; border-top: 1px solid var(--rule); }
+.lux-req-name { grid-column: 1 / 3; font-size: 12px; line-height: 17px; color: var(--t2); }
+.lux-req-value { min-width: 0; }
+.lux-req-value b { display: block; font-size: 15px; line-height: 20px; }
+.lux-req-value small { display: block; font-size: 11.5px; line-height: 15px; }
+
+.lux-req-reset { width: 100%; height: 36px; margin-top: 14px; border: 1px solid var(--rule); border-radius: 10px; font: inherit; font-size: 13px; color: var(--t1); cursor: pointer; }
+.lux-req-reset:hover { border-color: var(--line); }
+
+.lux-req .lux-req-bar { display: none; }
+
+/* One column */
+@media (max-width: 899px) {
+  .lux-req { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .lux-req-results { position: static; max-height: none; }
+  .lux-req .lux-req-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 9px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--md-primary-fg-color);
+    background: var(--s1);
+    color: var(--t1);
+    text-decoration: none;
+    order: 1;
+    transition: opacity .15s, visibility .15s;
+  }
+  .lux-req .lux-req-bar.away { visibility: hidden; opacity: 0; }
+  .lux-req-bar small,
+  .lux-req-bar b { display: block; white-space: nowrap; }
+  .lux-req-bar small { min-height: 14px; font-size: 11px; line-height: 14px; }
+  .lux-req-bar span:first-child small + small { line-height: 18px; }
+  .lux-req-bar b { font-size: 13px; line-height: 18px; }
+}
+
+@media (max-width: 599px) {
+  .lux-req .lux-req-group,
+  .lux-req-results { padding: 16px; }
+  .lux-req-cards { grid-template-columns: 1fr 1fr; }
+  .lux-req-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-req * { transition: none; }
+}
