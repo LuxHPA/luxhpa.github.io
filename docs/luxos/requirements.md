@@ -20,7 +20,7 @@ These are the requirements for a PC. For a Raspberry Pi, see [Raspberry Pi](rasp
 
 ## Archive disks
 
-- CMR disks of the same size
+- SSDs or CMR hard disks
 - Connected through SATA, NVMe or an HBA; RAID controllers must be in HBA or IT mode
 
 ## Graphics card

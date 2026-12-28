@@ -7,14 +7,14 @@ An archive combines one or more disks using ZFS. With two or more disks, the mus
 
 ## Modes
 
-| Mode | Disks | Space with 4 TB disks | Disks that can fail |
+| Mode | Disks | Usable space | Disks that can fail |
 |---|---|---|---|
-| **Single disk** | 1 | 4 TB | 0 |
-| **Mirror** | 2 or more | 4 TB | All but one |
-| **Single parity** | 3 or more | 8 TB with 3, 12 TB with 4 | 1 |
-| **Double parity** | 4 or more | 8 TB with 4 | 2 |
+| **Single disk** | 1 | The whole disk | None |
+| **Mirror** | 2 or more | One disk | All but one |
+| **Single parity** | 3 or more | All disks minus one | 1 |
+| **Double parity** | 4 or more | All disks minus two | 2 |
 
-With four or more disks, choose **Double parity**. You cannot change the mode later. If the disks have different sizes, only the capacity of the smallest one is used on each disk.
+The disks can have different sizes, but only the capacity of the smallest one is used on each disk. You cannot change the mode later.
 
 ## Create an archive
 
