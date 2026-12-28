@@ -3553,7 +3553,7 @@
 <tr>
 <th>Mode</th>
 <th>Disks</th>
-<th>Space with 4 TB disks</th>
+<th>Usable space</th>
 <th>Disks that can fail</th>
 </tr>
 </thead>
@@ -3561,30 +3561,30 @@
 <tr>
 <td><strong>Single disk</strong></td>
 <td>1</td>
-<td>4 TB</td>
-<td>0</td>
+<td>The whole disk</td>
+<td>None</td>
 </tr>
 <tr>
 <td><strong>Mirror</strong></td>
 <td>2 or more</td>
-<td>4 TB</td>
+<td>One disk</td>
 <td>All but one</td>
 </tr>
 <tr>
 <td><strong>Single parity</strong></td>
 <td>3 or more</td>
-<td>8 TB with 3, 12 TB with 4</td>
+<td>All disks minus one</td>
 <td>1</td>
 </tr>
 <tr>
 <td><strong>Double parity</strong></td>
 <td>4 or more</td>
-<td>8 TB with 4</td>
+<td>All disks minus two</td>
 <td>2</td>
 </tr>
 </tbody>
 </table>
-<p>With four or more disks, choose <strong>Double parity</strong>. You cannot change the mode later. If the disks have different sizes, only the capacity of the smallest one is used on each disk.</p>
+<p>The disks can have different sizes, but only the capacity of the smallest one is used on each disk. You cannot change the mode later.</p>
 <h2 id="create-an-archive">Create an archive<a class="headerlink" href="#create-an-archive" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Connect the disks. <strong>Everything on them will be erased.</strong></li>
