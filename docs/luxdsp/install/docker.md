@@ -62,4 +62,20 @@ If LMS also runs in a container, install the [LMS plugin](lms-plugin.md) in LMS.
 
 ## GPU
 
-The image includes the Vulkan loader but no GPU driver. To process audio on a GPU, give the container access to the host's GPU and its Vulkan driver. Otherwise, LuxDSP uses the CPU. See [Vulkan dependencies](../vulkan.md).
+The image includes the [Vulkan loader](../vulkan.md) and the Mesa drivers for Intel and AMD GPUs. To process audio on one of them, add the devices of the host and the groups that own them to the service:
+
+```yaml
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"
+      - "992"
+```
+
+The two numbers are the IDs of the `video` and `render` groups. To find them on the host:
+
+```sh
+stat -c '%g %n' /dev/dri/card* /dev/dri/renderD*
+```
+
+For an NVIDIA GPU, install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) on the host and add `gpus: all` to the service.
