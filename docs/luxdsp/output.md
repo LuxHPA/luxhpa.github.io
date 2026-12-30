@@ -4,8 +4,9 @@ The **Output** dialog sets up one player. To open it, click **Output** on the pl
 
 - The **Device** section, at the top, sets which audio device the player uses, along with its volume, DSD, sample rates and buffers.
 - The **Conversion** section sets what LuxDSP sends to the player: the original audio, or audio converted to a PCM, DSD or Opus format that the player accepts.
+- The **Roon** section appears when Roon uses the [RAAT connection](settings.md#connection), and makes the player's [zone private](#private-zone).
 
-For [LuxDroid](../luxdroid/home.md), the dialog shows only the conversion, because you choose the device on the phone.
+For [LuxDroid](../luxdroid/home.md), the dialog has no **Device** section, because you choose the device on the phone.
 
 ![The Output dialog of a player whose DAC is missing](../assets/screenshots/luxdsp-output.png)
 
@@ -380,3 +381,11 @@ If a value is out of range, the dialog shows "the trellis parameters are out of 
 
 !!! warning
     The effect of trellis search is hard to predict. It can increase noise or make the modulator unstable. If the modulator becomes unstable, playback stops and the player's card reports an error in the audio chain.
+
+## Private zone
+
+**Private zone** hides the player's zone from the Roon apps and keeps it out of groups. LuxDSP, LuxDroid and LuxController still control it.
+
+The change applies at once, without **Save**. If the player is playing, LuxDSP asks for confirmation, because the change stops the music. The queue stays. You can also change the setting in Roon, in the device setup of the **Audio** tab.
+
+When LuxDSP [enables a new player in Roon](first-start.md#with-roon), the zone of LuxDroid starts private and the zones of the other players do not.
