@@ -41,7 +41,9 @@ FIR filters delay the audio. LuxDSP keeps the channels aligned and adds silence 
 
 ## Equalizer curve
 
-An equalizer curve is a 2,047-tap linear-phase FIR filter. Its response is a smooth curve through the points you set, called knots, and is flat before the first knot and after the last. It applies to all channels, and LuxDSP compensates for its delay.
+An equalizer curve is a linear-phase FIR filter. Its response is a smooth curve through the points you set, called knots, and is flat before the first knot and after the last. It applies to all channels, and LuxDSP compensates for its delay.
+
+**Taps** sets the length of the filter, 2,047 by default. More taps follow the curve more closely at low frequencies, and use more CPU. The higher the working rate, the more taps the same detail needs: 2,047 taps resolve about 22 Hz at 44.1 kHz, but about 172 Hz at 352.8 kHz. An even number is raised to the next odd one.
 
 Each row of the table is a knot with **Frequency (Hz)** and **Gain (dB)**. You can also drag the knots on the graph.
 
@@ -49,6 +51,7 @@ Each row of the table is a knot with **Frequency (Hz)** and **Gain (dB)**. You c
 
 | Field | Range |
 |---|---|
+| **Taps** | 11 to 524,287 |
 | **Frequency (Hz)** | 10 to 96,000 Hz |
 | **Gain (dB)** | −24 to +24 dB |
 
