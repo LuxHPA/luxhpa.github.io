@@ -15,7 +15,7 @@ LuxDSP, LuxController and LuxPlayer have a man page, which is also included in t
 | [luxoutput](https://github.com/LuxHPA/luxoutput) | The audio output library in Rust, with its C interface, the .NET binding and the Android drivers | |
 | [luxapi](https://github.com/LuxHPA/luxapi) | The HTTP API and live hub types shared by LuxDSP, its admin pages, LuxController and LuxDroid | |
 | [luxslimproto](https://github.com/LuxHPA/luxslimproto) | The SlimProto messages LuxDSP uses to receive the stream from the music server | |
-| [luxroonbroker](https://github.com/LuxHPA/luxroonbroker) | The Roon library: discovery of the Roon Core and remoting sessions with it | [ROON_PROTOCOL.md](https://github.com/LuxHPA/luxroonbroker/blob/master/docs/ROON_PROTOCOL.md) |
+| [luxroonbroker](https://github.com/LuxHPA/luxroonbroker) | The Roon library: discovery of the Roon Core, remoting sessions with it and the RAAT endpoint | [ROON_PROTOCOL.md](https://github.com/LuxHPA/luxroonbroker/blob/master/docs/ROON_PROTOCOL.md), [RAAT.md](https://github.com/LuxHPA/luxroonbroker/blob/master/docs/RAAT.md) |
 | [luxdesign](https://github.com/LuxHPA/luxdesign) | The design system: tokens, fonts, icons and the brand mark | |
 
 To contribute, see [CONTRIBUTING.md](https://github.com/LuxHPA/.github/blob/main/CONTRIBUTING.md).

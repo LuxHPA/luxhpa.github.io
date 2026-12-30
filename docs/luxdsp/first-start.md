@@ -6,22 +6,25 @@ On your home network, you do not need to sign in. Through a reverse proxy, you f
 
 ## With Roon
 
-LuxDSP appears in Roon as a set of Squeezebox players, one for each LuxDSP player. Before the first start, turn on Squeezebox support in Roon: open **Settings**, select the **Setup** tab and choose **Yes** for **Enable Squeezebox Support**.
+LuxDSP connects to Roon over SlimProto or RAAT: see [Connection](settings.md#connection). To use SlimProto, turn on Squeezebox support in Roon before the first start: open **Settings**, select the **Setup** tab and choose **Yes** for **Enable Squeezebox Support**.
 
 Each new player must then be enabled in Roon, in the **Audio** tab of the settings, to become a zone:
 
 - If you set **Control** in LuxDSP, LuxDSP enables each new player once and names its zone after the player. You can later disable, enable or rename it in Roon.
 - If you do not set **Control**, enable each player in Roon yourself.
 
+With RAAT, a new player starts at volume 0. Raise the volume in Roon.
+
 ## 1. Source
 
 ![The Source step of the first start](../assets/screenshots/setup-source.png)
 
 1. Choose your music server: **LMS** or **Roon**.
-2. In **Host (name or IP)**, enter the name or address of the computer running the music server. If LMS runs on the same computer as LuxDSP, use `127.0.0.1`, which is filled in when you choose **LMS** and the field is empty.
-3. Leave **SlimProto port** at 3483, unless you changed it in the music server.
-4. Set **Control**. It is optional, but LuxDroid and LuxController need it to browse your library. It also keeps the volume of your devices in sync with the music server.
-5. Click **Next**. LuxDSP tests the connection and saves your settings. If the music server does not answer, the step shows the cause.
+2. For Roon, choose the [**Connection**](settings.md#connection), **SlimProto** or **RAAT**.
+3. In **Host (name or IP)**, enter the name or address of the computer running the music server. If LMS runs on the same computer as LuxDSP, use `127.0.0.1`, which is filled in when you choose **LMS** and the field is empty.
+4. Leave **SlimProto port** at 3483, unless you changed it in the music server.
+5. Set **Control**. It is optional, but LuxDroid and LuxController need it to browse your library. It also keeps the volume of your devices in sync with the music server.
+6. Click **Next**. LuxDSP tests the connection and saves your settings. If the music server does not answer, the step shows the cause.
 
 To test the connection without saving, click **Check**. For details on each field, see [Settings → Source](settings.md#source).
 

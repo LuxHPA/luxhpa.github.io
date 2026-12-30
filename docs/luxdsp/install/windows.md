@@ -16,7 +16,7 @@ If it is missing, LuxDSP opens but cannot process audio. The tray icon shows *Ru
 2. Open the MSI. If Microsoft Defender SmartScreen shows "Windows protected your PC", choose **More info**, then **Run anyway**.
 3. When User Account Control asks for permission, choose **Yes**.
 
-LuxDSP is installed in `C:\Program Files\LuxDSP`, with the manual and the licenses in `doc\`. The installer also adds two inbound rules to Windows Firewall: "LuxDSP TCP 8790", which allows browsers and players to connect, and a rule for UDP port 8790, which allows LuxPlayer to find LuxDSP.
+LuxDSP is installed in `C:\Program Files\LuxDSP`, with the manual and the licenses in `doc\`. The installer also adds two inbound rules to Windows Firewall: "LuxDSP TCP 8790", which allows browsers and players to connect, and "LuxDSP server", which allows LuxPlayer to find LuxDSP and Roon to connect over [RAAT](../settings.md#connection).
 
 ## Start and quit
 

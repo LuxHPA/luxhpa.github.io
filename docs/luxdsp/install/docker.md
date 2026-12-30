@@ -18,7 +18,7 @@ services:
       - /path/to/luxdsp:/data:rw
 ```
 
-- **`network_mode: host`**: LuxDSP uses the host's network. Browsers and players connect to port 8790 on the host. Host networking also lets LuxDSP distinguish your home network from [remote access](../remote-access.md). On a bridge network, if the container has only IPv4, Docker forwards IPv6 connections from its own bridge address, such as `172.17.0.1`. LuxDSP treats those connections as coming from your home network and does not ask for a sign-in.
+- **`network_mode: host`**: LuxDSP uses the host's network. Browsers and players connect to port 8790 on the host. Host networking also lets LuxDSP distinguish your home network from [remote access](../remote-access.md), and [RAAT](../settings.md#connection) requires it. On a bridge network, if the container has only IPv4, Docker forwards IPv6 connections from its own bridge address, such as `172.17.0.1`. LuxDSP treats those connections as coming from your home network and does not ask for a sign-in.
 - **`user`**: the user and group that run the server and own the data folder.
 - **`volumes`**: the folder on the host for the database, the files and the log. Create it before the first start, owned by the user set in `user`:
 

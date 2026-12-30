@@ -29,6 +29,8 @@ Until you complete step 3, LuxDSP shows **Source: disconnected**:
 
 ![A player in LuxDSP before Roon is set up](../assets/screenshots/luxos-listen-luxdsp-roon.png)
 
+To use [RAAT](../luxdsp/settings.md#connection), skip step 3. In the **Source** step of [LuxDSP](#luxdsp), choose **RAAT**.
+
 ## LuxDSP
 
 In LuxAdmin, go to **Services** and click **Open** on the **LuxDSP** card:

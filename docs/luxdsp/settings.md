@@ -6,12 +6,13 @@ In **Settings** you connect LuxDSP to your music server, choose how audio is pro
 
 ## Source
 
-LuxDSP receives music from your music server over SlimProto, the Squeezebox protocol. Each LuxPlayer or LuxDroid that connects to LuxDSP appears on the music server as a Squeezebox player.
+LuxDSP receives music from your music server over SlimProto, the Squeezebox protocol. Each LuxPlayer or LuxDroid that connects to LuxDSP appears on the music server as a Squeezebox player. With Roon, you can choose RAAT as the [connection](#connection).
 
 1. Choose your music server: **LMS** or **Roon**.
-2. In **Host (name or IP)**, enter the name or address of the computer running the music server. If you choose **LMS** while this field is empty, LuxDSP fills in 127.0.0.1, for LMS on the same computer.
-3. In **SlimProto port**, enter a port from 1 to 65535. If the field is empty, choosing a music server fills in 3483.
-4. Click **Check** to test the connection. The result is "Source reachable in … ms", or "Source unreachable" with the cause:
+2. For Roon, choose the [**Connection**](#connection).
+3. In **Host (name or IP)**, enter the name or address of the computer running the music server. If you choose **LMS** while this field is empty, LuxDSP fills in 127.0.0.1, for LMS on the same computer.
+4. In **SlimProto port**, enter a port from 1 to 65535. If the field is empty, choosing a music server fills in 3483.
+5. Click **Check** to test the connection. The result is "Source reachable in … ms", or "Source unreachable" with the cause:
 
     | Cause | Meaning |
     |---|---|
@@ -20,12 +21,44 @@ LuxDSP receives music from your music server over SlimProto, the Squeezebox prot
     | "No response in time." | The computer is off, or a firewall is blocking the connection. |
     | "The connection failed." | Another network error occurred. |
 
-5. Set [**Control**](#control) and click **Save**.
+6. Set [**Control**](#control) and click **Save**.
 
 !!! warning
     Saving the source reconnects every player to the music server and stops the tracks that are playing.
 
 If someone changed the settings in another browser in the meantime, LuxDSP shows "The settings have changed on the server: check the address and save again."
+
+### Connection
+
+**Connection** sets how LuxDSP receives music from Roon, for all players:
+
+- **SlimProto**: the players appear in Roon as Squeezebox devices. It requires [Squeezebox support](first-start.md#with-roon) in Roon.
+- **RAAT**: the players appear in Roon as audio devices that accept PCM up to 768 kHz and DSD. Grouping zones in Roon is not supported.
+
+To use RAAT:
+
+1. Update LuxDroid and LuxController to the latest version.
+2. Make sure that LuxDSP and the Roon Core are on the same local network.
+3. On Linux, if the computer running LuxDSP has an active firewall, allow connections from the Roon Core. Replace `192.168.1.20` with its IP address:
+
+    === "firewalld (Fedora)"
+
+        ```sh
+        sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.20" accept'
+        sudo firewall-cmd --reload
+        ```
+
+    === "ufw (Ubuntu)"
+
+        ```sh
+        sudo ufw allow from 192.168.1.20
+        ```
+
+4. In **Host (name or IP)**, enter the name or IPv4 address of the Roon Core.
+5. Choose **RAAT** and click **Save**.
+6. [Enable the players in Roon](first-start.md#with-roon).
+
+The first time you use a connection, each player appears in Roon as a new device with its own zone. Set up the zone again in Roon.
 
 ### Control
 

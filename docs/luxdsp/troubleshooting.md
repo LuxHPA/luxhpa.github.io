@@ -20,3 +20,5 @@ If a player cannot play, its [card](players.md#the-player-card) shows the reason
 | "No music server configured" | Set your music server in [Settings](settings.md#source). |
 | "LMS did not accept the DAC volume, so it cannot raise it." | LuxDSP could not update the volume in LMS after you changed it on the device. Check the state of **Control** in [Settings](settings.md#control). The message disappears the next time the volume is updated in LMS. |
 | "Roon did not accept the DAC volume: the Roon Core cannot be reached." | Make sure the Roon Core is running and that the computer running LuxDSP can reach it. |
+
+If a player does not appear in Roon with RAAT, check the address of the Roon Core, the network and the firewall: see [Connection](settings.md#connection).
